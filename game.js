@@ -1,46 +1,3 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Code Blue: Pursuit 3D</title>
-<style>
-:root{--bg:#0b0e14;--ink:#e8ecf4;--dim:#8d97ab;--panel:rgba(14,18,28,.9);--line:#2b3347;--blue:#3d8bff;--red:#ff4057;--gold:#ffc43d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e14}}
-:root[data-theme="dark"]{--bg:#0b0e14}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Trebuchet MS",system-ui,sans-serif;overflow:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%}
-.p{background:rgba(24,18,12,.88);border:2px solid #f4efe6;border-radius:6px}
-#hud{position:fixed;left:14px;top:calc(14px + env(safe-area-inset-top,0px));width:260px;padding:10px 12px}
-#bar{height:10px;background:#1c2230;border-radius:5px;overflow:hidden;margin:6px 0}
-#fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--red))}
-#hud div{display:flex;justify-content:space-between;color:var(--dim);font-size:13px}
-#hint{color:var(--gold);min-height:18px;font-size:13px;margin-top:4px}
-#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);padding:8px 16px;opacity:0;transition:opacity .25s;pointer-events:none}
-#tip{position:fixed;left:14px;bottom:14px;padding:6px 12px;color:var(--dim);font-size:13px}
-#tip b,kbd{color:var(--ink);background:#252d40;border-radius:4px;padding:1px 6px;font:inherit;font-weight:700}
-#menu{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,92vw);padding:14px;max-height:90vh;overflow:auto}
-#menu h2{margin:0 0 8px;font-size:18px}
-.o{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#171d2b;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:4px 0;font:inherit;cursor:pointer}
-.o:hover:not(:disabled){border-color:var(--blue);background:#1b2438}
-.o:disabled{opacity:.45;cursor:default}
-.o kbd{flex:none}.o span{flex:1}.o small{display:block;color:var(--dim)}.o em{font-style:normal;color:var(--gold);font-size:13px}
-#scr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,8,12,.72)}
-#scr .p{max-width:420px;padding:24px;text-align:left}
-#scr h1{margin:0 0 6px;font-size:30px}#scr p{color:var(--dim);margin:6px 0}
-#go{margin-top:12px;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
-#mm{inset:auto;right:14px;bottom:14px;width:140px;height:140px;border:1px solid var(--line);border-radius:10px}#arr{position:fixed;color:var(--gold);font-size:26px;pointer-events:none;transform:translate(-50%,-50%);text-shadow:0 0 6px #000;font-size:34px}#ring{position:fixed;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:var(--gold);text-shadow:0 0 6px #000}#ring b{display:block;font-size:44px;line-height:1}#ring i{font-style:normal;font-size:14px;font-weight:700}
-#stars{position:fixed;top:10px;left:50%;transform:translateX(-50%);font-size:36px;color:#ffc43d;letter-spacing:4px;text-shadow:0 3px 0 #7a4a00;pointer-events:none}#cash,#sc{position:fixed;right:14px;padding:4px 14px;font:700 20px 'Courier New',monospace}#cash{top:14px;color:#7dff7d}#sc{top:58px;color:#ffc43d}
-[hidden]{display:none!important}
-</style></head><body>
-<canvas id="c"></canvas>
-<div id="hud" class="p"><div><span>Suspect escapes in</span><span id="tm">5:00</span></div><div><span id="st"></span><span>+ or - changes threat</span></div><div id="bar"><div id="fill"></div></div><div id="hint"></div></div>
-<div id="toast" class="p"></div>
-<div id="tip" class="p"><b>B</b> backup, <b>F</b> taser, <b>E</b> exit or enter car, <b>+ -</b> threat</div>
-<div id="menu" class="p" hidden><h2>Request backup</h2><div id="opts"></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 4 to dispatch, B to close. Time slows while this is open.</p></div>
-<canvas id="mm" width="140" height="140"></canvas><div id="arr">▼</div><div id="ring"><b id="ra">▲</b><i id="rd"></i></div>
-<div id="stars"></div><div id="cash" class="p">$ <span id="cv">0</span></div><div id="sc" class="p">♛ <span id="sv">0</span></div>
-<div id="scr"><div class="p"><h1 id="t1">Code Blue</h1><p id="t2">A suspect is running through the city. Chase them down, then arrest them by tasing them or boxing their car in for 6 seconds.</p><p><kbd>W</kbd><kbd>S</kbd> gas and brake, <kbd>A</kbd><kbd>D</kbd> steer, <kbd>Shift</kbd> boost, <kbd>Space</kbd> handbrake. <kbd>E</kbd> gets you in or out of the car (on foot, WASD walks). <kbd>F</kbd> fires your taser. <kbd>B</kbd> opens backup.</p><p>Raise the threat level with + and - to unlock stronger backup, up to the army, but the suspect gets faster too. Orange gas cars explode if rammed or tased, so lure the suspect past one.</p><p>If the suspect stays free for 5 minutes, they escape.</p><button id="go">Start pursuit</button></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
 const S=320,N=14,R=96,W=S*N,H=Math.hypot,$=id=>document.getElementById(id);
 let vw,vh;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),nd=v=>Math.round(v/S);
@@ -205,4 +162,3 @@ function hud(){$('fill').style.width=Math.min(100,el/3)+'%';const l=Math.max(0,3
 let last=0;function loop(t){requestAnimationFrame(loop);T=t/1000;const dt=Math.min(.05,(t-last)/1000||0);last=t;if(st==='play')update(dt*(menu?.25:1));if(P){render(dt);if(st==='play')hud()}}
 $('go').onclick=()=>{reset();st='play';$('scr').hidden=true;$('go').blur()};
 reset();requestAnimationFrame(loop);
-</script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Blue: Pursuit 3D</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c"></canvas>
+<div id="hud" class="p"><div><span>Suspect escapes in</span><span id="tm">5:00</span></div><div><span id="st"></span><span>+ or - changes threat</span></div><div id="bar"><div id="fill"></div></div><div id="hint"></div></div>
+<div id="toast" class="p"></div>
+<div id="tip" class="p"><b>B</b> backup, <b>F</b> taser, <b>E</b> exit or enter car, <b>+ -</b> threat</div>
+<div id="menu" class="p" hidden><h2>Request backup</h2><div id="opts"></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 4 to dispatch, B to close. Time slows while this is open.</p></div>
+<canvas id="mm" width="140" height="140"></canvas><div id="arr">▼</div><div id="ring"><b id="ra">▲</b><i id="rd"></i></div>
+<div id="stars"></div><div id="cash" class="p">$ <span id="cv">0</span></div><div id="sc" class="p">♛ <span id="sv">0</span></div>
+<div id="scr"><div class="p"><h1 id="t1">Code Blue</h1><p id="t2">A suspect is running through the city. Chase them down, then arrest them by tasing them or boxing their car in for 6 seconds.</p><p><kbd>W</kbd><kbd>S</kbd> gas and brake, <kbd>A</kbd><kbd>D</kbd> steer, <kbd>Shift</kbd> boost, <kbd>Space</kbd> handbrake. <kbd>E</kbd> gets you in or out of the car (on foot, WASD walks). <kbd>F</kbd> fires your taser. <kbd>B</kbd> opens backup.</p><p>Raise the threat level with + and - to unlock stronger backup, up to the army, but the suspect gets faster too. Orange gas cars explode if rammed or tased, so lure the suspect past one.</p><p>If the suspect stays free for 5 minutes, they escape.</p><button id="go">Start pursuit</button></div></div>
+<!-- Three.js r128. For offline use, download this file next to index.html and use the local line instead -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- <script src="three.min.js"></script> -->
+<script src="game.js"></script></body></html>
