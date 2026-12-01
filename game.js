@@ -33,7 +33,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();K[k]=1;if([' ','arrow
  if(st!=='play')return;if(k==='b'&&!e.repeat)menu=!menu;else if(k==='escape')menu=false;else if(k==='='||k==='+')setStar(1);else if(k==='-')setStar(-1);else if(menu&&k>='1'&&k<='9')call(+k-1);else if(!menu&&k==='f')tase();else if(!menu&&k==='e'&&!e.repeat)ride()});
 addEventListener('keyup',e=>K[e.key.toLowerCase()]=0);addEventListener('blur',()=>K={});
 function nb(cx,cy){return[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>hasRoad(cx,cy,d[0],d[1])).map(d=>[cx+d[0],cy+d[1]])}
-function pick(v,sc){let o=nb(v.cx,v.cy),f=o.filter(n=>!(n[0]===v.px&&n[1]===v.py));if(f.length)o=f;let b,bs=-1e9;for(const n of o){const s=sc(n[0]*S,n[1]*S)+Math.random()*20;if(s>bs){bs=s;b=n}}v.tx=b[0];v.ty=b[1]}
+function pick(v,sc){let o=nb(v.cx,v.cy),f=o.filter(n=>!(n[0]===v.px&&n[1]===v.py));if(f.length)o=f;if(!o.length){v.tx=v.cx;v.ty=v.cy;return}let b=o[0],bs=-1e9;for(const n of o){const s=sc(n[0]*S,n[1]*S)+Math.random()*20;if(s>bs){bs=s;b=n}}v.tx=b[0];v.ty=b[1]}
 function mk(type,gx,gy,sp,sc){const v={type,x:gx*S,y:gy*S,a:0,cx:gx,cy:gy,px:-1,py:-1,sp,life:70,stun:0,spike:0};pick(v,sc);return v}
 const copSc=(x,y)=>-H(x-Sx.x,y-Sx.y);
 const susSc=(x,y)=>{let m=H(x-P.x,y-P.y);for(const c of V)if(c.type!=='heli')m=Math.min(m,H(x-c.x,y-c.y));return m};
@@ -143,17 +143,17 @@ function city(){const ci=Math.round(P.x/S),cj=Math.round(P.y/S);let k=0;
   ri.scale.set(R,.6,R);ri.position.set(ix,.25,iz);
   re.visible=de.visible=hasE;if(hasE){re.scale.set(S-R,.6,R);re.position.set(ix+S/2,.25,iz);de.scale.set(S-R-24,.7,2.5);de.position.set(ix+S/2,.3,iz)}
   rs.visible=ds.visible=hasS;if(hasS){rs.scale.set(R,.6,S-R);rs.position.set(ix,.25,iz+S/2);ds.scale.set(2.5,.7,S-R-24);ds.position.set(ix,.3,iz+S/2)}
-  const hash=Math.abs(((i*73856093)^(j*19349663))+citySeed*2654435761);
-  const h=hash%3,bh=[38,60,88][h]+((hash>>2)%5)*8,w=S-R,cx=i*S+S/2,cz=j*S+S/2;
-  const ci2=(hash>>5)%6,isPark=(hash%9)===0,hasTier=!isPark&&(hash%3)===0;
+  const hash=((i*73856093)^(j*19349663)^(citySeed*2654435761))>>>0;
+  const h=hash%3,bh=[38,60,88][h]+((hash>>>2)%5)*8,w=S-R,cx=i*S+S/2,cz=j*S+S/2;
+  const ci2=(hash>>>5)%6,isPark=(hash%9)===0,hasTier=!isPark&&(hash%3)===0;
   a.scale.set(w,3,w);a.position.set(cx,1.5,cz);c.scale.set(w-16,3.8,w-16);c.position.set(cx,1.9,cz);
   const ox2=cx-P.x,oz2=cz-P.y,tt=(ox2+oz2)*.707,oc=tt>0&&tt<460&&Math.abs(oz2-ox2)*.707<w/2+40;
-  const bw=w-(62+((hash>>7)%20));
+  const bw=w-(62+((hash>>>7)%20));
   b.visible=!isPark;d.visible=!isPark&&!oc;g2.visible=hasTier&&!oc;
   if(!isPark){
    b.scale.set(bw,bh,bw);b.position.set(cx,3+bh/2,cz);b.material=(oc?matsT:mats)[ci2*3+h];
    d.scale.set(bw+6,5,bw+6);d.position.set(cx,3+bh+2.5,cz);d.material=roofM[(ci2+2)%6];
-   if(hasTier){const th=18+((hash>>9)%18);g2.scale.set(bw*.62,th,bw*.62);g2.position.set(cx,3+bh+5+th/2,cz);g2.material=mats[ci2*3+((h+1)%3)]}
+   if(hasTier){const th=18+((hash>>>9)%18);g2.scale.set(bw*.62,th,bw*.62);g2.position.set(cx,3+bh+5+th/2,cz);g2.material=mats[ci2*3+((h+1)%3)]}
   }
   const tx=cx+(((i*5+j*11)&1)*2-1)*88,tz=cz+(((i*3+j*7)&1)*2-1)*88;e.scale.set(4,10,4);e.position.set(tx,8.8,tz);f.scale.set(14,14,14);f.position.set(tx,20.8,tz);
   e2.visible=f2.visible=isPark;
