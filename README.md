@@ -1,0 +1,1 @@
+Police chase game where you are the police. You can press "B" to open the backup menu and call backup. Press "+" to increase the suspect's wanted level; it will allow you to unlock higher-tiered backup units. You may also press "-" to decrease the wanted level. Press "E" to get out of your veichle, and press "F" to fire a taser and detain the suspect on foot.
