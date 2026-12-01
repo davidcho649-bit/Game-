@@ -7,10 +7,35 @@
 <div id="hud" class="p"><div><span>Suspect escapes in</span><span id="tm">5:00</span></div><div><span id="st"></span><span>+ or - changes threat</span></div><div id="bar"><div id="fill"></div></div><div id="hint"></div></div>
 <div id="toast" class="p"></div>
 <div id="tip" class="p"><b>B</b> backup, <b>F</b> taser, <b>E</b> exit or enter car, <b>+ -</b> threat</div>
-<div id="menu" class="p" hidden><h2>Request backup</h2><div id="opts"></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 4 to dispatch, B to close. Time slows while this is open.</p></div>
+<div id="menu" class="p" hidden><h2>Request backup</h2><div id="opts"></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 9 to dispatch, B to close. Time slows while this is open.</p></div>
 <canvas id="mm" width="140" height="140"></canvas><div id="arr">▼</div><div id="ring"><b id="ra">▲</b><i id="rd"></i></div>
 <div id="stars"></div><div id="cash" class="p">$ <span id="cv">0</span></div><div id="sc" class="p">♛ <span id="sv">0</span></div>
-<div id="scr"><div class="p"><h1 id="t1">Code Blue</h1><p id="t2">A suspect is running through the city. Chase them down, then arrest them by tasing them or boxing their car in for 6 seconds.</p><p><kbd>W</kbd><kbd>S</kbd> gas and brake, <kbd>A</kbd><kbd>D</kbd> steer, <kbd>Shift</kbd> boost, <kbd>Space</kbd> handbrake. <kbd>E</kbd> gets you in or out of the car (on foot, WASD walks). <kbd>F</kbd> fires your taser. <kbd>B</kbd> opens backup.</p><p>Raise the threat level with + and - to unlock stronger backup, up to the army, but the suspect gets faster too. Orange gas cars explode if rammed or tased, so lure the suspect past one.</p><p>If the suspect stays free for 5 minutes, they escape.</p><button id="go">Start pursuit</button></div></div>
+<div id="scr"><div class="p menu-card">
+  <div class="menu-header">
+    <div><span class="badge">3D PURSUIT</span><h1 id="t1">Code Blue</h1></div>
+    <div id="end-stats" class="end-stats" hidden></div>
+  </div>
+  <p id="t2">A suspect is running through the city. Chase them down, then arrest them by tasing them or boxing their car in for 6 seconds.</p>
+  <div id="garage" class="garage">
+    <div class="g-sec">
+      <label>Patrol Vehicle</label>
+      <div id="car-types" class="g-row"></div>
+    </div>
+    <div class="g-sec">
+      <label>Paint Finish</label>
+      <div id="car-colors" class="g-colors"></div>
+    </div>
+    <div class="g-sec">
+      <label>Lightbar</label>
+      <div id="car-lights" class="g-row"></div>
+    </div>
+  </div>
+  <div class="controls-box">
+    <p><kbd>W</kbd><kbd>S</kbd> gas/brake, <kbd>A</kbd><kbd>D</kbd> steer, <kbd>Shift</kbd> boost, <kbd>Space</kbd> handbrake</p>
+    <p><kbd>E</kbd> enter/exit car, <kbd>F</kbd> taser, <kbd>B</kbd> backup, <kbd>+</kbd><kbd>-</kbd> threat level</p>
+  </div>
+  <button id="go">Start pursuit</button>
+</div></div>
 <!-- Three.js r128. For offline use, download this file next to index.html and use the local line instead -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <!-- <script src="three.min.js"></script> -->
