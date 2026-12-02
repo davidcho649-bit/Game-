@@ -36,19 +36,22 @@ h1{margin:0 0 6px;font-size:30px;line-height:1.1}
 #title>*{pointer-events:auto}
 #logo{position:absolute;left:16px;top:calc(14px + env(safe-area-inset-top,0px));padding:8px 14px;background:rgba(24,18,12,.88);border:2px solid #f4efe6;border-radius:6px}
 #logo h1{margin:2px 0 0;font-size:28px}
-#pressto{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;color:#fff;font:700 18px "Courier New",monospace;letter-spacing:2px;text-shadow:2px 2px 0 #000,-1px -1px 0 #000;pointer-events:none}
-#go{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(340px,70vw);background:var(--gold);color:#1a1a1a;border:3px solid #f4efe6;border-radius:6px;padding:11px 16px;font:800 17px "Trebuchet MS",system-ui,sans-serif;letter-spacing:1px;cursor:pointer;text-transform:uppercase}
+#pressto{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;color:#fff;font:700 17px "Courier New",monospace;letter-spacing:2px;text-shadow:2px 2px 0 #000,-1px -1px 0 #000;pointer-events:none}
+#diff-bar{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:flex;gap:8px;padding:6px;background:rgba(24,18,12,.9);border:2px solid #f4efe6;border-radius:8px}
+.d-btn{background:#171d2b;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 16px;font:700 13px "Trebuchet MS",system-ui,sans-serif;cursor:pointer;letter-spacing:.4px;transition:background .12s,border-color .12s,color .12s}
+.d-btn:hover{border-color:var(--gold)}
+.d-btn.active{background:var(--gold);color:#1a1a1a;border-color:#1a1a1a}
+#go{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(340px,70vw);background:var(--gold);color:#1a1a1a;border:3px solid #f4efe6;border-radius:6px;padding:10px 16px;font:800 17px "Trebuchet MS",system-ui,sans-serif;letter-spacing:1px;cursor:pointer;text-transform:uppercase}
 #go:hover{background:#ffd566}
 #gbtn{position:absolute;left:14px;bottom:14px;width:56px;height:56px;background:rgba(24,18,12,.9);border:2px solid #f4efe6;border-radius:6px;font-size:28px;cursor:pointer}
 #gbtn:hover{border-color:var(--blue)}
-#gpanel{position:absolute;left:14px;bottom:82px;width:min(430px,92vw);padding:14px;max-height:72vh;overflow:auto}
+#gpanel{position:absolute;left:14px;bottom:82px;width:min(420px,92vw);padding:14px;max-height:70vh;overflow:auto}
 .garage{display:flex;flex-direction:column;gap:10px}
 .g-sec label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);margin-bottom:5px;font-weight:700}
 .g-row{display:flex;gap:6px;flex-wrap:wrap}
 .g-btn{flex:1;min-width:90px;background:#171d2b;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:center}
 .g-btn:hover{border-color:var(--blue)}
 .g-btn.active{border-color:var(--blue);background:rgba(61,139,255,.22);color:#fff;font-weight:700}
-.g-note{font-size:12px;color:var(--dim);margin-top:4px}
 .g-colors{display:flex;gap:8px;flex-wrap:wrap}
 .g-col{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .g-col:hover{transform:scale(1.1)}
@@ -84,11 +87,11 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
 <div id="title" hidden>
   <div id="logo"><span class="badge">3D PURSUIT</span><h1>Code Blue</h1></div>
   <div id="pressto">PRESS A, D OR ←, → TO START</div>
+  <div id="diff-bar"></div>
   <button id="go">Start pursuit</button>
-  <button id="gbtn" title="Garage & Difficulty">🚓</button>
+  <button id="gbtn" title="Garage">🚓</button>
   <div id="gpanel" class="p" hidden>
     <div class="garage">
-      <div class="g-sec"><label>Suspect Evasion Difficulty</label><div id="diff-modes" class="g-row"></div><div id="diff-desc" class="g-note"></div></div>
       <div class="g-sec"><label>Patrol Vehicle</label><div id="car-types" class="g-row"></div></div>
       <div class="g-sec"><label>Paint Finish</label><div id="car-colors" class="g-colors"></div></div>
       <div class="g-sec"><label>Lightbar</label><div id="car-lights" class="g-row"></div></div>
@@ -117,6 +120,7 @@ const S=320,R=128,H=Math.hypot,$=id=>document.getElementById(id);
 let vw,vh;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),nd=v=>Math.round(v/S);
 const turn=(a,t,m)=>a+clamp(Math.atan2(Math.sin(t-a),Math.cos(t-a)),-m,m);
+const angDiff=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
 let citySeed=1;
 function h2(x,y,s){let n=(x*374761393+y*668265263+s*1442695041)|0;n=((n^(n>>>13))*1274126177)|0;return((n^(n>>>16))>>>0)/4294967296}
 function hasRoad(gx,gy,dx,dy){
@@ -162,28 +166,25 @@ const DIFF_MODES=[
 ];
 const DIFF_CFG={
  easy:{
-  spMul:1,
-  thinkCd:2,
-  aheadRange:260,aheadLane:50,behindRange:200,behindLane:60,
-  cutBase:.07,cutChased:.25,
-  donutRate:1.4,donutBoxRate:5,donutCdMin:6,donutCdSpan:4,
-  footTurn:7,footSpMul:1
+  spMul:1,thinkCd:2.2,turnRate:5.2,accel:420,
+  aheadRange:250,aheadLane:48,behindRange:190,behindLane:56,
+  cutBase:.06,cutChased:.22,
+  donutRate:1.3,donutBoxRate:4.5,donutCdMin:6.5,donutCdSpan:4,
+  footTurn:6.5,footSpMul:1
  },
  normal:{
-  spMul:1,
-  thinkCd:1.15,
-  aheadRange:310,aheadLane:58,behindRange:240,behindLane:68,
+  spMul:1,thinkCd:1.2,turnRate:6.4,accel:520,
+  aheadRange:305,aheadLane:56,behindRange:235,behindLane:66,
   cutBase:.14,cutChased:.42,
-  donutRate:2.3,donutBoxRate:7.5,donutCdMin:4.5,donutCdSpan:3,
-  footTurn:9.5,footSpMul:1.03
+  donutRate:2.2,donutBoxRate:7.5,donutCdMin:4.5,donutCdSpan:3,
+  footTurn:9,footSpMul:1.03
  },
  hard:{
-  spMul:1,
-  thinkCd:.55,
-  aheadRange:370,aheadLane:68,behindRange:290,behindLane:78,
+  spMul:1,thinkCd:.6,turnRate:7.8,accel:640,
+  aheadRange:365,aheadLane:66,behindRange:285,behindLane:76,
   cutBase:.24,cutChased:.65,
-  donutRate:3.4,donutBoxRate:11,donutCdMin:3,donutCdSpan:2.2,
-  footTurn:13,footSpMul:1.06
+  donutRate:3.3,donutBoxRate:10.5,donutCdMin:3.2,donutCdSpan:2.2,
+  footTurn:12.5,footSpMul:1.06
  }
 };
 const diff=()=>DIFF_CFG[cfg.diff||'easy'];
@@ -223,9 +224,9 @@ addEventListener('blur',()=>{K={};if(st==='play')setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='play')setPause(true)});
 function nb(cx,cy){return[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>hasRoad(cx,cy,d[0],d[1])).map(d=>[cx+d[0],cy+d[1]])}
 function pick(v,sc){let o=nb(v.cx,v.cy),f=o.filter(n=>!(n[0]===v.px&&n[1]===v.py));if(f.length)o=f;if(!o.length){v.tx=v.cx;v.ty=v.cy;return}
- const jitter=(cfg.diff==='hard'?7:cfg.diff==='normal'?13:20);
+ const jitter=(cfg.diff==='hard'?6:cfg.diff==='normal'?12:20);
  let b=o[0],bs=-1e9;for(const n of o){const s=sc(n[0]*S,n[1]*S)+Math.random()*jitter;if(s>bs){bs=s;b=n}}v.tx=b[0];v.ty=b[1]}
-function mk(type,gx,gy,sp,sc){const v={type,x:gx*S,y:gy*S,a:0,cx:gx,cy:gy,px:-1,py:-1,sp,life:70,stun:0,spike:0};pick(v,sc);return v}
+function mk(type,gx,gy,sp,sc){const v={type,x:gx*S,y:gy*S,a:0,v:sp,steerVel:0,cx:gx,cy:gy,px:-1,py:-1,sp,life:70,stun:0,spike:0};pick(v,sc);return v}
 const copSc=(x,y)=>-H(x-Sx.x,y-Sx.y);
 function aheadPt(){if(Sx.foot||(Sx.tx===Sx.cx&&Sx.ty===Sx.cy))return Sx;return{x:Sx.x+(Sx.tx-Sx.cx)*420,y:Sx.y+(Sx.ty-Sx.cy)*420}}
 const copFl=(x,y)=>{const a=aheadPt();return -H(x-a.x,y-a.y)};
@@ -255,7 +256,6 @@ function threats(){
 }
 function segD(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1,t=clamp(((px-ax)*dx+(py-ay)*dy)/l,0,1);return H(px-ax-dx*t,py-ay-dy*t)}
 
-/* Base/Easy suspect score */
 function susScEasy(x,y){const T2=threats(),ex=nb(nd(x),nd(y)),ok=Sx&&!Sx.foot,ax=ok?Sx.x:x,ay=ok?Sx.y:y;let s=1e9,best=0;
  for(const t of T2)s=Math.min(s,H(x-t.x,y-t.y)/t.w);
  for(const n of ex){let m=1e9;for(const t of T2)m=Math.min(m,H(n[0]*S-t.x,n[1]*S-t.y)/t.w);best=Math.max(best,m)}
@@ -264,7 +264,6 @@ function susScEasy(x,y){const T2=threats(),ex=nb(nd(x),nd(y)),ok=Sx&&!Sx.foot,ax
  for(const k of strips||[])if(H(k.x-x,k.y-y)<60)s-=900;
  return s}
 
-/* Normal & Hard suspect score: 2-step escape lookahead + active threat avoidance */
 function susScSmart(x,y){
  const hard=cfg.diff==='hard';
  const T2=threats(),gx=nd(x),gy=nd(y),ex=nb(gx,gy);
@@ -295,15 +294,49 @@ function susScSmart(x,y){
 
 function susSc(x,y){return cfg.diff==='easy'?susScEasy(x,y):susScSmart(x,y)}
 
-function drive(v,dt,sp,sc){const X=v.tx*S,Y=v.ty*S,dx=X-v.x,dy=Y-v.y,d=H(dx,dy),s=sp*dt;v.a=turn(v.a,Math.atan2(dy,dx),9*dt);
- if(d<=s){v.x=X;v.y=Y;v.px=v.cx;v.py=v.cy;v.cx=v.tx;v.cy=v.ty;pick(v,sc)}else{v.x+=dx/d*s;v.y+=dy/d*s}}
+/* Smooth car-like steering & speed blending for suspect */
+function steerCarTo(v,tx,ty,targetSp,dt,maxTurn){
+ const dx=tx-v.x,dy=ty-v.y,d=H(dx,dy);
+ const desiredAngle=d>1?Math.atan2(dy,dx):v.a;
+ const err=angDiff(v.a,desiredAngle);
+ /* cornering slows slightly on sharp turns so turns read as physical maneuvers */
+ const cornerFactor=clamp(1-Math.abs(err)*.28,.58,1);
+ const goalSp=targetSp*cornerFactor;
+ v.v=v.v===undefined?targetSp:v.v;
+ const accRate=diff().accel*(v.stun>0?.5:1);
+ if(v.v<goalSp)v.v=Math.min(goalSp,v.v+accRate*dt);
+ else v.v=Math.max(goalSp,v.v-accRate*1.35*dt);
+ const prevA=v.a;
+ v.a=turn(v.a,desiredAngle,maxTurn*dt);
+ v.steerVel=dt>0?angDiff(prevA,v.a)/dt:0;
+ const step=v.v*dt;
+ const nx=v.x+Math.cos(v.a)*step,ny=v.y+Math.sin(v.a)*step;
+ if(free(nx,ny,12)){v.x=nx;v.y=ny}
+ else if(free(nx,v.y,12))v.x=nx;
+ else if(free(v.x,ny,12))v.y=ny;
+ else v.v*=.5;
+ return d;
+}
+
+function drive(v,dt,sp,sc){
+ const X=v.tx*S,Y=v.ty*S,dx=X-v.x,dy=Y-v.y,d=H(dx,dy),s=sp*dt;
+ v.a=turn(v.a,Math.atan2(dy,dx),9*dt);
+ if(d<=s){v.x=X;v.y=Y;v.px=v.cx;v.py=v.cy;v.cx=v.tx;v.cy=v.ty;pick(v,sc)}
+ else{v.x+=dx/d*s;v.y+=dy/d*s}
+}
+
+function susDrive(v,dt,sp,sc){
+ const X=v.tx*S,Y=v.ty*S,d=steerCarTo(v,X,Y,sp,dt,diff().turnRate);
+ if(d<46){v.px=v.cx;v.py=v.cy;v.cx=v.tx;v.cy=v.ty;pick(v,sc)}
+}
+
 function seedTraffic(){for(let i=0;i<10;i++)spawnCiv(300,1100)}
 function reset(keep){if(!keep){citySeed=(Math.random()*1e6|0)+1;C=[]}
- P={x:800,y:522,a:Math.PI/2,v:0,foot:0,cd:0};V=[];Sx=mk('sus',0,2,340,susSc);Sx.x=-420;Sx.y=2*S;Sx.a=0;strips=[];Z=[];ab=null;pc=null;cds=Array(9).fill(0);star=1;cash=0;fx=[];el=0;boxT=0;bailAt=0;menu=false;
+ P={x:800,y:522,a:Math.PI/2,v:0,foot:0,cd:0};V=[];Sx=mk('sus',0,2,340,susSc);Sx.x=-420;Sx.y=2*S;Sx.a=0;Sx.v=340;strips=[];Z=[];ab=null;pc=null;cds=Array(9).fill(0);star=1;cash=0;fx=[];el=0;boxT=0;bailAt=0;menu=false;
  if(!keep)seedTraffic()}
 function startIntro(){if(st==='intro'||st==='play')return;audio();reset(st==='title');it=0;ui('intro')}
-function endIntro(){Sx.x=Math.max(Sx.x,-420+800*INTRO);const g=Math.ceil(Sx.x/S);Sx.y=2*S;Sx.cx=g-1;Sx.cy=2;Sx.px=g-2;Sx.py=2;Sx.tx=g;Sx.ty=2;ui('play');toast('Suspect is running ('+DIFF_MODES.find(m=>m.id===cfg.diff).n+'). Get after them!')}
-function intro(dt){it+=dt;Sx.x+=800*dt;Sx.y=2*S;Sx.a=0;if(it>=INTRO)endIntro()}
+function endIntro(){Sx.x=Math.max(Sx.x,-420+800*INTRO);const g=Math.ceil(Sx.x/S);Sx.y=2*S;Sx.cx=g-1;Sx.cy=2;Sx.px=g-2;Sx.py=2;Sx.tx=g;Sx.ty=2;Sx.a=0;Sx.v=340;ui('play');toast('Suspect is running ('+DIFF_MODES.find(m=>m.id===cfg.diff).n+'). Get after them!')}
+function intro(dt){it+=dt;Sx.x+=800*dt;Sx.y=2*S;Sx.a=0;Sx.v=800;if(it>=INTRO)endIntro()}
 function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,2200)}
 function setStar(d){star=clamp(star+d,1,5);toast('Threat level '+star)}
 function call(i){const b=BK[i];if(cds[i]>0||star<b.s)return;cds[i]=b.cd;menu=false;
@@ -375,16 +408,16 @@ function sep(a,b,min,wa,wb){const dx=b.x-a.x,dy=b.y-a.y,d=H(dx,dy);if(d>=min)ret
 function collide(){
  for(const v of V){if(!SOLID.includes(v.type))continue;
   if(!P.foot){const o=sep(P,v,rad(v),1.2,MASS[v.type]);if(o){P.v*=.92;if(o>4)sh=Math.max(sh,5)}}
-  if(!Sx.foot&&sep(Sx,v,rad(v),1,MASS[v.type]))Sx.stun=Math.max(Sx.stun,.25)}
+  if(!Sx.foot&&sep(Sx,v,rad(v),1,MASS[v.type])){Sx.stun=Math.max(Sx.stun,.25);Sx.v*=.7}}
  for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const a=V[i],b=V[j];
   if(SOLID.includes(a.type)&&SOLID.includes(b.type)&&!(a.type==='parked'&&b.type==='parked'))sep(a,b,30,MASS[a.type],MASS[b.type])}
  if(!P.foot&&!Sx.foot)sep(P,Sx,31,1.1,1)}
 
-/* Evasion-focused decision logic: jukes ahead of blocks/pursuers and flips cleanly on Hard */
+/* Smooth juke / turn-around decision without snapping */
 function susThink(dt){
  const dc=diff();
  Sx.rv=(Sx.rv||0)-dt;if(Sx.rv>0)return;
- const dx=Sx.tx*S-Sx.x,dy=Sx.ty*S-Sx.y,d=H(dx,dy);if(d<60||H(Sx.x-Sx.cx*S,Sx.y-Sx.cy*S)<60)return;
+ const dx=Sx.tx*S-Sx.x,dy=Sx.ty*S-Sx.y,d=H(dx,dy);if(d<65||H(Sx.x-Sx.cx*S,Sx.y-Sx.cy*S)<65)return;
  const ux=dx/d,uy=dy/d;let ahead=0,behind=0,sideThreat=0;
  for(const t of threats()){
   const rx=t.x-Sx.x,ry=t.y-Sx.y,f=rx*ux+ry*uy,l=Math.abs(-rx*uy+ry*ux);
@@ -395,28 +428,41 @@ function susThink(dt){
  for(const k of strips)if(H(k.x-Sx.tx*S,k.y-Sx.ty*S)<(cfg.diff==='hard'?45:10))ahead+=1;
  if(ahead>=1&&behind<(cfg.diff==='hard'?1.6:1)){
   if(cfg.diff==='hard'&&sideThreat>.8&&Math.random()<.55){
-   /* pick highest-scoring alternative exit directly instead of just reversing */
    const ox=Sx.cx,oy=Sx.cy;Sx.cx=nd(Sx.x);Sx.cy=nd(Sx.y);Sx.px=ox;Sx.py=oy;pick(Sx,susSc);
   }else{
    const ox=Sx.tx,oy=Sx.ty;Sx.tx=Sx.cx;Sx.ty=Sx.cy;Sx.cx=ox;Sx.cy=oy;
   }
+  Sx.v*=.72; /* bleed speed into the turn so it feels like braking & turning */
   Sx.rv=dc.thinkCd;
  }
 }
 
-/* ---- suspect evasive AI: donuts + off-road shortcuts ---- */
+/* ---- suspect evasive AI: smooth donuts + off-road shortcuts ---- */
 const PURS=['patrol','swat','apc','tank'];
 function nearPurs(){let m=P.foot?1e9:H(P.x-Sx.x,P.y-Sx.y);for(const v of V)if(PURS.includes(v.type))m=Math.min(m,H(v.x-Sx.x,v.y-Sx.y));return m}
-function uturn(){flip(Sx)}
-function donut(dt){const d=Sx.don;d.t+=dt;Sx.a+=2*Math.PI/.85*d.dir*dt;
- const nx=Sx.x+Math.cos(Sx.a)*190*dt,ny=Sx.y+Math.sin(Sx.a)*190*dt;if(road(nx,ny,-6)){Sx.x=nx;Sx.y=ny}
+function uturn(){flip(Sx);Sx.v*=.7}
+
+function donut(dt){
+ const d=Sx.don;d.t+=dt;
+ const prog=clamp(d.t/.85,0,1);
+ const spinRate=(2*Math.PI/.85)*(0.65+0.7*Math.sin(prog*Math.PI));
+ const driftSp=195*(0.55+0.45*Math.sin(prog*Math.PI));
+ Sx.a+=spinRate*d.dir*dt;
+ Sx.steerVel=spinRate*d.dir;
+ Sx.v=driftSp;
+ const nx=Sx.x+Math.cos(Sx.a)*driftSp*dt,ny=Sx.y+Math.sin(Sx.a)*driftSp*dt;
+ if(road(nx,ny,-6)){Sx.x=nx;Sx.y=ny}else if(free(nx,ny,10)){Sx.x=nx;Sx.y=ny}
  d.s-=dt;if(d.s<=0){d.s=.07;fx.push({x:Sx.x,y:Sx.y,t:.05,smoke:1})}
  for(const c of V)if(SOLID.includes(c.type)&&H(c.x-Sx.x,c.y-Sx.y)<58)c.stun=Math.max(c.stun||0,.9);
  if(!P.foot&&H(P.x-Sx.x,P.y-Sx.y)<58)P.v*=1-3*dt;
- if(d.t>=.85){Sx.don=null;Sx.boost=1.3;
+ if(d.t>=.85){
+  Sx.don=null;Sx.boost=1.25;Sx.v=250;
   const ux=Sx.tx*S-Sx.x,uy=Sx.ty*S-Sx.y,l=H(ux,uy)||1;let f=0,m=1e9;
   for(const v of [P,...V]){if(v.type==='heli'||v.type==='parked'||v.type==='off')continue;const q=H(v.x-Sx.x,v.y-Sx.y);if(q<m){m=q;f=((v.x-Sx.x)*ux+(v.y-Sx.y)*uy)/l}}
-  if(f>0&&m<(cfg.diff==='hard'?260:200))uturn()}}
+  if(f>0&&m<(cfg.diff==='hard'?260:200))uturn()
+ }
+}
+
 function tryCut(chased){
  const dc=diff();
  if(Sx.ccd>0||Sx.stun>0||Sx.spike>0)return false;
@@ -432,13 +478,14 @@ function tryCut(chased){
  for(let k=1;k<10;k++){const f=k/10;if(!free(Sx.x+(tx-Sx.x)*f,Sx.y+(ty-Sx.y)*f,16))return false}
  Sx.cut={x:tx,y:ty,ax,ay,nx,ny,mx:tmp.tx,my:tmp.ty};Sx.ccd=1.5;
  if(park)toast('Suspect cuts through the park!');return true}
-function cutMove(dt,spd){const c=Sx.cut,dx=c.x-Sx.x,dy=c.y-Sx.y,d=H(dx,dy);
- Sx.a=turn(Sx.a,Math.atan2(dy,dx),9*dt);
- if(d<24){Sx.px=c.ax;Sx.py=c.ay;Sx.cx=c.nx;Sx.cy=c.ny;Sx.tx=c.mx;Sx.ty=c.my;Sx.cut=null;Sx.ccd=1.5;return}
- const off=!road(Sx.x,Sx.y,-8),s=spd*(off?.8:1)*dt,nx=Sx.x+dx/d*s,ny=Sx.y+dy/d*s;
+
+function cutMove(dt,spd){
+ const c=Sx.cut,off=!road(Sx.x,Sx.y,-8),targetSp=spd*(off?.82:1);
+ const d=steerCarTo(Sx,c.x,c.y,targetSp,dt,diff().turnRate*1.05);
  if(off&&Math.random()<dt*9)fx.push({x:Sx.x,y:Sx.y,t:.1,smoke:1});
- if(free(nx,ny,14)){Sx.x=nx;Sx.y=ny}
- else{Sx.px=-1;Sx.py=-1;Sx.cx=c.ax;Sx.cy=c.ay;Sx.tx=c.nx;Sx.ty=c.ny;Sx.cut=null;Sx.ccd=3}}
+ if(d<28){Sx.px=c.ax;Sx.py=c.ay;Sx.cx=c.nx;Sx.cy=c.ny;Sx.tx=c.mx;Sx.ty=c.my;Sx.cut=null;Sx.ccd=1.5}
+}
+
 function susAI(dt,spd,box){
  const dc=diff();
  Sx.dcd=Math.max(0,(Sx.dcd||0)-dt);Sx.ccd=Math.max(0,(Sx.ccd||0)-dt);Sx.boost=Math.max(0,(Sx.boost||0)-dt);
@@ -449,7 +496,7 @@ function susAI(dt,spd,box){
  if(near<trigDist&&Sx.dcd<=0&&Sx.spike<=0&&Math.random()<(box>=1?dc.donutBoxRate:dc.donutRate)*dt){
   Sx.don={t:0,dir:Math.random()<.5?-1:1,s:0};Sx.dcd=dc.donutCdMin+Math.random()*dc.donutCdSpan;sfx.screech();toast('Suspect pulls a donut to shake you!');return}
  if(tryCut(near<(cfg.diff==='hard'?850:700)))return;
- susThink(dt);drive(Sx,dt,spd,susSc)}
+ susThink(dt);susDrive(Sx,dt,spd,susSc)}
 
 function update(dt){
  const dc=diff();
@@ -475,7 +522,7 @@ function update(dt){
   if(Sx.spike>0)Sx.bt=(Sx.bt||0)+dt;
   if((Sx.bt>1.5)||(box>=2&&boxT>=bailAt))bail('Suspect bails out on foot!');
   else{susAI(dt,(300+Math.min(el,120)*.25)*(1+.04*(star-1))*dc.spMul*(H(P.x-Sx.x,P.y-Sx.y)<160?1.1:1)*(Sx.stun>0?.55:1)*(Sx.spike>0?.45:1)*(box>=2?.35:1)*(Sx.boost>0?1.25:1),box);
-   if(!P.foot&&H(P.x-Sx.x,P.y-Sx.y)<34){Sx.stun=Math.max(Sx.stun,1);P.v*=.92;sh=5}}}
+   if(!P.foot&&H(P.x-Sx.x,P.y-Sx.y)<34){Sx.stun=Math.max(Sx.stun,1);Sx.v*=.65;P.v*=.92;sh=5}}}
  if(Sx.foot){let qx=0,qy=0;for(const t of [P,...V]){if(t.type==='heli'||t.type==='parked')continue;const dx=Sx.x-t.x,dy=Sx.y-t.y,d=H(dx,dy)||1;if(d<700){const w=1/(d*d);qx+=dx/d*w;qy+=dy/d*w}}
   const na=qx||qy?Math.atan2(qy,qx):Sx.fa;let best=Sx.fa;
   for(const o of [0,.5,-.5,1,-1,1.6,-1.6,2.4,Math.PI]){const a=na+o;if(road(Sx.x+Math.cos(a)*14,Sx.y+Math.sin(a)*14,12)&&road(Sx.x+Math.cos(a)*45,Sx.y+Math.sin(a)*45,12)){best=a;break}}
@@ -603,6 +650,10 @@ function render(dt){fr++;const f=Math.floor(T*8)%2;LR.color.setHex(f?0xff3b4e:0x
  const lean=((K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0))*P.v*.0003,pc2=ens(P,'m',()=>buildPlayerCar()),pp=ens(P,'mp',()=>person(0xffffff));
  pc2.visible=!P.foot;pp.visible=!!P.foot;place(pc2,P);place(pp,P);pc2.rotation.x=lean;
  const pil=()=>{const c=new THREE.Mesh(CY,new THREE.MeshBasicMaterial({color:0xffc43d,transparent:true,opacity:.35,fog:false}));c.scale.set(3,400,3);c.position.y=200;return c},sc=ens(Sx,'m',()=>{const g=vehicle(0xf5b021,34,18,10);g.add(pil());return g}),sp=ens(Sx,'mp',()=>{const g=person(0xffc43d);g.add(pil());return g});sc.visible=!Sx.foot;sp.visible=!!Sx.foot;place(sc,Sx);place(sp,Sx);
+ if(!Sx.foot){
+  const susLean=clamp(-(Sx.steerVel||0)*(Sx.v||0)*.00028,-.22,.22);
+  sc.rotation.x=susLean;
+ }
  sync([...V,...C,...Z,...fx,...strips,ab,pc]);city();ground.position.set(Math.round(P.x/S)*S,0,Math.round(P.y/S)*S);sun.position.set(P.x+350,700,P.y+250);sun.target.position.set(P.x,0,P.y);
  const w=st==='intro'?Math.sin(clamp(it/INTRO,0,1)*Math.PI)*.55:0,D=(vw>700?vw*.19:0)*720/vh*tl;
  const txc=P.x+Math.cos(P.a)*P.v*.2+(Sx.x-P.x)*w-D*.7071,tyc=P.y+Math.sin(P.a)*P.v*.2+(Sx.y-P.y)*w+D*.7071;
@@ -622,14 +673,16 @@ let last=0;function loop(t){requestAnimationFrame(loop);T=t/1000;const dt=Math.m
  sirenUpdate();
  tl+=((st==='title'?1:0)-tl)*Math.min(1,dt*(st==='title'?20:2.5));
  if(P){render(dt);if(st==='play')hud()}}
+function renderDiff(){
+ $('diff-bar').innerHTML=DIFF_MODES.map(m=>`<button type="button" class="d-btn${cfg.diff===m.id?' active':''}" data-d="${m.id}" title="${m.d}">${m.n}</button>`).join('');
+ $('diff-bar').querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg.diff=b.dataset.d;renderDiff();toast('Difficulty: '+DIFF_MODES.find(m=>m.id===cfg.diff).n)});
+}
 function renderGarage(){
- $('diff-modes').innerHTML=DIFF_MODES.map(m=>`<button type="button" class="g-btn${cfg.diff===m.id?' active':''}" data-d="${m.id}">${m.n}</button>`).join('');
- $('diff-desc').textContent=DIFF_MODES.find(m=>m.id===cfg.diff).d;
+ renderDiff();
  $('car-types').innerHTML=CAR_TYPES.map((c,i)=>`<button type="button" class="g-btn${cfg.type===i?' active':''}" data-t="${i}">${c.n}</button>`).join('');
  $('car-colors').innerHTML=CAR_COLORS.map((c,i)=>`<button type="button" class="g-col${cfg.col===i?' active':''}" data-c="${i}" style="background:#${c.toString(16).padStart(6,'0')}"></button>`).join('');
  $('car-lights').innerHTML=LIGHT_STYLES.map((l,i)=>`<button type="button" class="g-btn${cfg.light===i?' active':''}" data-l="${i}">${l.n}</button>`).join('');
  const refresh=()=>{if(P&&P.m){scene.remove(P.m);P.m=null}renderGarage()};
- $('diff-modes').querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg.diff=b.dataset.d;refresh()});
  $('car-types').querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg.type=+b.dataset.t;refresh()});
  $('car-colors').querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg.col=+b.dataset.c;refresh()});
  $('car-lights').querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg.light=+b.dataset.l;refresh()});
