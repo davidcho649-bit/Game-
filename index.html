@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Code Blue: Pursuit 3D</title>
@@ -114,32 +113,32 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
 @keyframes cap{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 [hidden]{display:none!important}
 #xh{position:fixed;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;display:none;z-index:4}#xh:before,#xh:after{content:"";position:absolute;background:#fff;box-shadow:0 0 3px #000}#xh:before{left:8px;top:0;width:2px;height:18px}#xh:after{top:8px;left:0;height:2px;width:18px}body.fpv #xh{display:block}body.nohud #xh{display:none!important}#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:30}
-</style></head><body>
-<canvas id="c"></canvas>
+</style></head><body class="nohud">
+<canvas id="c" width="1225" height="868"></canvas>
 <div id="hud" class="p"><div><span>Suspect escapes in</span><span id="tm">5:00</span></div><div><span id="st"></span><span>+ or - changes threat</span></div><div id="bar"><div id="fill"></div></div><div id="hint"></div></div>
 <div id="toast" class="p"></div><div id="xh"></div><div id="fade"></div>
-<div id="tip" class="p"><b>B</b> backup, <b>F</b> taser, <b>Q</b> tackle, <b>E</b> car, <b>Space</b> grapple/brake, <b>+ -</b> threat, <b>P</b> pause, <b>M</b> mute</div>
-<div id="menu" class="p" hidden><h2>Request backup</h2><div id="opts"></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 9 to dispatch, B to close. Time slows while this is open.</p></div>
-<div id="pause" class="p" hidden>Paused<small>Press P to resume</small></div>
-<canvas id="mm" width="140" height="140"></canvas><div id="arr">▼</div><div id="ring"><b id="ra">▲</b><i id="rd"></i></div>
+<div id="tip" class="p"><b>B</b> backup, <b>F</b> taser, <b>Q</b> tackle, <b>E</b> car/commandeer, <b>Space</b> grapple/brake, <b>+ -</b> threat, <b>P</b> pause, <b>M</b> mute</div>
+<div id="menu" class="p" hidden=""><h2>Request backup</h2><div id="opts"></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 9 to dispatch, B to close. Time slows while this is open.</p></div>
+<div id="pause" class="p" hidden="">Paused<small>Press P to resume</small></div>
+<canvas id="mm" width="140" height="140"></canvas><div id="arr" style="left: -237.06px; top: -284.873px; display: none;">▼</div><div id="ring" style="left: 329.059px; top: 214.947px; opacity: 1;"><b id="ra" style="transform: rotate(-0.88182rad);">▲</b><i id="rd">123 m</i></div>
 <div id="stars"></div><div id="cash" class="p">$ <span id="cv">0</span></div><div id="sc" class="p">♛ <span id="sv">1000</span></div>
-<div id="cin" hidden><div class="bar top"></div><div class="bar bot"></div><div id="cap">All units: suspect vehicle fleeing the scene<small>Press Enter to skip</small></div></div>
+<div id="cin" hidden=""><div class="bar top"></div><div class="bar bot"></div><div id="cap">All units: suspect vehicle fleeing the scene<small>Press Enter to skip</small></div></div>
 
-<div id="title" hidden>
+<div id="title">
   <div id="logo"><span class="badge">3D PURSUIT</span><h1>Code Blue</h1></div>
   <div id="top-actions">
     <button type="button" class="top-btn" id="open-draw">🎰 $500 Draw</button>
     <button type="button" class="top-btn" id="open-lb">🏆 Best Times</button>
   </div>
   <div id="pressto">PRESS A, D OR ←, → TO START</div>
-  <div id="diff-bar"></div>
+  <div id="diff-bar"><button type="button" class="d-btn active" data-d="easy" title="Baseline suspect evasion &amp; reaction.">Easy</button><button type="button" class="d-btn" data-d="normal" title="2-step exit reads, trajectory jukes &amp; sharper donuts.">Normal</button><button type="button" class="d-btn" data-d="hard" title="Relentless predictive evasion, feints &amp; tight escapes (same base speed).">Hard</button></div>
   <button id="go">Start pursuit</button>
-  <button id="gbtn" title="Garage & Fleet">🚓</button>
-  <div id="gpanel" class="p" hidden>
+  <button id="gbtn" title="Garage &amp; Fleet">🚓</button>
+  <div id="gpanel" class="p" hidden="">
     <div class="garage">
-      <div class="g-sec"><label>Unlocked Fleet (<span id="fleet-cnt"></span>)</label><div id="car-types" class="veh-grid"></div></div>
-      <div class="g-sec"><label>Paint Finish</label><div id="car-colors" class="g-colors"></div></div>
-      <div class="g-sec"><label>Lightbar</label><div id="car-lights" class="g-row"></div></div>
+      <div class="g-sec"><label>Unlocked Fleet (<span id="fleet-cnt">1/30</span>)</label><div id="car-types" class="veh-grid"><button type="button" class="v-card active" data-t="0"><span class="v-name rar-common">Cruiser</span><span class="v-perk">Standard patrol unit</span></button><button type="button" class="v-card locked" data-t="1"><span class="v-name rar-common">Cadet Sedan</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="2"><span class="v-name rar-common">Beat Wagon</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="3"><span class="v-name rar-common">Traffic Buggy</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="4"><span class="v-name rar-common">Campus Patrol</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="5"><span class="v-name rar-common">Metro Hatch</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="6"><span class="v-name rar-common">Park Ranger</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="7"><span class="v-name rar-common">Harbor Unit</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="8"><span class="v-name rar-uncommon">Interceptor</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="9"><span class="v-name rar-uncommon">SWAT SUV</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="10"><span class="v-name rar-uncommon">Night Scout</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="11"><span class="v-name rar-uncommon">Highway GT</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="12"><span class="v-name rar-uncommon">Bounty Van</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="13"><span class="v-name rar-uncommon">Alley Drift</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="14"><span class="v-name rar-uncommon">Riot Cab</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="15"><span class="v-name rar-rare">Enforcer Muscle</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="16"><span class="v-name rar-rare">Volt Pursuit</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="17"><span class="v-name rar-rare">Iron Ram</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="18"><span class="v-name rar-rare">Syndicate X</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="19"><span class="v-name rar-rare">Shock Coupe</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="20"><span class="v-name rar-rare">Vanguard 4x4</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="21"><span class="v-name rar-epic">Apex Stinger</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="22"><span class="v-name rar-epic">Juggernaut X</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="23"><span class="v-name rar-epic">Phantom Ops</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="24"><span class="v-name rar-epic">Typhoon RS</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="25"><span class="v-name rar-epic">Aegis Takedown</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="26"><span class="v-name rar-legendary">Titan Grappler</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="27"><span class="v-name rar-legendary">Viper Snare</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="28"><span class="v-name rar-legendary">Omega Grappler</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="29"><span class="v-name rar-legendary">Sovereign X1</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button></div></div>
+      <div class="g-sec"><label>Paint Finish</label><div id="car-colors" class="g-colors"><button type="button" class="g-col active" data-c="0" style="background:#e8ecf5"></button><button type="button" class="g-col" data-c="1" style="background:#1a2234"></button><button type="button" class="g-col" data-c="2" style="background:#181a1f"></button><button type="button" class="g-col" data-c="3" style="background:#b82828"></button><button type="button" class="g-col" data-c="4" style="background:#d4a017"></button><button type="button" class="g-col" data-c="5" style="background:#2d6a4f"></button><button type="button" class="g-col" data-c="6" style="background:#7c3aed"></button><button type="button" class="g-col" data-c="7" style="background:#0891b2"></button></div></div>
+      <div class="g-sec"><label>Lightbar</label><div id="car-lights" class="g-row"><button type="button" class="g-btn active" data-l="0">Red / Blue</button><button type="button" class="g-btn" data-l="1">All Blue</button><button type="button" class="g-btn" data-l="2">Amber</button><button type="button" class="g-btn" data-l="3">Undercover</button></div></div>
     </div>
     <div class="controls-box">
       <p><kbd>W</kbd><kbd>S</kbd> gas/brake, <kbd>A</kbd><kbd>D</kbd> steer, <kbd>Shift</kbd> boost, <kbd>Space</kbd> grapple (if equipped) or brake</p>
@@ -149,7 +148,7 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
   </div>
 </div>
 
-<div id="draw-modal" class="modal-bg" hidden>
+<div id="draw-modal" class="modal-bg" hidden="">
   <div class="p modal-box">
     <div class="modal-top">
       <h2>🎰 Vehicle Draw Machine ($500)</h2>
@@ -168,7 +167,7 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
   </div>
 </div>
 
-<div id="lb-modal" class="modal-bg" hidden>
+<div id="lb-modal" class="modal-bg" hidden="">
   <div class="p modal-box">
     <div class="modal-top">
       <h2>🏆 Best Arrest Times</h2>
@@ -182,10 +181,10 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
   </div>
 </div>
 
-<div id="scr" hidden><div class="p menu-card">
+<div id="scr" hidden=""><div class="p menu-card">
   <div class="menu-header">
     <div><span class="badge">3D PURSUIT</span><h1 id="t1">Code Blue</h1></div>
-    <div id="end-stats" class="end-stats" hidden></div>
+    <div id="end-stats" class="end-stats" hidden=""></div>
   </div>
   <p id="t2"></p>
   <div class="btn-row">
@@ -557,17 +556,31 @@ function end(win,msg,how){
  $('t2').textContent=win?msg+' Arrest made in '+el.toFixed(1)+'s.':'Five minutes passed and they got away clean. Box them in, grapple them, or get a taser on them sooner.';
  $('end-stats').textContent='Time: '+el.toFixed(1)+'s  |  Cash: $'+cash;$('end-stats').hidden=false;
 }
-function bail(m){sfx.crash();addCash(150);ab={type:'ab',x:Sx.x,y:Sx.y,a:Sx.a};Sx.foot=1;Sx.fa=Sx.a;Sx.spike=0;Sx.bt=0;Sx.don=null;Sx.cut=null;Sx.locked=0;boxT=0;toast(m)}
+function bail(m){sfx.crash();addCash(150);ab={type:'ab',x:Sx.x,y:Sx.y,a:Sx.a};Sx.foot=1;Sx.steal=Math.random()<.5;Sx.fa=Sx.a;Sx.spike=0;Sx.bt=0;Sx.don=null;Sx.cut=null;Sx.locked=0;boxT=0;toast(m)}
 function tase(){if(P.cd>0||P.stun>0||P.tk>0)return;vk=1;P.cd=2*(curCar().taserCdMul||1);sfx.zap();let a=P.a;const ta=Math.atan2(Sx.y-P.y,Sx.x-P.x);
  if(H(Sx.x-P.x,Sx.y-P.y)<300&&Math.abs(Math.atan2(Math.sin(ta-a),Math.cos(ta-a)))<.6)a=ta;
  Z.push({x:P.x,y:P.y,vx:Math.cos(a)*900,vy:Math.sin(a)*900,life:.35,p:1})}
-function ride(){if(!P.foot){fadeFlash();P.foot=1;P.tk=0;P.stun=0;pc={type:'pcar',x:P.x,y:P.y,a:P.a,gy:gh(P.x,P.y)};P.v=0;toast('First person: A/D or mouse to look · F taser · Q tackle · E at your car to get in')}
- else if(pc&&H(P.x-pc.x,P.y-pc.y)<50){fadeFlash();P.foot=0;P.x=pc.x;P.y=pc.y;P.a=pc.a;P.v=0;pc=null}}
+function ride(){if(!P.foot){fadeFlash();P.foot=1;P.tk=0;P.stun=0;pc={type:'pcar',x:P.x,y:P.y,a:P.a,gy:gh(P.x,P.y),skin:P.skin};P.v=0;toast('First person: A/D or mouse to look · F taser · Q tackle · E at your car to get in')}
+ else if(pc&&H(P.x-pc.x,P.y-pc.y)<50){fadeFlash();P.skin=pc.skin||null;P.m=null;P.foot=0;P.x=pc.x;P.y=pc.y;P.a=pc.a;P.v=0;pc=null}else jack()}
 function dismount(v){const n=v.type==='apc'?3:v.type==='swat'?2:1;for(let i=0;i<n;i++)V.push({type:'off',x:v.x+i*14,y:v.y+8,a:v.a,sp:175,life:60,cd:1+i*.7});v.big=v.type==='swat'||v.type==='apc';v.type='parked';v.life=60}
 
 
 /* ---------------- tackle, arrest cutscene, humanoid animation ---------------- */
 function fadeFlash(){const f=$('fade');f.style.transition='none';f.style.opacity=.9;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition='opacity .4s';f.style.opacity=0}))}
+
+function stealCheck(){let b=null,bd=420;for(const c of C)if(!c.dead){const d=H(c.x-Sx.x,c.y-Sx.y);if(d<bd){bd=d;b=c}}
+ Sx.tc=b;if(!b||bd>26)return false;
+ C=C.filter(c=>c!==b);Sx.skin={type:b.type,col:b.col};Sx.m=null;Sx.foot=0;Sx.steal=0;Sx.tc=null;Sx.stun=0;Sx.locked=0;
+ Sx.a=Sx.fa||0;Sx.v=140;Sx.cx=nd(Sx.x);Sx.cy=nd(Sx.y);Sx.px=Sx.py=-1;pick(Sx,susSc);Sx.rv=0;Sx.cut=null;Sx.don=null;boxT=0;sfx.screech();toast('Suspect carjacks a civilian car!');return true}
+function jack(){let b=null,bd=55,src='';
+ for(const c of C)if(!c.dead){const d=H(c.x-P.x,c.y-P.y);if(d<bd){bd=d;b=c;src='C'}}
+ if(ab){const d=H(ab.x-P.x,ab.y-P.y);if(d<bd){bd=d;b=ab;src='ab'}}
+ for(const v of V)if(v.type==='parked'){const d=H(v.x-P.x,v.y-P.y);if(d<bd){bd=d;b=v;src='V'}}
+ if(!b)return false;
+ if(src==='C')C=C.filter(c=>c!==b);else if(src==='ab')ab=null;else V=V.filter(v=>v!==b);
+ if(pc)V.push({type:'parked',own:1,x:pc.x,y:pc.y,a:pc.a,gy:pc.gy,life:1e4,skin:pc.skin});
+ pc=null;P.skin=b.own?(b.skin||null):{type:b.type,col:b.col,big:b.big};P.m=null;
+ P.foot=0;P.x=b.x;P.y=b.y;P.a=b.a||0;P.v=0;fadeFlash();toast('Vehicle commandeered!');return true}
 function tackle(){
  if(!P.foot){toast('Get out with E first, then press Q to tackle');return}
  if(P.tk>0||P.stun>0||P.tkcd>0)return;
@@ -577,7 +590,7 @@ function tackle(){
 function beginArrest(msg,how){
  if(!Sx.foot){ab={type:'ab',x:Sx.x,y:Sx.y,a:Sx.a};Sx.foot=1;Sx.x+=Math.cos(Sx.a+1.571)*24;Sx.y+=Math.sin(Sx.a+1.571)*24}
  const sa=P.foot?P.a:Math.atan2(Sx.y-P.y,Sx.x-P.x);
- if(!P.foot){pc={type:'pcar',x:P.x,y:P.y,a:P.a,gy:gh(P.x,P.y)};P.foot=1}
+ if(!P.foot){pc={type:'pcar',x:P.x,y:P.y,a:P.a,gy:gh(P.x,P.y),skin:P.skin};P.foot=1}
  const at=q=>[Sx.x+Math.cos(sa)*10+Math.cos(sa+q*1.571)*13,Sx.y+Math.sin(sa)*10+Math.sin(sa+q*1.571)*13];
  let s=1;for(const q of[1,-1])if(free(at(q)[0],at(q)[1],8)){s=q;break}
  [P.x,P.y]=at(s);P.a=sa-s*1.571;P.tk=0;P.stun=0;
@@ -770,9 +783,11 @@ function update(dt){
     if(!P.foot&&H(P.x-Sx.x,P.y-Sx.y)<34){Sx.stun=Math.max(Sx.stun,1);Sx.v*=.65;P.v*=.92;sh=5}}
   }
  }
+ if(Sx.foot&&Sx.steal)stealCheck();
  if(Sx.foot){let qx=0,qy=0;for(const t of [P,...V]){if(t.type==='heli'||t.type==='parked')continue;const dx=Sx.x-t.x,dy=Sx.y-t.y,d=H(dx,dy)||1;if(d<700){const w=1/(d*d);qx+=dx/d*w;qy+=dy/d*w}}
   const na=qx||qy?Math.atan2(qy,qx):Sx.fa;let best=Sx.fa;
   for(const o of [0,.5,-.5,1,-1,1.6,-1.6,2.4,Math.PI]){const a=na+o;if(road(Sx.x+Math.cos(a)*14,Sx.y+Math.sin(a)*14,12)&&road(Sx.x+Math.cos(a)*45,Sx.y+Math.sin(a)*45,12)){best=a;break}}
+  if(Sx.steal&&Sx.tc){const ta=Math.atan2(Sx.tc.y-Sx.y,Sx.tc.x-Sx.x);if(road(Sx.x+Math.cos(ta)*14,Sx.y+Math.sin(ta)*14,12))best=ta}
   Sx.fa=turn(Sx.fa,best,dc.footTurn*dt);const s=(150+Math.min(el,150)*.1)*(1+.05*(star-1))*dc.footSpMul*(Sx.stun>0?.2:1)*dt,nx=Sx.x+Math.cos(Sx.fa)*s,ny=Sx.y+Math.sin(Sx.fa)*s;if(road(nx,ny,12)){Sx.x=nx;Sx.y=ny}Sx.a=Sx.fa}
 
  for(let i=V.length-1;i>=0;i--){const v=V[i];if((v.life-=dt)<0){V.splice(i,1);continue}const d=H(v.x-Sx.x,v.y-Sx.y);
@@ -829,13 +844,34 @@ function city(){const ci=Math.round(P.x/S),cj=Math.round(P.y/S);let k=0;
   if(isPark){e2.scale.set(4,12,4);e2.position.set(cx-30,9.8,cz+24);f2.scale.set(17,17,17);f2.position.set(cx-30,23.8,cz+24)}}}
 const bm=c=>new THREE.MeshLambertMaterial({color:c}),LR=new THREE.MeshBasicMaterial({color:0xff3b4e}),LB=new THREE.MeshBasicMaterial({color:0x3d8bff}),GM=new THREE.MeshBasicMaterial({color:0xffe14d}),HL=new THREE.MeshBasicMaterial({color:0xfff2b0}),TL=new THREE.MeshBasicMaterial({color:0xd02030}),DK=bm(0x111318),GL=bm(0x9ec4ff);
 function box(g,m,sx,sy,sz,x,y,z){const o=new THREE.Mesh(BX,m);o.scale.set(sx,sy,sz);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o}
-function vehicle(col,L,W,h,lt,ex){const g=new THREE.Group(),m=bm(col);
- for(const a of[-.32,.32])for(const b of[-.5,.5]){const w=new THREE.Mesh(BX,DK);w.geometry=CY;w.rotation.x=Math.PI/2;w.scale.set(4.8,W*.16,4.8);w.position.set(L*a,4.8,W*b);w.castShadow=true;g.add(w)}
- box(g,m,L,h*.5,W,0,4.5+h*.25,0);box(g,GL,L*.5,h*.45,W*.88,-L*.06,4.5+h*.5+h*.22,0);for(const b of[-.3,.3]){box(g,HL,2,2.5,3.5,L*.5,4.5+h*.3,W*b);box(g,TL,2,2.5,3.5,-L*.5,4.5+h*.3,W*b)}
+const YS=1.4;const FR1=new THREE.CylinderGeometry(.76,1,1,4),FR2=new THREE.CylinderGeometry(.9,1,1,4);FR1.rotateY(Math.PI/4);FR2.rotateY(Math.PI/4);
+const TIRE=bm(0x0d0e11),HUB=new THREE.MeshPhongMaterial({color:0xc4cad6,shininess:90}),GLS=new THREE.MeshPhongMaterial({color:0x22304a,shininess:100,specular:0x9bb7e0});
+function vehicle(col,L,W,h,lt,ex){
+ const g=new THREE.Group(),m=new THREE.MeshPhongMaterial({color:col,shininess:55,specular:0x2c2c2c}),full=typeof col!=='string',
+  Wb=W*.92,r=2.4+h*.14,bl=3.4,belt=4.5+h*.5,roof=4.5+h*.95,ch=roof-belt;
+ /* wheels, hubcaps, dark wheel arches */
+ for(const a of[-.31,.31])for(const sd of[-1,1]){
+  const t=new THREE.Mesh(CY,TIRE);t.rotation.x=Math.PI/2;t.scale.set(r,W*.15,r/YS);t.position.set(L*a,r/YS,sd*(Wb/2-1.6));t.castShadow=true;g.add(t);
+  if(full){const hb=new THREE.Mesh(CY,HUB);hb.rotation.x=Math.PI/2;hb.scale.set(r*.55,W*.155,r*.55/YS);hb.position.set(L*a,r/YS,sd*(Wb/2-1.5));g.add(hb);
+   box(g,DK,r*2.5,r*1.1,.5,L*a,r*1.5,sd*(Wb/2+.1))}}
+ /* lower body, hood and trunk */
+ box(g,m,L,belt-bl,Wb,0,(belt+bl)/2,0);
+ box(g,m,L*.3,h*.1,Wb*.96,L*.33,belt+h*.05,0);box(g,m,L*.2,h*.1,Wb*.96,-L*.4,belt+h*.05,0);
+ /* tapered glass greenhouse + roof panel */
+ const c=new THREE.Mesh(h>=12?FR2:FR1,GLS);c.scale.set(L*.5/1.414,ch,Wb*.9/1.414);c.position.set(-L*.06,belt+ch/2,0);c.castShadow=true;g.add(c);
+ const tp=h>=12?.9:.76;box(g,m,L*.5*tp,.9,Wb*.9*tp,-L*.06,roof-.3,0);
+ /* bumpers, lights */
+ box(g,DK,2.4,h*.2,Wb*.98,L*.5+.4,bl+h*.12+.2,0);box(g,DK,2.4,h*.2,Wb*.98,-L*.5-.4,bl+h*.12+.2,0);
+ for(const b of[-.3,.3]){box(g,HL,1.6,h*.15,3.6,L*.5+.3,belt-h*.12,W*b);box(g,TL,1.6,h*.14,3.6,-L*.5-.3,belt-h*.12,W*b)}
+ if(full){
+  box(g,DK,.6,h*.12,Wb*.4,L*.5+.2,belt-h*.2,0);box(g,cm(0xf2f2f2),.5,1.8,4.2,-L*.5-1.7,bl+h*.18,0);
+  for(const sd of[-1,1]){box(g,m,1.6,1.4,1.8,L*.13,belt+h*.14,sd*(Wb/2+1.2));
+   for(const x of[.12,-.2])box(g,DK,.25,ch*.9,.25,L*x,belt-h*.2,sd*(Wb/2+.05));
+   box(g,DK,L*.6,.8,.4,0,bl+.2,sd*(Wb/2))}}
  if(lt){box(g,DK,6,1.2,W*.8,-L*.06,4.5+h*.9,0);box(g,LR,3.4,2.4,W*.36,-L*.06,4.5+h*.98,-W*.2);box(g,LB,3.4,2.4,W*.36,-L*.06,4.5+h*.98,W*.2);
   box(g,DK,2.6,h*.3,W*.72,L*.5+1.2,4.5+h*.18,0);
-  for(const sd of[-1,1]){box(g,cm(0xeef2fa),L*.92,h*.12,.4,0,4.5+h*.1,sd*(W/2+.2));box(g,POLM,L*.42,h*.3,.4,L*.02,4.5+h*.3,sd*(W/2+.5));box(g,HL,1.5,1.5,1.5,L*.5,4.5+h*.34,sd*W*.34)}}
- if(ex)ex(g);return g}
+  for(const sd of[-1,1]){box(g,cm(0xeef2fa),L*.92,h*.12,.4,0,4.5+h*.1,sd*(Wb/2+.2));box(g,POLM,L*.42,h*.3,.4,L*.02,4.5+h*.3,sd*(Wb/2+.5));box(g,HL,1.5,1.5,1.5,L*.5,4.5+h*.34,sd*W*.34)}}
+ if(ex)ex(g);g.scale.y=YS;return g}
 function person(c){const g=new THREE.Group(),b=new THREE.Mesh(BX,bm(c)),h=new THREE.Mesh(BX,bm(0xf1c9a5));b.scale.set(6,11,6);b.position.y=6;h.scale.setScalar(6);h.position.y=15;g.add(b,h);return g}
 
 const cmc={},cm=c=>cmc[c]||(cmc[c]=bm(c)),ZAP=new THREE.MeshBasicMaterial({color:0x9fe8ff});
@@ -860,6 +896,20 @@ const OFFICER=e=>human({shirt:0x2a4a8a,pants:0x1b2540,vest:0x0f1424,cap:0x0f1424
  PLAYERH=()=>human({shirt:0x3b66c4,pants:0x1b2540,vest:0x14192b,cap:0x14192b,aim:1}),
  SUSPECT=()=>human({shirt:0xf58a1f,hood:0xf58a1f,pants:0x2c3548,bag:0x5a3b1e,shoe:0xeeeeee}),
  POLM=(()=>{const c=document.createElement('canvas');c.width=128;c.height=32;const x=c.getContext('2d');x.fillStyle='#fff';x.font='bold 24px "Trebuchet MS",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('POLICE',64,17);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true})})();
+
+function tanker(col){const g=new THREE.Group(),m=new THREE.MeshPhongMaterial({color:col,shininess:60,specular:0x333333}),wh=cm(0xf2f2f2),sil=new THREE.MeshPhongMaterial({color:0xc9ced8,shininess:90});
+ for(const x of[15,-8,-16])for(const sd of[-1,1]){const t=new THREE.Mesh(CY,TIRE);t.rotation.x=Math.PI/2;t.scale.set(4.4,3.4,4.4);t.position.set(x,4.4,sd*8.2);t.castShadow=true;g.add(t);
+  const hb=new THREE.Mesh(CY,HUB);hb.rotation.x=Math.PI/2;hb.scale.set(2.4,3.5,2.4);hb.position.set(x,4.4,sd*8.2);g.add(hb)}
+ box(g,DK,44,2.4,16,-1,6.4,0);                       // chassis
+ box(g,m,11,15,19,16,14.2,0);box(g,GLS,.6,6.5,16,21.8,17.2,0);box(g,GLS,6,6,.6,17,17.2,9.55);box(g,GLS,6,6,.6,17,17.2,-9.55);box(g,DK,2,3,19.6,22.4,7.4,0);box(g,HL,.8,2,3,22.1,10.6,6.4);box(g,HL,.8,2,3,22.1,10.6,-6.4);
+ box(g,GM,2.4,2,6,16,22.6,0);                         // cab beacon
+ const tk=new THREE.Mesh(CY,m);tk.rotation.z=Math.PI/2;tk.scale.set(8.6,30,8.6);tk.position.set(-5.5,16.2,0);tk.castShadow=true;g.add(tk);
+ for(const x of[-18,-5.5,7]){const b=new THREE.Mesh(CY,wh);b.rotation.z=Math.PI/2;b.scale.set(8.75,1.6,8.75);b.position.set(x,16.2,0);g.add(b)}
+ for(const x of[-20.6,9.6]){const c=new THREE.Mesh(SP,sil);c.scale.set(2,8.2,8.2);c.position.set(x,16.2,0);g.add(c)}
+ box(g,sil,4,1.6,4,-5.5,25.1,0);box(g,DK,.4,1.2,7,-5.5,25.9,0);
+ for(const sd of[-1,1]){const d=box(g,cm(0xd22a1e),5.4,5.4,.4,-5.5,16.2,sd*8.9);d.rotation.z=Math.PI/4;const e=box(g,cm(0xffd23d),3,3,.5,-5.5,16.2,sd*8.95);e.rotation.z=Math.PI/4}
+ box(g,TL,1,2,4,-22.4,7.4,6);box(g,TL,1,2,4,-22.4,7.4,-6);box(g,DK,1.6,2.4,19,-22,6.4,0);
+ return g}
 function heli(army){const g=new THREE.Group(),m=bm(army?0x2f3d22:0x161b26),b=new THREE.Mesh(BX,m),r=new THREE.Group();b.scale.set(40,13,13);g.add(b);box(g,m,26,2.5,2.5,-30,2,0);
  box(r,DK,70,.8,3,0,0,0);box(r,DK,3,.8,70,0,0,0);r.position.y=9;g.add(r);g.userData.rot=r;return g}
 (function(){const g=new THREE.Group();
@@ -902,11 +952,11 @@ function build(e){const t=e.type,g=new THREE.Group();
  if(t==='off')return OFFICER(e);if(t==='heli')return heli(e.army);
  if(t==='tank')return vehicle(0x3b4a2c,56,28,10,0,g=>{box(g,bm(0x2f3b24),26,7,18,0,18,0);const b=new THREE.Mesh(CY,DK);b.scale.set(2,34,2);b.rotation.z=Math.PI/2;b.position.set(26,19,0);g.add(b)});
  if(t==='apc')return vehicle(0x2d3a2a,46,24,15,1);if(t==='swat')return vehicle(0x10131b,46,22,14,1);
- if(t==='parked')return e.big?vehicle(0x10131b,46,22,14,1):vehicle(0x222a3c,34,18,10,1);
- if(t==='patrol')return vehicle(0x222a3c,34,18,10,1);if(t==='ab')return vehicle(0x7a5d1a,34,18,10);if(t==='pcar')return buildPlayerCar();
+ if(t==='parked'&&e.own)return e.skin?build(e.skin):buildPlayerCar();if(t==='parked')return e.big?vehicle(0x10131b,46,22,14,1):vehicle(0x222a3c,34,18,10,1);
+ if(t==='patrol')return vehicle(0x222a3c,34,18,10,1);if(t==='ab')return vehicle(0x7a5d1a,34,18,10);if(t==='pcar')return e.skin?build(e.skin):buildPlayerCar();
  if(t==='bus')return vehicle(e.col,60,22,22);
  if(t==='ice')return vehicle(e.col,42,20,15,0,g=>{const c=new THREE.Mesh(new THREE.ConeGeometry(6,14,8),bm(0xffe0a0));c.position.y=29;g.add(c)});
- if(t==='gas')return vehicle(e.col,36,18,10,0,g=>{const c=new THREE.Mesh(CY,bm(0xb83d12));c.scale.set(7,16,7);c.rotation.x=Math.PI/2;c.position.y=18;g.add(c);box(g,GM,4,4,4,0,28,0)});
+ if(t==='gas')return tanker(e.col);
  return vehicle(e.col,36,18,10)}
 function ens(e,slot,fn){if(!e[slot]){const m=fn();scene.add(m);pool.push(m);e[slot]=m;m.userData.e=e;m.userData.slot=slot}const m=e[slot];m.userData.f=fr;return m}
 function place(m,e){m.position.set(e.x,e.gy||0,e.y);m.rotation.y=-(e.a||0)}
@@ -931,9 +981,9 @@ function mini(){const m=140,k=m/3200;mg.fillStyle='rgba(14,18,28,.88)';mg.fillRe
 function render(dt){fr++;RDT=dt||.016;const f=Math.floor(T*8)%2;LR.color.setHex(f?0xff3b4e:0x2a0a10);LB.color.setHex(f?0x0a1230:0x3d8bff);GM.color.setHex(Math.floor(T*4)%2?0xffe14d:0xc0392b);
  ca=-3*Math.PI/4;const fpv=st==='play'&&!!P.foot;camMode=fpv||st==='arrest'?1:0;
  const tg=gh(P.x,P.y);P.gy=P.gy===undefined?tg:P.gy+(tg-P.gy)*Math.min(1,14*dt);
- const lean=((K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0))*P.v*.0003,pc2=ens(P,'m',()=>buildPlayerCar()),pp=ens(P,'mp',PLAYERH);
+ const lean=((K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0))*P.v*.0003,pc2=ens(P,'m',()=>P.skin?build(P.skin):buildPlayerCar()),pp=ens(P,'mp',PLAYERH);
  pc2.visible=!P.foot;pp.visible=!!P.foot&&!fpv;place(pc2,P);place(pp,P);pc2.rotation.x=lean;
- const pil=()=>{const c=new THREE.Mesh(CY,new THREE.MeshBasicMaterial({color:0xffc43d,transparent:true,opacity:.35,fog:false}));c.scale.set(3,400,3);c.position.y=200;return c},sc=ens(Sx,'m',()=>{const g=vehicle(0xf5b021,34,18,10);g.add(pil());return g}),sp=ens(Sx,'mp',()=>{const g=SUSPECT();g.add(pil());return g});sc.visible=!Sx.foot;sp.visible=!!Sx.foot;place(sc,Sx);place(sp,Sx);anim(pp,P,dt);anim(sp,Sx,dt);
+ const pil=()=>{const c=new THREE.Mesh(CY,new THREE.MeshBasicMaterial({color:0xffc43d,transparent:true,opacity:.35,fog:false}));c.scale.set(3,400,3);c.position.y=200;return c},sc=ens(Sx,'m',()=>{const g=Sx.skin?build(Sx.skin):vehicle(0xf5b021,34,18,10);g.add(pil());return g}),sp=ens(Sx,'mp',()=>{const g=SUSPECT();g.add(pil());return g});sc.visible=!Sx.foot;sp.visible=!!Sx.foot;place(sc,Sx);place(sp,Sx);anim(pp,P,dt);anim(sp,Sx,dt);
  if(!Sx.foot){sc.rotation.x=clamp(-(Sx.steerVel||0)*(Sx.v||0)*.00028,-.22,.22)}
  sync([...V,...C,...Z,...fx,...strips,ab,pc]);city();ground.position.set(Math.round(P.x/S)*S,0,Math.round(P.y/S)*S);sun.position.set(P.x+350,700,P.y+250);sun.target.position.set(P.x,0,P.y);
  const w=st==='intro'?Math.sin(clamp(it/INTRO,0,1)*Math.PI)*.55:0,D=(vw>700?vw*.19:0)*720/vh*tl;
@@ -941,7 +991,7 @@ function render(dt){fr++;RDT=dt||.016;const f=Math.floor(T*8)%2;LR.color.setHex(
  const k2=Math.min(1,dt*(st==='intro'?2.5:5));cfx+=(txc-cfx)*k2;cfy+=(tyc-cfy)*k2;camr.position.set(cfx+400+(Math.random()-.5)*sh,700,cfy+400+(Math.random()-.5)*sh);camr.lookAt(cfx,0,cfy);let cam=camr;
 scene.background=camMode?SKY:GRS;scene.fog.near=camMode?320:1e5;scene.fog.far=camMode?1100:2e5;vm.visible=fpv;document.body.classList.toggle('fpv',fpv);
 if(camMode){camp.aspect=vw/vh;cam=camp;
- if(fpv){const tk=P.tk>0?P.tk/.4:1,eh=(P.stun>0?9:20)+Math.sin(P.ph||0)*.5*Math.min(1,(P.spd||0)/150);
+ if(fpv){const tk=P.tk>0?P.tk/.4:1,eh=(P.stun>0?10:21)+Math.sin(P.ph||0)*.5*Math.min(1,(P.spd||0)/150);
   camp.fov=72+(P.tk>0?(1-tk)*14:0);camp.position.set(P.x,eh,P.y);camp.lookAt(P.x+Math.cos(P.a)*60,eh-(P.tk>0?(1-tk)*32:P.stun>0?4:0),P.y+Math.sin(P.a)*60);ca=P.a;
   vk=Math.max(0,vk-dt*5);vm.position.set(Math.sin((P.ph||0)*.5)*.4,-Math.abs(Math.sin(P.ph||0))*.5+(P.tk>0?-3:0)+vk*.8,vk*3.5);vm.rotation.x=vk*.12;flash.visible=vk>.7}
  else cinCam(dt);
@@ -1045,4 +1095,5 @@ renderGarage();
 reset();
 ui('title');
 requestAnimationFrame(loop);
-</script></body></html>
+</script>
+</body></html>
