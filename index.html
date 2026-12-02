@@ -9,7 +9,8 @@
 <div id="tip" class="p"><b>B</b> backup, <b>F</b> taser, <b>E</b> exit or enter car, <b>+ -</b> threat</div>
 <div id="menu" class="p" hidden><h2>Request backup</h2><div id="opts"></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 9 to dispatch, B to close. Time slows while this is open.</p></div>
 <canvas id="mm" width="140" height="140"></canvas><div id="arr">▼</div><div id="ring"><b id="ra">▲</b><i id="rd"></i></div>
-<div id="stars"></div><div id="cash" class="p">$ <span id="cv">0</span></div><div id="sc" class="p">♛ <span id="sv">0</span></div>
+<div id="stars"></div><div id="cash" class="p">$ <span id="cv">0</span></div><div id="sc" class="p">♛ <span id="sv">1000</span></div>
+<div id="cin" hidden><div class="bar top"></div><div class="bar bot"></div><div id="cap">All units: suspect vehicle fleeing the scene<small>Press Enter to skip</small></div></div>
 <div id="scr"><div class="p menu-card">
   <div class="menu-header">
     <div><span class="badge">3D PURSUIT</span><h1 id="t1">Code Blue</h1></div>
@@ -33,6 +34,7 @@
   <div class="controls-box">
     <p><kbd>W</kbd><kbd>S</kbd> gas/brake, <kbd>A</kbd><kbd>D</kbd> steer, <kbd>Shift</kbd> boost, <kbd>Space</kbd> handbrake</p>
     <p><kbd>E</kbd> enter/exit car, <kbd>F</kbd> taser, <kbd>B</kbd> backup, <kbd>+</kbd><kbd>-</kbd> threat level</p>
+    <p>Driving on grass or sidewalks is slower than the road.</p>
   </div>
   <button id="go">Start pursuit</button>
 </div></div>
