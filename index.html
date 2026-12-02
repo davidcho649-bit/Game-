@@ -21,6 +21,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 .o:hover:not(:disabled){border-color:var(--blue);background:#1b2438}
 .o:disabled{opacity:.45;cursor:default}
 .o kbd{flex:none}.o span{flex:1}.o small{display:block;color:var(--dim)}.o em{font-style:normal;color:var(--gold);font-size:13px}
+#pause{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:18px 34px;text-align:center;z-index:8;font-size:28px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+#pause small{display:block;margin-top:4px;font-size:13px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--dim)}
 /* end screen card */
 #scr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,8,12,.72);backdrop-filter:blur(4px);z-index:10}
 #scr .menu-card{width:min(480px,92vw);padding:22px 24px;text-align:left;max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.6)}
@@ -74,8 +76,9 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
 <canvas id="c"></canvas>
 <div id="hud" class="p"><div><span>Suspect escapes in</span><span id="tm">5:00</span></div><div><span id="st"></span><span>+ or - changes threat</span></div><div id="bar"><div id="fill"></div></div><div id="hint"></div></div>
 <div id="toast" class="p"></div>
-<div id="tip" class="p"><b>B</b> backup, <b>F</b> taser, <b>E</b> exit or enter car, <b>+ -</b> threat</div>
+<div id="tip" class="p"><b>B</b> backup, <b>F</b> taser, <b>E</b> exit or enter car, <b>+ -</b> threat, <b>P</b> pause, <b>M</b> mute</div>
 <div id="menu" class="p" hidden><h2>Request backup</h2><div id="opts"></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 9 to dispatch, B to close. Time slows while this is open.</p></div>
+<div id="pause" class="p" hidden>Paused<small>Press P to resume</small></div>
 <canvas id="mm" width="140" height="140"></canvas><div id="arr">▼</div><div id="ring"><b id="ra">▲</b><i id="rd"></i></div>
 <div id="stars"></div><div id="cash" class="p">$ <span id="cv">0</span></div><div id="sc" class="p">♛ <span id="sv">1000</span></div>
 <div id="cin" hidden><div class="bar top"></div><div class="bar bot"></div><div id="cap">All units: suspect vehicle fleeing the scene<small>Press Enter to skip</small></div></div>
@@ -94,6 +97,7 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
     <div class="controls-box">
       <p><kbd>W</kbd><kbd>S</kbd> gas/brake, <kbd>A</kbd><kbd>D</kbd> steer, <kbd>Shift</kbd> boost, <kbd>Space</kbd> handbrake</p>
       <p><kbd>E</kbd> enter/exit car, <kbd>F</kbd> taser, <kbd>B</kbd> backup, <kbd>+</kbd><kbd>-</kbd> threat level</p>
+      <p><kbd>P</kbd> pause, <kbd>M</kbd> mute sound</p>
       <p>Grass and sidewalks are slower than the road. Crashed civilians stay where they stop.</p>
     </div>
   </div>
@@ -151,18 +155,45 @@ const CAR_TYPES=[
 const CAR_COLORS=[0xe8ecf5,0x1a2234,0x181a1f,0xb82828,0xd4a017,0x2d6a4f];
 const LIGHT_STYLES=[{id:'rb',n:'Red / Blue'},{id:'bb',n:'All Blue'},{id:'aw',n:'Amber'},{id:'none',n:'Undercover'}];
 let cfg={type:0,col:0,light:0};
-let st='title',menu=false,K={},T=0,P,Sx,V,strips,cds,Z,ab,pc,boxT,bailAt,el,cash=0,star=1,C=[],fx=[],sh=0,it=0;
+let st='title',menu=false,paused=false,K={},T=0,P,Sx,V,strips,cds,Z,ab,pc,boxT,bailAt,el,cash=0,star=1,C=[],fx=[],sh=0,it=0;
 const INTRO=2.4;
-function ui(s){st=s;document.body.classList.toggle('nohud',s==='title'||s==='intro');$('title').hidden=s!=='title';$('scr').hidden=s!=='end';$('cin').hidden=s!=='intro';if(s!=='title')$('gpanel').hidden=true}
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();K[k]=1;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
+
+/* ---------------- sound (WebAudio, no files) ---------------- */
+let AC=null,muted=false,so=null,sg=null;
+function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state==='suspended')AC.resume()}
+function tone(f0,f1,dur,type,vol){if(!AC||muted)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);g.gain.setValueAtTime(vol||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur)}
+function noise(dur,vol,lp){if(!AC||muted)return;const n=(AC.sampleRate*dur)|0,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=lp||1200;s.buffer=b;g.gain.value=vol||.2;s.connect(f);f.connect(g);g.connect(AC.destination);s.start()}
+const sfx={lc:0,
+ crash(){const n=performance.now();if(n-sfx.lc<150)return;sfx.lc=n;noise(.22,.25,900);tone(140,45,.2,'sawtooth',.1)},
+ boom(){noise(.8,.4,500);tone(100,28,.7,'sawtooth',.18)},
+ zap(){tone(2000,250,.18,'sawtooth',.06)},
+ screech(){noise(.55,.07,3200);tone(900,600,.5,'sawtooth',.03)}};
+function sirenUpdate(){if(!AC)return;
+ if(!so){so=AC.createOscillator();sg=AC.createGain();so.type='triangle';sg.gain.value=0;so.connect(sg);sg.connect(AC.destination);so.start()}
+ so.frequency.value=650+250*Math.sin(T*5.5);
+ sg.gain.value=(!muted&&!paused&&(st==='play'||st==='intro'))?.018:0}
+
+function ui(s){st=s;paused=false;$('pause').hidden=true;document.body.classList.toggle('nohud',s==='title'||s==='intro');$('title').hidden=s!=='title';$('scr').hidden=s!=='end';$('cin').hidden=s!=='intro';if(s!=='title')$('gpanel').hidden=true}
+function setPause(v){paused=v;$('pause').hidden=!v;if(v)menu=false}
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();K[k]=1;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();
+ if(k==='m'&&!e.repeat){muted=!muted;toast(muted?'Sound off':'Sound on');return}
  if(st==='title'){if(['enter',' ','a','d','arrowleft','arrowright'].includes(k)&&!e.repeat)startIntro();return}
  if(st==='intro'){if((k==='enter'||k===' ')&&!e.repeat)endIntro();return}
- if(st!=='play')return;if(k==='b'&&!e.repeat)menu=!menu;else if(k==='escape')menu=false;else if(k==='='||k==='+')setStar(1);else if(k==='-')setStar(-1);else if(menu&&k>='1'&&k<='9')call(+k-1);else if(!menu&&k==='f')tase();else if(!menu&&k==='e'&&!e.repeat)ride()});
-addEventListener('keyup',e=>K[e.key.toLowerCase()]=0);addEventListener('blur',()=>K={});
+ if(st!=='play')return;
+ if(paused){if((k==='p'||k==='escape')&&!e.repeat)setPause(false);return}
+ if(k==='p'&&!e.repeat){setPause(true);return}
+ if(k==='b'&&!e.repeat)menu=!menu;else if(k==='escape'){if(menu)menu=false;else setPause(true)}else if(k==='='||k==='+')setStar(1);else if(k==='-')setStar(-1);else if(menu&&k>='1'&&k<='9')call(+k-1);else if(!menu&&k==='f')tase();else if(!menu&&k==='e'&&!e.repeat)ride()});
+addEventListener('keyup',e=>K[e.key.toLowerCase()]=0);
+addEventListener('pointerdown',audio);
+addEventListener('blur',()=>{K={};if(st==='play')setPause(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='play')setPause(true)});
 function nb(cx,cy){return[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>hasRoad(cx,cy,d[0],d[1])).map(d=>[cx+d[0],cy+d[1]])}
 function pick(v,sc){let o=nb(v.cx,v.cy),f=o.filter(n=>!(n[0]===v.px&&n[1]===v.py));if(f.length)o=f;if(!o.length){v.tx=v.cx;v.ty=v.cy;return}let b=o[0],bs=-1e9;for(const n of o){const s=sc(n[0]*S,n[1]*S)+Math.random()*20;if(s>bs){bs=s;b=n}}v.tx=b[0];v.ty=b[1]}
 function mk(type,gx,gy,sp,sc){const v={type,x:gx*S,y:gy*S,a:0,cx:gx,cy:gy,px:-1,py:-1,sp,life:70,stun:0,spike:0};pick(v,sc);return v}
 const copSc=(x,y)=>-H(x-Sx.x,y-Sx.y);
+/* flanking cops aim for the point ahead of the suspect so they can cut it off */
+function aheadPt(){if(Sx.foot||(Sx.tx===Sx.cx&&Sx.ty===Sx.cy))return Sx;return{x:Sx.x+(Sx.tx-Sx.cx)*420,y:Sx.y+(Sx.ty-Sx.cy)*420}}
+const copFl=(x,y)=>{const a=aheadPt();return -H(x-a.x,y-a.y)};
 const bonus=()=>Math.max(0,Math.round(1000-el*1000/300));
 function threats(){const t=[{x:P.x,y:P.y,w:P.foot?.6:1.2}];for(const c of V){if(c.type==='heli')continue;t.push({x:c.x,y:c.y,w:c.rb?2:c.type==='tank'?1.4:1})}for(const c of C)if(c.dead)t.push({x:c.x,y:c.y,w:.8});return t}
 function segD(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1,t=clamp(((px-ax)*dx+(py-ay)*dy)/l,0,1);return H(px-ax-dx*t,py-ay-dy*t)}
@@ -175,47 +206,69 @@ function susSc(x,y){const T2=threats(),ex=nb(nd(x),nd(y)),ok=Sx&&!Sx.foot,ax=ok?
  return s}
 function drive(v,dt,sp,sc){const X=v.tx*S,Y=v.ty*S,dx=X-v.x,dy=Y-v.y,d=H(dx,dy),s=sp*dt;v.a=turn(v.a,Math.atan2(dy,dx),9*dt);
  if(d<=s){v.x=X;v.y=Y;v.px=v.cx;v.py=v.cy;v.cx=v.tx;v.cy=v.ty;pick(v,sc)}else{v.x+=dx/d*s;v.y+=dy/d*s}}
-function reset(){citySeed=(Math.random()*1e6|0)+1;P={x:800,y:522,a:Math.PI/2,v:0,foot:0,cd:0};V=[];C=[];Sx=mk('sus',0,2,340,susSc);Sx.x=-420;Sx.y=2*S;Sx.a=0;strips=[];Z=[];ab=null;pc=null;cds=Array(9).fill(0);star=1;cash=0;fx=[];el=0;boxT=0;bailAt=0;menu=false}
-function startIntro(){if(st==='intro'||st==='play')return;reset();it=0;ui('intro')}
+function seedTraffic(){for(let i=0;i<10;i++)spawnCiv(300,1100)}
+function reset(keep){if(!keep){citySeed=(Math.random()*1e6|0)+1;C=[]}
+ P={x:800,y:522,a:Math.PI/2,v:0,foot:0,cd:0};V=[];Sx=mk('sus',0,2,340,susSc);Sx.x=-420;Sx.y=2*S;Sx.a=0;strips=[];Z=[];ab=null;pc=null;cds=Array(9).fill(0);star=1;cash=0;fx=[];el=0;boxT=0;bailAt=0;menu=false;
+ if(!keep)seedTraffic()}
+function startIntro(){if(st==='intro'||st==='play')return;audio();reset(st==='title');it=0;ui('intro')}
 function endIntro(){Sx.x=Math.max(Sx.x,-420+800*INTRO);const g=Math.ceil(Sx.x/S);Sx.y=2*S;Sx.cx=g-1;Sx.cy=2;Sx.px=g-2;Sx.py=2;Sx.tx=g;Sx.ty=2;ui('play');toast('Suspect is running. Get after them!')}
 function intro(dt){it+=dt;Sx.x+=800*dt;Sx.y=2*S;Sx.a=0;if(it>=INTRO)endIntro()}
 function toast(m){const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,2200)}
 function setStar(d){star=clamp(star+d,1,5);toast('Threat level '+star)}
 function call(i){const b=BK[i];if(cds[i]>0||star<b.s)return;cds[i]=b.cd;menu=false;
- const dd=H(Sx.x-P.x,Sx.y-P.y)||1,kk=Math.min(550,dd*.6)/dd,gx=nd(P.x+(Sx.x-P.x)*kk),gy=nd(P.y+(Sx.y-P.y)*kk),add=(t,sp)=>{const v=mk(t,gx,gy,sp,copSc);v.a=Math.atan2(Sx.y-v.y,Sx.x-v.x);V.push(v)};
- if(i===8){const f=mk('patrol',gx,gy,370,copSc),ux=f.tx-gx,uy=f.ty-gy;for(let q=0;q<3;q++){const v=q?{...f}:f;v.x=gx*S-ux*q*46;v.y=gy*S-uy*q*46;v.a=Math.atan2(uy,ux);V.push(v)}}else if(i===0)add('patrol',370);else if(i===2)add('swat',300);else if(i===5)add('apc',330);else if(i===6)add('tank',215);
+ const dd=H(Sx.x-P.x,Sx.y-P.y)||1,kk=Math.min(550,dd*.6)/dd,gx=nd(P.x+(Sx.x-P.x)*kk),gy=nd(P.y+(Sx.y-P.y)*kk),add=(t,sp)=>{const fl=t==='patrol'&&Math.random()<.5,v=mk(t,gx,gy,sp,fl?copFl:copSc);v.fl=fl;v.a=Math.atan2(Sx.y-v.y,Sx.x-v.x);V.push(v)};
+ if(i===8){const f=mk('patrol',gx,gy,370,copSc),ux=f.tx-gx,uy=f.ty-gy;for(let q=0;q<3;q++){const v=q?{...f}:f;v.x=gx*S-ux*q*46;v.y=gy*S-uy*q*46;v.a=Math.atan2(uy,ux);v.fl=q===2;V.push(v)}}else if(i===0)add('patrol',370);else if(i===2)add('swat',300);else if(i===5)add('apc',330);else if(i===6)add('tank',215);
  else if(i===3||i===7){const a=Math.random()*6.28;V.push({type:'heli',army:i===7,x:P.x+Math.cos(a)*800,y:P.y+Math.sin(a)*800,a:0,ph:0,life:50})}
  else{let tx=Sx.tx*S,ty=Sx.ty*S;if(H(tx-Sx.x,ty-Sx.y)<160){const n=nb(Sx.tx,Sx.ty).find(n=>!(n[0]===Sx.cx&&n[1]===Sx.cy));if(n){tx=n[0]*S;ty=n[1]*S}}
   if(i===1)strips.push({x:tx,y:ty,life:25});else{const a=Math.atan2(ty-Sx.y,tx-Sx.x)+Math.PI/2;for(const o of[-34,34])V.push({type:'parked',rb:1,x:tx+Math.cos(a)*o,y:ty+Math.sin(a)*o,a,life:40})}}
  toast('Dispatch: '+b.n)}
 const rnd=()=>Math.random()*100;
-function spawnCiv(){const a=Math.random()*6.28,r=650+Math.random()*450,t=Math.random(),k=t<.14?'gas':t<.24?'bus':t<.3?'ice':'car';
+function spawnCiv(r0=850,r1=1250){const a=Math.random()*6.28,r=r0+Math.random()*(r1-r0),t=Math.random(),k=t<.14?'gas':t<.24?'bus':t<.3?'ice':'car';
  const v=mk(k,nd(P.x+Math.cos(a)*r),nd(P.y+Math.sin(a)*r),k==='bus'?120:k==='gas'?175:150+Math.random()*90,rnd);
  v.col=k==='gas'?'#e8641a':k==='bus'?'#2a9d8f':k==='ice'?'#f7a8c8':['#c0392b','#2e86c1','#27ae60','#8e44ad','#d4ac0d','#8a96a6'][Math.random()*6|0];
  v.a=Math.atan2(v.ty*S-v.y,v.tx*S-v.x);C.push(v)}
-function boom(v){cash+=200;fx.push({x:v.x,y:v.y,t:0});sh=16;const hit=C.filter(o=>o!==v&&o.type==='gas'&&H(o.x-v.x,o.y-v.y)<130);C=C.filter(o=>o!==v&&!hit.includes(o));
+function boom(v){sfx.boom();cash+=200;fx.push({x:v.x,y:v.y,t:0});sh=16;const hit=C.filter(o=>o!==v&&o.type==='gas'&&H(o.x-v.x,o.y-v.y)<130);C=C.filter(o=>o!==v&&!hit.includes(o));
  if(!P.foot&&H(P.x-v.x,P.y-v.y)<130)P.v*=.3;
  if(H(Sx.x-v.x,Sx.y-v.y)<130){if(!Sx.foot)bail('Gas car explosion wrecks the suspect’s car!');Sx.stun=2.5}
  hit.forEach(boom)}
-/* title-screen traffic: just drives around, no collisions */
-function ambient(dt){while(C.length<8)spawnCiv();C=C.filter(v=>H(v.x-P.x,v.y-P.y)<1500);for(const v of C)drive(v,dt,v.sp,rnd)}
+function flip(v){const ox=v.tx,oy=v.ty;v.tx=v.cx;v.ty=v.cy;v.cx=ox;v.cy=oy}
+/* civilians drive in a right-hand lane, brake for anything ahead, and U-turn if stuck */
+function civDrive(v,dt){
+ if(v.sf===undefined)v.sf=1;
+ const dx=v.tx-v.cx,dy=v.ty-v.cy;let blocked=0;
+ if(dx||dy){const lim=v.type==='bus'?70:56,chk=o=>{const rx=o.x-v.x,ry=o.y-v.y,f=rx*dx+ry*dy,l=Math.abs(-rx*dy+ry*dx);return f>0&&f<lim&&l<26};
+  if(!P.foot&&chk(P))blocked=1;
+  if(!blocked&&!Sx.foot&&chk(Sx))blocked=1;
+  if(!blocked)for(const c of V){if(c.type!=='heli'&&c.type!=='off'&&chk(c)){blocked=1;break}}
+  if(!blocked)for(const c of C){if(c!==v&&chk(c)){blocked=1;break}}}
+ v.sf+=((blocked?0:1)-v.sf)*Math.min(1,(blocked?8:2)*dt);
+ v.wait=blocked?(v.wait||0)+dt:0;
+ if(v.wait>3){flip(v);v.wait=0;v.sf=.3;return}
+ const X=v.tx*S-dy*20,Y=v.ty*S+dx*20,ddx=X-v.x,ddy=Y-v.y,d=H(ddx,ddy),s=v.sp*v.sf*dt;
+ v.a=turn(v.a,Math.atan2(ddy,ddx),9*dt);
+ if(d<=s){v.x=X;v.y=Y;v.px=v.cx;v.py=v.cy;v.cx=v.tx;v.cy=v.ty;pick(v,rnd)}else{v.x+=ddx/d*s;v.y+=ddy/d*s}}
+/* title / cutscene traffic: just drives around, no collisions */
+function ambient(dt){while(C.length<8)spawnCiv();C=C.filter(v=>H(v.x-P.x,v.y-P.y)<1500);for(const v of C)civDrive(v,dt)}
+function wreck(v){if(!v.dead){v.dead=1;sfx.crash()}}
 function traffic(dt){while(C.filter(c=>!c.dead).length<16)spawnCiv();C=C.filter(v=>H(v.x-P.x,v.y-P.y)<1500);
- for(const v of [...C]){if(!C.includes(v))continue;if(!v.dead)drive(v,dt,v.sp,rnd);const big=v.type==='bus'?30:24,wt=v.dead?1e4:v.type==='bus'?2.5:.9;
-  if(!P.foot&&H(v.x-P.x,v.y-P.y)<big){if(v.type==='gas'&&Math.abs(P.v)>160){boom(v);continue}sep(P,v,big,1,wt);P.v*=.7;v.dead=1;sh=6}
-  if(!Sx.foot&&H(v.x-Sx.x,v.y-Sx.y)<big){if(v.type==='gas'){boom(v);continue}Sx.stun=Math.max(Sx.stun,v.type==='bus'?1.3:.7);if(!v.dead)cash+=25;sep(Sx,v,big,1,wt);v.dead=1}
-  for(const c of V){if(['heli','off'].includes(c.type))continue;const q=H(c.x-v.x,c.y-v.y)||1;if(q<big+4){if(v.type==='gas'){boom(v);break}c.stun=Math.max(c.stun||0,.9);sep(c,v,big+4,1.2,wt);v.dead=1}}
+ for(const v of [...C]){if(!C.includes(v))continue;
+  if(v.dead){v.dt=(v.dt||0)+dt;if(v.dt<8&&Math.random()<dt*4)fx.push({x:v.x,y:v.y,t:.05,smoke:1})}else civDrive(v,dt);
+  const big=v.type==='bus'?30:24,wt=v.dead?1e4:v.type==='bus'?2.5:.9;
+  if(!P.foot&&H(v.x-P.x,v.y-P.y)<big){if(v.type==='gas'&&Math.abs(P.v)>160){boom(v);continue}sep(P,v,big,1,wt);P.v*=.7;wreck(v);sh=6}
+  if(!Sx.foot&&H(v.x-Sx.x,v.y-Sx.y)<big){if(v.type==='gas'){boom(v);continue}Sx.stun=Math.max(Sx.stun,v.type==='bus'?1.3:.7);if(!v.dead)cash+=25;sep(Sx,v,big,1,wt);wreck(v)}
+  for(const c of V){if(['heli','off'].includes(c.type))continue;const q=H(c.x-v.x,c.y-v.y)||1;if(q<big+4){if(v.type==='gas'){boom(v);break}c.stun=Math.max(c.stun||0,.9);sep(c,v,big+4,1.2,wt);wreck(v)}}
   if(!C.includes(v))continue;
   if(v.type==='gas')for(const z of Z)if(H(z.x-v.x,z.y-v.y)<24){boom(v);break}}
  for(let i=fx.length-1;i>=0;i--)if((fx[i].t+=dt)>.6)fx.splice(i,1)}
 function copUpdate(v,dt){v.stun=Math.max(0,(v.stun||0)-dt);const dx=Sx.x-v.x,dy=Sx.y-v.y,d=H(dx,dy),onV=Math.abs(v.x-nd(v.x)*S)<14,onH=Math.abs(v.y-nd(v.y)*S)<14;
  const al=d<750&&d>1&&((onV&&Math.abs(dx)<30)||(onH&&Math.abs(dy)<30))&&road(v.x+dx/d*28,v.y+dy/d*28);
  if(al){v.a=turn(v.a,Math.atan2(dy,dx),8*dt);if(d>38){const s=Math.min(v.sp*(v.stun>0?.35:1)*dt,d-38);v.x+=dx/d*s;v.y+=dy/d*s}v.dir=1}
- else{if(v.dir){v.dir=0;v.cx=v.tx=nd(v.x);v.cy=v.ty=nd(v.y);v.px=v.py=-1}drive(v,dt,v.sp*(v.stun>0?.35:1),copSc)}}
+ else{if(v.dir){v.dir=0;v.cx=v.tx=nd(v.x);v.cy=v.ty=nd(v.y);v.px=v.py=-1}drive(v,dt,v.sp*(v.stun>0?.35:1),v.fl&&d>260?copFl:copSc)}}
 function end(win,msg){ui('end');$('t1').textContent=win?'Suspect in custody':'Suspect escaped';
  $('t2').textContent=win?msg+' Arrest made after '+Math.floor(el)+' seconds.':'Five minutes passed and they got away clean. Box them in or get a taser on them sooner.';
  $('end-stats').textContent='Score: '+(bonus()+cash)+'  |  Cash: $'+cash;$('end-stats').hidden=false}
-function bail(m){cash+=150;ab={type:'ab',x:Sx.x,y:Sx.y,a:Sx.a};Sx.foot=1;Sx.fa=Sx.a;Sx.spike=0;Sx.bt=0;Sx.don=null;Sx.cut=null;boxT=0;toast(m)}
-function tase(){if(P.cd>0)return;P.cd=2;let a=P.a;const ta=Math.atan2(Sx.y-P.y,Sx.x-P.x);
+function bail(m){sfx.crash();cash+=150;ab={type:'ab',x:Sx.x,y:Sx.y,a:Sx.a};Sx.foot=1;Sx.fa=Sx.a;Sx.spike=0;Sx.bt=0;Sx.don=null;Sx.cut=null;boxT=0;toast(m)}
+function tase(){if(P.cd>0)return;P.cd=2;sfx.zap();let a=P.a;const ta=Math.atan2(Sx.y-P.y,Sx.x-P.x);
  if(H(Sx.x-P.x,Sx.y-P.y)<300&&Math.abs(Math.atan2(Math.sin(ta-a),Math.cos(ta-a)))<.6)a=ta;
  Z.push({x:P.x,y:P.y,vx:Math.cos(a)*900,vy:Math.sin(a)*900,life:.35,p:1})}
 function ride(){if(!P.foot){P.foot=1;pc={type:'pcar',x:P.x,y:P.y,a:P.a,gy:gh(P.x,P.y)};P.v=0;toast('On foot. Press E beside your car to get back in')}
@@ -249,7 +302,7 @@ function susThink(dt){Sx.rv=(Sx.rv||0)-dt;if(Sx.rv>0)return;
 /* ---- suspect evasive AI: donuts + off-road shortcuts ---- */
 const PURS=['patrol','swat','apc','tank'];
 function nearPurs(){let m=P.foot?1e9:H(P.x-Sx.x,P.y-Sx.y);for(const v of V)if(PURS.includes(v.type))m=Math.min(m,H(v.x-Sx.x,v.y-Sx.y));return m}
-function uturn(){const ox=Sx.tx,oy=Sx.ty;Sx.tx=Sx.cx;Sx.ty=Sx.cy;Sx.cx=ox;Sx.cy=oy}
+function uturn(){flip(Sx)}
 function donut(dt){const d=Sx.don;d.t+=dt;Sx.a+=2*Math.PI/.85*d.dir*dt;
  const nx=Sx.x+Math.cos(Sx.a)*190*dt,ny=Sx.y+Math.sin(Sx.a)*190*dt;if(road(nx,ny,-6)){Sx.x=nx;Sx.y=ny}
  d.s-=dt;if(d.s<=0){d.s=.07;fx.push({x:Sx.x,y:Sx.y,t:.05,smoke:1})}
@@ -284,7 +337,7 @@ function susAI(dt,spd,box){Sx.dcd=Math.max(0,(Sx.dcd||0)-dt);Sx.ccd=Math.max(0,(
  if(Sx.don){donut(dt);return}
  if(Sx.cut){cutMove(dt,spd);return}
  const near=nearPurs();
- if(near<100&&Sx.dcd<=0&&Sx.spike<=0&&Math.random()<(box>=1?5:1.4)*dt){Sx.don={t:0,dir:Math.random()<.5?-1:1,s:0};Sx.dcd=6+Math.random()*4;toast('Suspect pulls a donut to shake you!');return}
+ if(near<100&&Sx.dcd<=0&&Sx.spike<=0&&Math.random()<(box>=1?5:1.4)*dt){Sx.don={t:0,dir:Math.random()<.5?-1:1,s:0};Sx.dcd=6+Math.random()*4;sfx.screech();toast('Suspect pulls a donut to shake you!');return}
  if(tryCut(near<700))return;
  susThink(dt);drive(Sx,dt,spd,susSc)}
 
@@ -370,7 +423,7 @@ function city(){const ci=Math.round(P.x/S),cj=Math.round(P.y/S);let k=0;
   e.visible=f.visible=!pol&&!isPark;
   e2.visible=f2.visible=isPark&&!pol;
   if(isPark){e2.scale.set(4,12,4);e2.position.set(cx-30,9.8,cz+24);f2.scale.set(17,17,17);f2.position.set(cx-30,23.8,cz+24)}}}
-const bm=c=>new THREE.MeshLambertMaterial({color:c}),LR=new THREE.MeshBasicMaterial({color:0xff3b4e}),LB=new THREE.MeshBasicMaterial({color:0x3d8bff}),GM=new THREE.MeshBasicMaterial({color:0xffe14d}),HL=new THREE.MeshBasicMaterial({color:0xfff2b0}),TL=new THREE.MeshBasicMaterial({color:0xd02030}),DK=bm(0x111318),GL=bm(0x9ec4ff);
+const bmc=new Map(),bm=c=>{let m=bmc.get(c);if(!m){m=new THREE.MeshLambertMaterial({color:c});bmc.set(c,m)}return m},LR=new THREE.MeshBasicMaterial({color:0xff3b4e}),LB=new THREE.MeshBasicMaterial({color:0x3d8bff}),GM=new THREE.MeshBasicMaterial({color:0xffe14d}),HL=new THREE.MeshBasicMaterial({color:0xfff2b0}),TL=new THREE.MeshBasicMaterial({color:0xd02030}),DK=bm(0x111318),GL=bm(0x9ec4ff);
 function box(g,m,sx,sy,sz,x,y,z){const o=new THREE.Mesh(BX,m);o.scale.set(sx,sy,sz);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o}
 function vehicle(col,L,W,h,lt,ex){const g=new THREE.Group(),m=bm(col);
  for(const a of[-.32,.32])for(const b of[-.5,.5]){const w=new THREE.Mesh(BX,DK);w.scale.set(9,9,W*.16);w.position.set(L*a,4.5,W*b);w.castShadow=true;g.add(w)}
@@ -422,7 +475,7 @@ function build(e){const t=e.type,g=new THREE.Group();
  return vehicle(e.col,36,18,10)}
 function ens(e,slot,fn){if(!e[slot]){const m=fn();scene.add(m);pool.push(m);e[slot]=m;m.userData.e=e;m.userData.slot=slot}const m=e[slot];m.userData.f=fr;return m}
 function place(m,e){m.position.set(e.x,e.gy||0,e.y);m.rotation.y=-(e.a||0)}
-function sync(L){for(const e of L){if(!e)continue;const m=ens(e,'m',()=>build(e));place(m,e);
+function sync(L){for(const e of L){if(!e)continue;const m=ens(e,'m',()=>build(e));place(m,e);m.rotation.z=e.dead?.09:0;
  if(e.vx!==undefined)m.rotation.y=-Math.atan2(e.vy,e.vx);
  else if(e.type==='heli'){m.position.y=60+Math.sin(T*3)*3;m.userData.rot.rotation.y=T*40}
  else if(e.t!==undefined&&!e.type){const r=e.smoke?6+e.t*38:20+e.t*230;m.scale.setScalar(r);m.position.y=e.smoke?r*.5+1:r*.3;m.children[0].material.opacity=e.smoke?Math.max(0,.55-e.t*.95):Math.max(0,.85-e.t*1.3)}}}
@@ -449,7 +502,7 @@ function render(dt){fr++;const f=Math.floor(T*8)%2;LR.color.setHex(f?0xff3b4e:0x
  else{const w=st==='intro'?Math.sin(clamp(it/INTRO,0,1)*Math.PI)*.55:0;txc=P.x+Math.cos(P.a)*P.v*.2+(Sx.x-P.x)*w;tyc=P.y+Math.sin(P.a)*P.v*.2+(Sx.y-P.y)*w}
  if(st==='title'||st==='end'){cfx=txc;cfy=tyc}
  const k2=Math.min(1,dt*(st==='intro'?2.5:5));cfx+=(txc-cfx)*k2;cfy+=(tyc-cfy)*k2;camr.position.set(cfx+400+(Math.random()-.5)*sh,700,cfy+400+(Math.random()-.5)*sh);camr.lookAt(cfx,0,cfy);R3.render(scene,camr);
- for(let i=pool.length-1;i>=0;i--){const m=pool[i];if(m.userData.f!==fr){scene.remove(m);if(m.userData.e[m.userData.slot]===m)m.userData.e[m.userData.slot]=null;pool.splice(i,1)}}
+ for(let i=pool.length-1;i>=0;i--){const m=pool[i];if(m.userData.f!==fr){scene.remove(m);const o=m.userData.e;if(o[m.userData.slot]===m)o[m.userData.slot]=null;if(o.t!==undefined&&!o.type&&m.children[0]&&m.children[0].material)m.children[0].material.dispose();pool.splice(i,1)}}
  const v=new THREE.Vector3(Sx.x,22,Sx.y).project(camr),vis=v.z<1&&Math.abs(v.x)<.92&&Math.abs(v.y)<.88;
  ar.style.left=(v.x+1)/2*vw+'px';ar.style.top=((1-v.y)/2*vh-34)+'px';ar.style.display=vis?'block':'none';
  const dx=Sx.x-P.x,dz=Sx.y-P.y,fw=dx*Math.cos(ca)+dz*Math.sin(ca),rx=-dx*Math.sin(ca)+dz*Math.cos(ca),l=H(rx,fw)||1,rr=Math.min(vw,vh)*.3;
@@ -459,7 +512,8 @@ function hud(){$('fill').style.width=Math.min(100,el/3)+'%';const l=Math.max(0,3
  $('st').textContent='★'.repeat(star)+'☆'.repeat(5-star);$('stars').textContent='★'.repeat(star)+'☆'.repeat(5-star);$('cv').textContent=cash;$('sv').textContent=bonus();$('menu').hidden=!menu;
  if(menu){const h='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span>Threat level '+'★'.repeat(star)+'☆'.repeat(5-star)+'</span><span><button onclick="setStar(-1)">−</button> <button onclick="setStar(1)">+</button></span></div>'+BK.map((b,i)=>{const lk=star<b.s;return '<button class="o" '+(cds[i]>0||lk?'disabled':'')+' onclick="call('+i+')"><kbd>'+(i+1)+'</kbd><span>'+b.n+'<small>'+b.d+'</small></span><em>'+(lk?'★'+b.s:cds[i]>0?Math.ceil(cds[i])+'s':'Ready')+'</em></button>'}).join('');if(hud.c!==h){hud.c=h;$('opts').innerHTML=h}}}
 let last=0;function loop(t){requestAnimationFrame(loop);T=t/1000;const dt=Math.min(.05,(t-last)/1000||0);last=t;
- if(st==='play')update(dt*(menu?.25:1));else if(st==='intro')intro(dt);else if(st==='title')ambient(dt);
+ if(st==='play'){if(!paused)update(dt*(menu?.25:1))}else if(st==='intro'){intro(dt);ambient(dt)}else if(st==='title')ambient(dt);
+ sirenUpdate();
  if(P){render(dt);if(st==='play')hud()}}
 function renderGarage(){
  $('car-types').innerHTML=CAR_TYPES.map((c,i)=>`<button type="button" class="g-btn${cfg.type===i?' active':''}" data-t="${i}">${c.n}</button>`).join('');
