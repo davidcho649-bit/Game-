@@ -20,6 +20,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 .o kbd{flex:none}.o span{flex:1}.o small{display:block;color:var(--dim)}.o em{font-style:normal;color:var(--gold);font-size:13px}
 #scr{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,8,12,.72);backdrop-filter:blur(4px);z-index:10}
 #scr .menu-card{width:min(480px,92vw);padding:22px 24px;text-align:left;max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+/* title screen: world visible, card on the left */
+#scr.title{justify-content:flex-start;padding-left:3vw;background:linear-gradient(90deg,rgba(6,8,12,.55),rgba(6,8,12,0) 60%);backdrop-filter:none}
+@media (max-width:700px){#scr.title{justify-content:center;padding-left:0;background:rgba(6,8,12,.6)}}
 .menu-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--blue);background:rgba(61,139,255,.15);border:1px solid rgba(61,139,255,.35);padding:2px 8px;border-radius:99px;margin-bottom:4px}
 #scr h1{margin:0 0 6px;font-size:30px;line-height:1.1}#scr p{color:var(--dim);margin:6px 0;font-size:13.5px}
@@ -40,4 +43,14 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 #go:hover{background:#5298ff}
 #mm{inset:auto;right:14px;bottom:14px;width:140px;height:140px;border:1px solid var(--line);border-radius:10px}#arr{position:fixed;color:var(--gold);font-size:26px;pointer-events:none;transform:translate(-50%,-50%);text-shadow:0 0 6px #000;font-size:34px}#ring{position:fixed;transform:translate(-50%,-50%);text-align:center;pointer-events:none;color:var(--gold);text-shadow:0 0 6px #000}#ring b{display:block;font-size:44px;line-height:1}#ring i{font-style:normal;font-size:14px;font-weight:700}
 #stars{position:fixed;top:10px;left:50%;transform:translateX(-50%);font-size:36px;color:#ffc43d;letter-spacing:4px;text-shadow:0 3px 0 #7a4a00;pointer-events:none}#cash,#sc{position:fixed;right:14px;padding:4px 14px;font:700 20px 'Courier New',monospace}#cash{top:14px;color:#7dff7d}#sc{top:58px;color:#ffc43d}
+/* hide gameplay HUD on the title screen and during the cutscene */
+body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #sc,body.nohud #mm,body.nohud #arr,body.nohud #ring,body.nohud #toast,body.nohud #menu{display:none!important}
+/* cutscene letterbox */
+#cin{position:fixed;inset:0;pointer-events:none;z-index:5}
+#cin .bar{position:absolute;left:0;right:0;height:11vh;background:#000;animation:bar .5s ease-out both}
+#cin .top{top:0}#cin .bot{bottom:0}
+#cap{position:absolute;left:50%;bottom:calc(11vh + 18px);transform:translateX(-50%);width:max-content;max-width:92vw;text-align:center;color:#fff;font:700 18px "Trebuchet MS",system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 6px #000;animation:cap .6s .3s both}
+#cap small{display:block;margin-top:4px;font-size:11px;font-weight:400;letter-spacing:1px;color:#cfd6e6;text-transform:none}
+@keyframes bar{from{height:0}to{height:11vh}}
+@keyframes cap{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 [hidden]{display:none!important}
