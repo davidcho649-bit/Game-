@@ -113,18 +113,18 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
 @keyframes cap{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 [hidden]{display:none!important}
 #xh{position:fixed;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);pointer-events:none;display:none;z-index:4}#xh:before,#xh:after{content:"";position:absolute;background:#fff;box-shadow:0 0 3px #000}#xh:before{left:8px;top:0;width:2px;height:18px}#xh:after{top:8px;left:0;height:2px;width:18px}body.fpv #xh{display:block}body.nohud #xh{display:none!important}#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:30}
-</style></head><body class="nohud">
+</style></head><body class="">
 <canvas id="c" width="1225" height="868"></canvas>
-<div id="hud" class="p"><div><span>Suspect escapes in</span><span id="tm">5:00</span></div><div><span id="st"></span><span>+ or - changes threat</span></div><div id="bar"><div id="fill"></div></div><div id="hint"></div></div>
-<div id="toast" class="p"></div><div id="xh"></div><div id="fade"></div>
+<div id="hud" class="p"><div><span>Suspect escapes in</span><span id="tm">4:24</span></div><div><span id="st">★☆☆☆☆</span><span>+ or - changes threat</span></div><div id="bar"><div id="fill" style="width: 11.9607%;"></div></div><div id="hint">Off-road: slower</div></div>
+<div id="toast" class="p" style="opacity: 0;">Suspect pulls a donut to shake you!</div><div id="xh"></div><div id="fade" style="transition: opacity 0.4s; opacity: 0;"></div>
 <div id="tip" class="p"><b>B</b> backup, <b>F</b> taser, <b>Q</b> tackle, <b>E</b> car/commandeer, <b>Space</b> grapple/brake, <b>+ -</b> threat, <b>P</b> pause, <b>M</b> mute</div>
 <div id="menu" class="p" hidden=""><h2>Request backup</h2><div id="opts"></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 9 to dispatch, B to close. Time slows while this is open.</p></div>
-<div id="pause" class="p" hidden="">Paused<small>Press P to resume</small></div>
-<canvas id="mm" width="140" height="140"></canvas><div id="arr" style="left: -237.06px; top: -284.873px; display: none;">▼</div><div id="ring" style="left: 329.059px; top: 214.947px; opacity: 1;"><b id="ra" style="transform: rotate(-0.88182rad);">▲</b><i id="rd">123 m</i></div>
-<div id="stars"></div><div id="cash" class="p">$ <span id="cv">0</span></div><div id="sc" class="p">♛ <span id="sv">1000</span></div>
+<div id="pause" class="p">Paused<small>Press P to resume</small></div>
+<canvas id="mm" width="140" height="140"></canvas><div id="arr" style="left: 1321.37px; top: 1198.57px; display: none;">▼</div><div id="ring" style="left: 611.797px; top: 516.727px; opacity: 1;"><b id="ra" style="transform: rotate(2.51775rad);">▲</b><i id="rd">147 m</i></div>
+<div id="stars">★☆☆☆☆</div><div id="cash" class="p">$ <span id="cv">225</span></div><div id="sc" class="p">♛ <span id="sv">880</span></div>
 <div id="cin" hidden=""><div class="bar top"></div><div class="bar bot"></div><div id="cap">All units: suspect vehicle fleeing the scene<small>Press Enter to skip</small></div></div>
 
-<div id="title">
+<div id="title" hidden="">
   <div id="logo"><span class="badge">3D PURSUIT</span><h1>Code Blue</h1></div>
   <div id="top-actions">
     <button type="button" class="top-btn" id="open-draw">🎰 $500 Draw</button>
