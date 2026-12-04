@@ -136,7 +136,7 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
     <button type="button" class="top-btn" id="open-lb">🏆 Best Times</button>
   </div>
   <div id="pressto">PRESS A, D OR ←, → TO START</div>
-  <div id="diff-bar"><button type="button" class="d-btn" data-d="easy" title="Baseline suspect evasion &amp; reaction.">Easy</button><button type="button" class="d-btn" data-d="normal" title="2-step exit reads, trajectory jukes &amp; sharper donuts.">Normal</button><button type="button" class="d-btn active" data-d="hard" title="Relentless predictive evasion, feints &amp; tight escapes (same base speed).">Hard</button></div>
+  <div id="diff-bar"><button type="button" class="d-btn" data-d="easy" title="Baseline suspect evasion &amp; reaction.">Easy</button><button type="button" class="d-btn" data-d="normal" title="2-step exit reads, trajectory jukes &amp; sharper donuts.">Normal</button><button type="button" class="d-btn active" data-d="hard" title="Relentless predictive evasion, feints &amp; tight escapes (same base speed).">Hard</button><button type="button" class="d-btn" data-d="imp" title="Bulletproof armored car, 4 suspects with automatic rifles. Roadblocks need 3 rams.">Impossible</button></div>
   <button id="go">Start pursuit</button>
   <button id="gbtn" title="Garage &amp; Fleet">🚓</button>
   <div id="gpanel" class="p" hidden="">
@@ -291,7 +291,8 @@ const DIFF_CFG={
  normal:{spMul:1,thinkCd:1.2,turnRate:6.4,accel:520,aheadRange:305,aheadLane:56,behindRange:235,behindLane:66,cutBase:.14,cutChased:.42,donutRate:2.2,donutBoxRate:7.5,donutCdMin:4.5,donutCdSpan:3,footTurn:9,footSpMul:1.03},
  hard:{spMul:1,thinkCd:.6,turnRate:7.8,accel:640,aheadRange:365,aheadLane:66,behindRange:285,behindLane:76,cutBase:.24,cutChased:.65,donutRate:3.3,donutBoxRate:10.5,donutCdMin:3.2,donutCdSpan:2.2,footTurn:12.5,footSpMul:1.06}
 };
-const diff=()=>DIFF_CFG[cfg.diff||'easy'];
+DIFF_CFG.imp={...DIFF_CFG.hard,spMul:1.05,footSpMul:1.1,turnRate:8.5,accel:700};
+const diff=()=>cfg.imp?DIFF_CFG.imp:DIFF_CFG[cfg.diff||'easy'],isArm=()=>!!cfg.imp&&!Sx.foot;
 const curCar=()=>CAR_TYPES[cfg.type]||CAR_TYPES[0];
 function addCash(n){const m=curCar().cashMul||1;cash+=Math.round(n*m)}
 
@@ -326,7 +327,7 @@ async function submitScoreToBackend(entry){
 }
 function recordWinTime(sec){
  const t=Math.max(1,Math.round(sec*10)/10);
- const entry={name:'YOU',time:t,mode:cfg.mode==='shootout'?'shootout':cfg.diff,car:curCar().n,isPlayer:1,at:Date.now()};
+ const entry={name:'YOU',time:t,mode:cfg.imp?'impossible':cfg.mode==='shootout'?'shootout':cfg.diff,car:curCar().n,isPlayer:1,at:Date.now()};
  leaderboard.push(entry);
  leaderboard.sort((a,b)=>a.time-b.time);
  leaderboard=leaderboard.slice(0,12);
@@ -364,6 +365,7 @@ function tryGrapple(){
  if(!ct.grappler||P.foot||Sx.foot||grappleCd>0)return false;
  const d=H(Sx.x-P.x,Sx.y-P.y);
  if(d>48){toast('Grappler needs closer range (~1 car length)');return true}
+ if(isArm()){grappleCd=2.5;toast('The armored car breaks free of the grappler!');return true}
  grappleCd=2.5;
  grappleLock=2.2;
  Sx.locked=2.2;
@@ -503,7 +505,7 @@ function susDrive(v,dt,sp,sc){
 
 function seedTraffic(){for(let i=0;i<10;i++)spawnCiv(300,1100)}
 function reset(keep){if(!keep){citySeed=(Math.random()*1e6|0)+1;C=[]}
- P={x:800,y:522,a:Math.PI/2,v:0,foot:0,cd:0,tz:2,hp:100,wp:0,mag:15,mags:2,gcd:0,rl:0,st:0,pitch:0,lw:0,eye:21,ads:0,adsT:0,rc:0,spT:0,med:3,aid:null};FT=null;SH=[];AL=[];WV={n:0,max:5};V=[];Sx=mk('sus',0,2,340,susSc);Sx.x=-420;Sx.y=2*S;Sx.a=0;Sx.v=340;Sx.locked=0;Sx.armed=Math.random()<({easy:.3,normal:.5,hard:1}[cfg.diff]||.3);Sx.exitT=0;PH=0;strips=[];Z=[];ab=null;pc=null;cds=Array(9).fill(0);star=1;fx=[];el=0;boxT=0;bailAt=0;menu=false;grappleLock=0;grappleCd=0;
+ P={x:800,y:522,a:Math.PI/2,v:0,foot:0,cd:0,tz:2,hp:100,wp:0,mag:15,mags:2,gcd:0,rl:0,st:0,pitch:0,lw:0,eye:21,ads:0,adsT:0,rc:0,spT:0,med:3,aid:null};FT=null;SH=[];AL=[];WV={n:0,max:5};V=[];Sx=mk('sus',0,2,340,susSc);Sx.x=-420;Sx.y=2*S;Sx.a=0;Sx.v=340;Sx.locked=0;Sx.armed=Math.random()<(cfg.imp?1:({easy:.3,normal:.5,hard:1}[cfg.diff]||.3));Sx.exitT=0;PH=0;strips=[];Z=[];ab=null;pc=null;cds=Array(9).fill(0);star=1;fx=[];el=0;boxT=0;bailAt=0;menu=false;grappleLock=0;grappleCd=0;
  if(!keep)seedTraffic()}
 function startIntro(){if(st==='intro'||st==='play')return;audio();reset(st==='title');if(cfg.mode==='shootout'){startShoot();return}it=0;ui('intro')}
 function endIntro(){Sx.x=Math.max(Sx.x,-420+800*INTRO);const g=Math.ceil(Sx.x/S);Sx.y=2*S;Sx.cx=g-1;Sx.cy=2;Sx.px=g-2;Sx.py=2;Sx.tx=g;Sx.ty=2;Sx.a=0;Sx.v=340;ui('play');toast('Suspect is running ('+DIFF_MODES.find(m=>m.id===cfg.diff).n+'). Get after them!')}
@@ -524,7 +526,7 @@ function spawnCiv(r0=850,r1=1250){const a=Math.random()*6.28,r=r0+Math.random()*
  v.a=Math.atan2(v.ty*S-v.y,v.tx*S-v.x);C.push(v)}
 function boom(v){sfx.boom();addCash(200);fx.push({x:v.x,y:v.y,t:0});sh=16;const hit=C.filter(o=>o!==v&&o.type==='gas'&&H(o.x-v.x,o.y-v.y)<130);C=C.filter(o=>o!==v&&!hit.includes(o));
  if(!P.foot&&H(P.x-v.x,P.y-v.y)<130)P.v*=.3;
- if(H(Sx.x-v.x,Sx.y-v.y)<130){if(!Sx.foot)bail('Gas car explosion wrecks the suspect’s car!');Sx.stun=2.5}
+ if(H(Sx.x-v.x,Sx.y-v.y)<130&&!isArm()){if(!Sx.foot)bail('Gas car explosion wrecks the suspect’s car!');Sx.stun=2.5}
  hit.forEach(boom)}
 function flip(v){const ox=v.tx,oy=v.ty;v.tx=v.cx;v.ty=v.cy;v.cx=ox;v.cy=oy}
 function civDrive(v,dt){
@@ -559,6 +561,7 @@ function copUpdate(v,dt){v.stun=Math.max(0,(v.stun||0)-dt);const dx=Sx.x-v.x,dy=
  else{if(v.dir){v.dir=0;v.cx=v.tx=nd(v.x);v.cy=v.ty=nd(v.y);v.px=v.py=-1}drive(v,dt,v.sp*(v.stun>0?.35:1),v.fl&&d>260?copFl:copSc)}}
 
 function end(win,msg,how){
+ if(win&&cfg.imp&&!Sx.allDown){Sx.dn=1;Sx.pose='cuffed';Sx.armed=0;if(SH.some(q=>!q.down)){toast('Suspect 1 is down! '+SH.filter(q=>!q.down).length+' still armed!');return}}
  if(win){beginArrest(msg,how);return}
  ui('end');
  saveGame();
@@ -566,7 +569,7 @@ function end(win,msg,how){
  $('t2').textContent=win?msg+' Arrest made in '+el.toFixed(1)+'s.':'Five minutes passed and they got away clean. Box them in, grapple them, or get a taser on them sooner.';
  $('end-stats').textContent='Time: '+el.toFixed(1)+'s  |  Cash: $'+cash;$('end-stats').hidden=false;
 }
-function bail(m){sfx.crash();addCash(150);ab={type:'ab',x:Sx.x,y:Sx.y,a:Sx.a};Sx.foot=1;Sx.steal=Math.random()<.5;Sx.hp=({easy:100,normal:130,hard:170}[cfg.diff]||100);Sx.mode='peek';Sx.hideT=0;Sx.burst=2;Sx.fcd=1.8;Sx.recalc=0;Sx.lhp=undefined;Sx.tgt=null;if(Sx.armed){Sx.steal=0;setTimeout(()=>toast('The suspect is armed! Find cover!'),900)}Sx.fa=Sx.a;Sx.spike=0;Sx.bt=0;Sx.don=null;Sx.cut=null;Sx.locked=0;boxT=0;toast(m)}
+function bail(m){sfx.crash();addCash(150);ab={type:'ab',armor:cfg.imp?1:0,x:Sx.x,y:Sx.y,a:Sx.a};if(cfg.imp&&!Sx.crew){Sx.crew=1;for(let i=0;i<3;i++)SH.push({type:'shm',x:Sx.x+Math.cos(Sx.a+1.571)*(i-1)*24-Math.cos(Sx.a)*10,y:Sx.y+Math.sin(Sx.a+1.571)*(i-1)*24-Math.sin(Sx.a)*10,a:0,fa:Sx.a,hp:150,col:[0x8a3df5,0x2fbf6b,0xe0405a][i],fcd:1.5+i*.3,mode:'peek',hideT:0,burst:6,stc:0,recalc:0})}Sx.foot=1;Sx.steal=Math.random()<.5;Sx.hp=cfg.imp?260:({easy:100,normal:130,hard:170}[cfg.diff]||100);Sx.mode='peek';Sx.hideT=0;Sx.burst=2;Sx.fcd=1.8;Sx.recalc=0;Sx.lhp=undefined;Sx.tgt=null;if(Sx.armed){Sx.steal=0;setTimeout(()=>toast('The suspect is armed! Find cover!'),900)}Sx.fa=Sx.a;Sx.spike=0;Sx.bt=0;Sx.don=null;Sx.cut=null;Sx.locked=0;boxT=0;toast(m)}
 function tase(){if(P.cd>0||P.stun>0||P.tk>0)return;if(P.tz<=0){toast('Taser empty! Use Q to tackle');return}P.tz--;toast('Taser: '+P.tz+(P.tz===1?' shot':' shots')+' left');vk=1;P.cd=2*(curCar().taserCdMul||1);sfx.zap();let a=P.a;const ta=Math.atan2(Sx.y-P.y,Sx.x-P.x);
  if(H(Sx.x-P.x,Sx.y-P.y)<300&&Math.abs(Math.atan2(Math.sin(ta-a),Math.cos(ta-a)))<.6)a=ta;
  Z.push({x:P.x,y:P.y,vx:Math.cos(a)*900,vy:Math.sin(a)*900,life:.35,p:1})}
@@ -647,11 +650,12 @@ function spots(a,vis,minR,tx,ty){let best=null,bs=1e9;
   if(los(x,y,tx,ty)!==vis)continue;const sc=r+Math.abs(d-220)*.3;if(sc<bs){bs=sc;best={x,y}}}
  return best}
 const AIP={easy:{hm:[1.6,3],bu:[2,3],cd:.5,sp:150,spr:.18,lead:0,str:0},normal:{hm:[1,2],bu:[2,4],cd:.38,sp:170,spr:.1,lead:.5,str:1},hard:{hm:[.5,1.2],bu:[3,5],cd:.28,sp:195,spr:.05,lead:1,str:1}};
-const aip=()=>AIP[cfg.diff]||AIP.easy,rr=r=>r[0]+Math.random()*(r[1]-r[0]);
+AIP.imp={hm:[.3,.8],bu:[8,14],cd:.14,sp:200,spr:.05,lead:1,str:1};
+const aip=()=>cfg.imp?AIP.imp:(AIP[cfg.diff]||AIP.easy),rr=r=>r[0]+Math.random()*(r[1]-r[0]);
 function sShoot(a,tx,ty){const c=aip();let px=tx,py=ty;
  if(tx===P.x&&ty===P.y&&c.lead){const t=H(tx-a.x,ty-a.y)/850;px+=(P.vx||0)*t*c.lead;py+=(P.vy||0)*t*c.lead}
  const an=Math.atan2(py-a.y,px-a.x)+(Math.random()-.5)*c.spr*(P.st===2?1.4:1);
- a.rec=1;Z.push({x:a.x,y:a.y,vx:Math.cos(an)*850,vy:Math.sin(an)*850,life:.7,e:1});tone(220,70,.1,'square',.12);noise(.08,.2,2500)}
+ a.rec=1;Z.push({x:a.x,y:a.y,vx:Math.cos(an)*850,vy:Math.sin(an)*850,life:.7,e:1});if(!cfg.imp||Math.random()<.35){tone(220,70,.1,'square',.12);noise(.08,.2,2500)}}
 function strafe(a,r,dt){if(r&&r.str){const an=r.a+r.str*Math.PI/2,s=85*dt,nx=a.x+Math.cos(an)*s,ny=a.y+Math.sin(an)*s;if(road(nx,ny,12)){a.x=nx;a.y=ny}}}
 function armedAI(a,dt,tx,ty){
  const c=aip();a.recalc=(a.recalc||0)-dt;a.fcd=(a.fcd||0)-dt;a.sT=(a.sT||0)-dt;if(a.sT<=0){a.sT=.4+Math.random()*.6;a.sd=Math.random()<.5?-1:1}
@@ -728,6 +732,7 @@ function shootUpdate(dt){
   if(r){q.fa=turn(q.fa,r.a,10*dt);if(!r.hold){const s=aip().sp*dt,nx=q.x+Math.cos(q.fa)*s,ny=q.y+Math.sin(q.fa)*s;if(road(nx,ny,12)){q.x=nx;q.y=ny}}strafe(q,r,dt)}
   else if(td>200){const an=Math.atan2(t.y-q.y,t.x-q.x);q.fa=turn(q.fa,an,8*dt);const s=120*dt,nx=q.x+Math.cos(q.fa)*s,ny=q.y+Math.sin(q.fa)*s;if(road(nx,ny,12)){q.x=nx;q.y=ny}}
   q.a=q.fa}
+ if(cfg.imp&&Sx.dn&&!Sx.allDown&&Sx.crew&&!SH.some(q=>!q.down)){Sx.allDown=1;end(true,'All four suspects are in custody.','')}
  SH=SH.filter(q=>!(q.down&&q.dt>3));
  let med=null;if(P.hp<=50&&P.foot){let bd=1e9;for(const a of AL){const d=H(P.x-a.x,P.y-a.y);if(d<bd){bd=d;med=a}}}
  for(const a of AL){a.medic=a===med;allyAI(a,dt)}AL=AL.filter(a=>a.hp>0);sepAL();
@@ -814,7 +819,7 @@ function collide(){
   if(!Sx.foot&&sep(Sx,v,rad(v),1,MASS[v.type])){Sx.stun=Math.max(Sx.stun,.25*ramM);Sx.v*=.7}}
  for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const a=V[i],b=V[j];
   if(SOLID.includes(a.type)&&SOLID.includes(b.type)&&!(a.type==='parked'&&b.type==='parked'))sep(a,b,30,MASS[a.type],MASS[b.type])}
- if(!P.foot&&!Sx.foot)sep(P,Sx,31,1.1*ramM,1)}
+ if(!P.foot&&!Sx.foot)sep(P,Sx,31,1.1*ramM,isArm()?4:1)}
 
 function susThink(dt){
  const dc=diff();
@@ -912,7 +917,7 @@ function update(dt){
  else if(P.foot&&(P.tk>0||P.stun>0)){P.stun=Math.max(0,(P.stun||0)-dt);
   if(P.tk>0){const s=560*dt,nx=P.x+Math.cos(P.a)*s,ny=P.y+Math.sin(P.a)*s;
    if(free(nx,ny,10)){P.x=nx;P.y=ny}else{P.tk=0;P.stun=.9;toast('You slammed into a wall!')}
-   if(Sx.foot&&H(Sx.x-P.x,Sx.y-P.y)<30){if(startFight())return;return end(true,'You tackled the suspect to the ground.','tackle')}
+   if(Sx.foot&&!Sx.dn&&H(Sx.x-P.x,Sx.y-P.y)<30){if(startFight())return;return end(true,'You tackled the suspect to the ground.','tackle')}
    if(P.tk>0&&(P.tk-=dt)<=0){P.tk=0;P.stun=1;toast('Missed! Get back up.')}}}
  else if(P.foot){P.tkcd=Math.max(0,(P.tkcd||0)-dt);P.a+=((K.arrowright?1:0)-(K.arrowleft?1:0))*2.6*dt;
   const fw=(K.w?1:0)-(K.s?1:0)+(K.arrowup?1:0)-(K.arrowdown?1:0),sd=(K.d?1:0)-(K.a?1:0),mg2=H(fw,sd)||1,sp0=[215,120,55][P.st||0]*(P.hp<=50?.65:1)*(K.shift&&!P.st&&!P.ads&&fw>0?1.3:1)*(P.ads?.55:1)*dt,
@@ -933,13 +938,14 @@ function update(dt){
   if(free(nx,ny,12)){P.x=nx;P.y=ny}
   else{if(free(nx,P.y,12))P.x=nx;else if(free(P.x,ny,12))P.y=ny;P.v*=.9}}
 
- Sx.stun=Math.max(0,Sx.stun-dt);Sx.spike=Math.max(0,Sx.spike-dt);Sx.locked=Math.max(0,Sx.locked-dt);
+ Sx.stun=Math.max(0,Sx.stun-dt);Sx.ramCd=Math.max(0,(Sx.ramCd||0)-dt);Sx.spike=Math.max(0,Sx.spike-dt);Sx.locked=Math.max(0,Sx.locked-dt);
  if(!Sx.foot){
   if(P.foot&&Sx.armed&&Sx.locked<=0){Sx.exitT=(Sx.exitT||0)+dt;if(Sx.exitT>1.5){Sx.exitT=0;bail('Suspect stops and gets out to fight!')}}else Sx.exitT=0;
+  if(cfg.imp){Sx.cfcd=(Sx.cfcd||0)-dt;if(Sx.cfcd<=0&&H(P.x-Sx.x,P.y-Sx.y)<320&&los(Sx.x,Sx.y,P.x,P.y)){Sx.cfcd=.18;sShoot(Sx,P.x,P.y)}}
   let box=0;if(!P.foot&&H(P.x-Sx.x,P.y-Sx.y)<70)box++;for(const v of V)if(['patrol','swat','apc','tank'].includes(v.type)&&H(v.x-Sx.x,v.y-Sx.y)<70)box++;
   if(Sx.don)box=0;
   if(box>=2){if(boxT<=0)bailAt=2.5+Math.random()*6.5;boxT+=dt}else boxT=Math.max(0,boxT-dt*2);
-  if(boxT>=6)return end(true,'Suspect boxed in and gave up.');
+  if(boxT>=6){if(isArm()){boxT=0;bail('The suspects bail out of the armored car!')}else return end(true,'Suspect boxed in and gave up.')}
   if(Sx.spike>0)Sx.bt=(Sx.bt||0)+dt;
   if(Sx.locked>0){
    /* Grappled car is unmovable: suspect either bails on foot or gives up */
@@ -954,7 +960,7 @@ function update(dt){
   }
  }
  if(Sx.foot&&Sx.steal&&!FT)stealCheck();
- if(Sx.foot&&!FT){let qx=0,qy=0;for(const t of [P,...V]){if(t.type==='heli'||t.type==='parked')continue;const dx=Sx.x-t.x,dy=Sx.y-t.y,d=H(dx,dy)||1;if(d<700){const w=1/(d*d);qx+=dx/d*w;qy+=dy/d*w}}
+ if(Sx.foot&&!FT&&!Sx.dn){let qx=0,qy=0;for(const t of [P,...V]){if(t.type==='heli'||t.type==='parked')continue;const dx=Sx.x-t.x,dy=Sx.y-t.y,d=H(dx,dy)||1;if(d<700){const w=1/(d*d);qx+=dx/d*w;qy+=dy/d*w}}
   const na=qx||qy?Math.atan2(qy,qx):Sx.fa;let best=Sx.fa;
   for(const o of [0,.5,-.5,1,-1,1.6,-1.6,2.4,Math.PI]){const a=na+o;if(road(Sx.x+Math.cos(a)*14,Sx.y+Math.sin(a)*14,12)&&road(Sx.x+Math.cos(a)*45,Sx.y+Math.sin(a)*45,12)){best=a;break}}
   if(Sx.steal&&Sx.tc){const ta=Math.atan2(Sx.tc.y-Sx.y,Sx.tc.x-Sx.x);if(road(Sx.x+Math.cos(ta)*14,Sx.y+Math.sin(ta)*14,12))best=ta}
@@ -963,7 +969,7 @@ function update(dt){
 
  for(let i=V.length-1;i>=0;i--){const v=V[i];if((v.life-=dt)<0){V.splice(i,1);continue}const d=H(v.x-Sx.x,v.y-Sx.y);
   if(v.bk){bkUpdate(v,dt);continue}
-  if(v.rb&&!Sx.foot&&d<40)bail('Suspect hits the roadblock and bails!');
+  if(v.rb&&!Sx.foot&&d<40){if(isArm()){if(!(Sx.ramCd>0)){Sx.ramCd=.9;Sx.rams=(Sx.rams||0)+1;sfx.crash();sh=10;Sx.v*=.3;v.stun=1;if(Sx.rams>=3){Sx.rams=0;for(const o of V)if(o.rb)o.life=-1;toast('The armored car smashes through the roadblock!')}else toast('Armored car rams the roadblock ('+Sx.rams+'/3)')}}else bail('Suspect hits the roadblock and bails!')}
   if(v.type==='heli'){v.ph+=dt;const tx=Sx.x+Math.cos(v.ph)*70,ty=Sx.y+Math.sin(v.ph)*70,dx=tx-v.x,dy=ty-v.y,dd=H(dx,dy)||1,s=Math.min(440,dd*2+60)*dt;
    v.x+=dx/dd*Math.min(s,dd);v.y+=dy/dd*Math.min(s,dd);v.a=turn(v.a,Math.atan2(dy,dx),6*dt);if(v.army){v.cd=(v.cd||1)-dt;if(v.cd<=0&&d<420){v.cd=1.4;const e=Math.atan2(Sx.y-v.y,Sx.x-v.x)+(Math.random()-.5)*.1;Z.push({x:v.x,y:v.y,vx:Math.cos(e)*1100,vy:Math.sin(e)*1100,life:.45})}}}
   else if(v.type==='off'){const a=Math.atan2(Sx.y-v.y,Sx.x-v.x);v.a=a;
@@ -971,13 +977,13 @@ function update(dt){
    v.cd-=dt;if(v.cd<=0&&d<230){v.cd=1.8;const e=a+(Math.random()-.5)*.3;Z.push({x:v.x,y:v.y,vx:Math.cos(e)*900,vy:Math.sin(e)*900,life:.35})}}
   else if(v.type!=='parked'){if((Sx.foot&&d<300||(P.foot&&H(v.x-P.x,v.y-P.y)<160))&&v.type!=='tank'){dismount(v);continue}copUpdate(v,dt);if(v.type==='tank'){v.cd=(v.cd||2)-dt;if(v.cd<=0&&d<300){v.cd=4;const e=Math.atan2(Sx.y-v.y,Sx.x-v.x);Z.push({x:v.x,y:v.y,vx:Math.cos(e)*700,vy:Math.sin(e)*700,life:.5,s:1})}}if(!Sx.foot&&d<36)Sx.stun=Math.max(Sx.stun,v.type==='swat'||v.type==='apc'?1.8:.6)}}
  for(let i=Z.length-1;i>=0;i--){const z=Z[i];if((z.life-=dt)<0){Z.splice(i,1);continue}
-  for(let k=0;k<3;k++){z.x+=z.vx*dt/3;z.y+=z.vy*dt/3;if(z.e){if(!z.w&&H(z.x-P.x,z.y-P.y)<48){z.w=1;tone(1500,500,.14,'sine',.07);sh=Math.max(sh,3)}const al=AL.find(o=>H(z.x-o.x,z.y-o.y)<11);if(al){al.hp-=14;Z.splice(i,1);break}if(H(z.x-P.x,z.y-P.y)<(P.foot?[12,8,5][P.st||0]:20)){hurt({easy:12,normal:16,hard:22}[cfg.diff]||14);Z.splice(i,1);break}if(!free(z.x,z.y,0)){fx.push({x:z.x,y:z.y,t:.3,smoke:1});Z.splice(i,1);break}continue}
+  for(let k=0;k<3;k++){z.x+=z.vx*dt/3;z.y+=z.vy*dt/3;if(z.e){if(!z.w&&H(z.x-P.x,z.y-P.y)<48){z.w=1;tone(1500,500,.14,'sine',.07);sh=Math.max(sh,3)}const al=AL.find(o=>H(z.x-o.x,z.y-o.y)<11);if(al){al.hp-=14;Z.splice(i,1);break}if(H(z.x-P.x,z.y-P.y)<(P.foot?[12,8,5][P.st||0]:20)){hurt(cfg.imp?9:({easy:12,normal:16,hard:22}[cfg.diff]||14));Z.splice(i,1);break}if(!free(z.x,z.y,0)){fx.push({x:z.x,y:z.y,t:.3,smoke:1});Z.splice(i,1);break}continue}
    if(!z.s&&!free(z.x,z.y,0)){fx.push({x:z.x,y:z.y,t:.3,smoke:1});Z.splice(i,1);break}
    if(SH.length){let hit=0;for(const q of SH)if(!q.down&&H(z.x-q.x,z.y-q.y)<13){q.hp-=z.p&&!z.g?999:(z.dm||34);hit=1;if(!z.al)hitMark();sfx.crash();if(q.hp<=0)dropSus(q);break}if(hit){Z.splice(i,1);break}}
-   if(H(z.x-Sx.x,z.y-Sx.y)<(Sx.foot?16:22)){if(z.g){Z.splice(i,1);if(Sx.foot){Sx.hp=(Sx.hp||100)-(z.dm||34);Sx.stun=.5;sfx.crash();hitMark();if(Sx.hp<=0)return end(true,'Suspect was hit and surrendered.','tackle')}break}if(z.s&&!Sx.foot){bail('Tank shell wrecks the suspect’s car!');Z.splice(i,1);break}return end(true,z.p?'You tased the suspect.':'Backup stopped the suspect.',z.p?'zap':'')}}}
+   if(!Sx.dn&&H(z.x-Sx.x,z.y-Sx.y)<(Sx.foot?16:22)){if(z.g){Z.splice(i,1);if(Sx.foot){Sx.hp=(Sx.hp||100)-(z.dm||34);Sx.stun=.5;sfx.crash();hitMark();if(Sx.hp<=0)return end(true,'Suspect was hit and surrendered.','tackle')}break}if(isArm()){Z.splice(i,1);toast('Armored car: the shot bounces off');break}if(z.s&&!Sx.foot){bail('Tank shell wrecks the suspect’s car!');Z.splice(i,1);break}return end(true,z.p?'You tased the suspect.':'Backup stopped the suspect.',z.p?'zap':'')}}}
  for(let i=strips.length-1;i>=0;i--){const s=strips[i];if((s.life-=dt)<0){strips.splice(i,1);continue}
-  if(!Sx.foot&&H(s.x-Sx.x,s.y-Sx.y)<44){Sx.spike=5;strips.splice(i,1);toast('Suspect’s tires are shot')}}
- collide();traffic(dt);cds=cds.map(c=>Math.max(0,c-dt));if(el>300&&cfg.mode!=='shootout')end(false);sh*=.9}
+  if(!Sx.foot&&H(s.x-Sx.x,s.y-Sx.y)<44){if(isArm()){strips.splice(i,1);toast('The armored car shrugs off the spike strip')}else{Sx.spike=5;strips.splice(i,1);toast('Suspect’s tires are shot')}}}
+ collide();traffic(dt);if(isArm())Sx.stun=0;cds=cds.map(c=>Math.max(0,c-dt));if(el>300&&cfg.mode!=='shootout')end(false);sh*=.9}
 
 const R3=new THREE.WebGLRenderer({canvas:$('c'),antialias:true}),scene=new THREE.Scene(),camr=new THREE.OrthographicCamera(-1,1,1,-1,-3000,3000),pool=[];let ca=0,fr=0,cfx=800,cfy=522;
 function rs(){vw=innerWidth;vh=innerHeight;R3.setPixelRatio(Math.min(devicePixelRatio,2));R3.setSize(vw,vh,false);const hh=360,ar2=vw/vh;camr.left=-hh*ar2;camr.right=hh*ar2;camr.top=hh;camr.bottom=-hh;camr.updateProjectionMatrix()}addEventListener('resize',rs);rs();
@@ -1076,7 +1082,7 @@ function human(o){
  return g}
 const OFFICER=e=>human({shirt:0x2a4a8a,pants:0x1b2540,vest:0x0f1424,cap:0x0f1424,aim:!(e&&e.cs)}),
  PLAYERH=()=>human({shirt:0x3b66c4,pants:0x1b2540,vest:0x14192b,cap:0x14192b,aim:1}),
- SUSPECT=()=>human({gun:1,shirt:0xf58a1f,hood:0xf58a1f,pants:0x2c3548,bag:0x5a3b1e,shoe:0xeeeeee}),
+ SUSPECT=()=>human({...(cfg.imp?{aim:1,rifle:1}:{gun:1}),shirt:0xf58a1f,hood:0xf58a1f,pants:0x2c3548,bag:0x5a3b1e,shoe:0xeeeeee}),
  POLM=(()=>{const c=document.createElement('canvas');c.width=128;c.height=32;const x=c.getContext('2d');x.fillStyle='#fff';x.font='bold 24px "Trebuchet MS",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('POLICE',64,17);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true})})();
 
 function tanker(col){const g=new THREE.Group(),m=new THREE.MeshPhongMaterial({color:col,shininess:60,specular:0x333333}),wh=cm(0xf2f2f2),sil=new THREE.MeshPhongMaterial({color:0xc9ced8,shininess:90});
@@ -1098,6 +1104,14 @@ const mkDecal=(t,c,fs)=>{const cv=document.createElement('canvas');cv.width=128;
  SWATH=()=>human({shirt:0x1b1f27,pants:0x1b1f27,vest:0x0a0c10,helm:0x14171d,glove:0x0a0a0a,aim:1,rifle:1}),
  ARMYH=()=>human({shirt:0x55633a,pants:0x434f2e,vest:0x2f3a22,helm:0x3a4a2a,glove:0x1a1a1a,aim:1,rifle:1});
 function wheels6(g,L,W,r,xs){for(const x of xs)for(const sd of[-1,1]){const t=new THREE.Mesh(CY,TIRE);t.rotation.x=Math.PI/2;t.scale.set(r,3.6,r);t.position.set(L*x,r,sd*(W/2-1.4));t.castShadow=true;g.add(t);const hb=new THREE.Mesh(CY,HUB);hb.rotation.x=Math.PI/2;hb.scale.set(r*.5,3.7,r*.5);hb.position.set(L*x,r,sd*(W/2-1.4));g.add(hb)}}
+function armorCar(){const g=new THREE.Group(),m=new THREE.MeshPhongMaterial({color:0x3c424d,shininess:40,specular:0x444444}),pn=cm(0x2a2e36),hz=cm(0xf2c200),L=44,W=22;
+ wheels6(g,L,W,5.2,[-.3,.3]);
+ box(g,DK,L,3,W*.9,0,6.5,0);box(g,m,L*.95,14,W,0,15,0);box(g,m,L*.5,6,W*.92,-L*.08,25,0);
+ box(g,GLS,.6,2,W*.7,L*.18,25.6,0);
+ for(const sd of[-1,1]){box(g,GLS,L*.34,2,.5,-L*.05,25.6,sd*W*.47);box(g,pn,L*.8,3,.6,0,12,sd*(W/2+.2));box(g,hz,L*.9,1.2,.6,0,9.5,sd*(W/2+.35));
+  for(const x of[-16,-6,4,14])box(g,pn,1.2,12,.7,x,16,sd*(W/2+.3));box(g,HL,.8,2,3,L*.5+.2,12,sd*7);box(g,TL,.6,2.2,3,-L*.5-.2,10,sd*8)}
+ box(g,DK,3,12,W*.98,L*.5+1.5,10,0);box(g,DK,.6,5,W*.6,L*.5+.2,15,0);box(g,DK,.5,12,.5,-L*.5-.2,15,0);
+ box(g,pn,7,1.6,7,-6,28.6,0);box(g,DK,6,1.2,6,-6,29.6,0);box(g,DK,.4,9,.4,-18,32,8);return g}
 function swatTruck(){const g=new THREE.Group(),m=new THREE.MeshPhongMaterial({color:0x14171d,shininess:25,specular:0x222222}),pn=cm(0x262c36),L=52,W=24;
  wheels6(g,L,W,5.6,[-.34,-.02,.32]);
  box(g,DK,L,3,W*.9,0,7,0);box(g,m,L*.62,17,W,-L*.19,17,0);box(g,m,L*.34,15,W,L*.33,15.5,0);
@@ -1158,11 +1172,11 @@ function build(e){const t=e.type,g=new THREE.Group();
  if(e.vx!==undefined){box(g,GM,16,2,2,0,10,0);return g}
  if(t===undefined){if(e.t!==undefined){g.add(new THREE.Mesh(SP,new THREE.MeshBasicMaterial({color:e.smoke?0x555b66:0xff8c28,transparent:true})));return g}
   box(g,bm(0xd8dde8),44,1.5,8,0,1.5,0);for(let q=-18;q<=18;q+=9)box(g,LR,2,2.5,10,q,2,0);return g}
- if(t==='off')return OFFICER(e);if(t==='ally')return e.skin==='swat'?SWATH():e.skin==='army'?ARMYH():OFFICER({});if(t==='shm')return human({gun:1,shirt:e.col,hood:e.col,pants:0x2c3548,shoe:0xeeeeee});if(t==='heli')return heli(e.army);
+ if(t==='off')return OFFICER(e);if(t==='ally')return e.skin==='swat'?SWATH():e.skin==='army'?ARMYH():OFFICER({});if(t==='shm')return human({...(cfg.imp?{aim:1,rifle:1}:{gun:1}),shirt:e.col,hood:e.col,pants:0x2c3548,shoe:0xeeeeee});if(t==='heli')return heli(e.army);
  if(t==='tank')return vehicle(0x3b4a2c,56,28,10,0,g=>{box(g,bm(0x2f3b24),26,7,18,0,18,0);const b=new THREE.Mesh(CY,DK);b.scale.set(2,34,2);b.rotation.z=Math.PI/2;b.position.set(26,19,0);g.add(b)});
  if(t==='apc')return apcTruck();if(t==='swat')return swatTruck();
  if(t==='parked'&&e.own)return e.skin?build(e.skin):buildPlayerCar();if(t==='parked')return e.kind==='apc'?apcTruck():e.big?swatTruck():vehicle(0x222a3c,34,18,10,1);
- if(t==='patrol')return vehicle(0x222a3c,34,18,10,1);if(t==='ab')return vehicle(0x7a5d1a,34,18,10);if(t==='pcar')return e.skin?build(e.skin):buildPlayerCar();
+ if(t==='patrol')return vehicle(0x222a3c,34,18,10,1);if(t==='ab')return e.armor?armorCar():vehicle(0x7a5d1a,34,18,10);if(t==='pcar')return e.skin?build(e.skin):buildPlayerCar();
  if(t==='bus')return vehicle(e.col,60,22,22);
  if(t==='ice')return vehicle(e.col,42,20,15,0,g=>{const c=new THREE.Mesh(new THREE.ConeGeometry(6,14,8),bm(0xffe0a0));c.position.y=29;g.add(c)});
  if(t==='gas')return tanker(e.col);
@@ -1192,7 +1206,7 @@ function render(dt){fr++;RDT=dt||.016;const f=Math.floor(T*8)%2;LR.color.setHex(
  const tg=gh(P.x,P.y);P.gy=P.gy===undefined?tg:P.gy+(tg-P.gy)*Math.min(1,14*dt);
  const lean=((K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0))*P.v*.0003,pc2=ens(P,'m',()=>P.skin?build(P.skin):buildPlayerCar()),pp=ens(P,'mp',PLAYERH);
  pc2.visible=!P.foot;pp.visible=!!P.foot&&!fpv;place(pc2,P);place(pp,P);pc2.rotation.x=lean;
- const pil=()=>{const c=new THREE.Mesh(CY,new THREE.MeshBasicMaterial({color:0xffc43d,transparent:true,opacity:.35,fog:false}));c.scale.set(3,400,3);c.position.y=200;return c},sc=ens(Sx,'m',()=>{const g=Sx.skin?build(Sx.skin):vehicle(0xf5b021,34,18,10);g.add(pil());return g}),sp=ens(Sx,'mp',()=>{const g=SUSPECT();g.add(pil());return g});sc.visible=!Sx.foot;sp.visible=!!Sx.foot;place(sc,Sx);place(sp,Sx);anim(pp,P,dt);anim(sp,Sx,dt);
+ const pil=()=>{const c=new THREE.Mesh(CY,new THREE.MeshBasicMaterial({color:0xffc43d,transparent:true,opacity:.35,fog:false}));c.scale.set(3,400,3);c.position.y=200;return c},sc=ens(Sx,'m',()=>{const g=Sx.skin?build(Sx.skin):cfg.imp?armorCar():vehicle(0xf5b021,34,18,10);g.add(pil());return g}),sp=ens(Sx,'mp',()=>{const g=SUSPECT();g.add(pil());return g});sc.visible=!Sx.foot;sp.visible=!!Sx.foot;place(sc,Sx);place(sp,Sx);anim(pp,P,dt);anim(sp,Sx,dt);
  if(!Sx.foot){sc.rotation.x=clamp(-(Sx.steerVel||0)*(Sx.v||0)*.00028,-.22,.22)}
  sync([...V,...C,...Z,...fx,...strips,...SH,...AL,ab,pc]);city();ground.position.set(Math.round(P.x/S)*S,0,Math.round(P.y/S)*S);sun.position.set(P.x+350,700,P.y+250);sun.target.position.set(P.x,0,P.y);
  const w=st==='intro'?Math.sin(clamp(it/INTRO,0,1)*Math.PI)*.55:0,D=(vw>700?vw*.19:0)*720/vh*tl;
@@ -1210,7 +1224,7 @@ if(camMode){camp.aspect=vw/vh;cam=camp;
  camp.updateProjectionMatrix()}
 R3.render(scene,cam);
  for(let i=pool.length-1;i>=0;i--){const m=pool[i];if(m.userData.f!==fr){scene.remove(m);if(m.userData.e[m.userData.slot]===m)m.userData.e[m.userData.slot]=null;pool.splice(i,1)}}
- const tq=cfg.mode==='shootout'?(SH.find(q=>!q.down)||P):Sx,v=new THREE.Vector3(tq.x,22,tq.y).project(cam),vis=v.z<1&&Math.abs(v.x)<.92&&Math.abs(v.y)<.88;
+ const tq=cfg.mode==='shootout'||Sx.dn?(SH.find(q=>!q.down)||P):Sx,v=new THREE.Vector3(tq.x,22,tq.y).project(cam),vis=v.z<1&&Math.abs(v.x)<.92&&Math.abs(v.y)<.88;
  ar.style.left=(v.x+1)/2*vw+'px';ar.style.top=((1-v.y)/2*vh-34)+'px';ar.style.display=vis?'block':'none';
  const dx=tq.x-P.x,dz=tq.y-P.y,fw=dx*Math.cos(ca)+dz*Math.sin(ca),rx=-dx*Math.sin(ca)+dz*Math.cos(ca),l=H(rx,fw)||1,rr=Math.min(vw,vh)*.3;
  ring.style.left=vw/2+rx/l*rr+'px';ring.style.top=vh*.5-fw/l*rr+'px';ring.style.opacity=vis?.55:1;ra.style.transform='rotate('+Math.atan2(rx,fw)+'rad)';rd.textContent=Math.round(l/10)+' m';mini()}
@@ -1272,8 +1286,8 @@ let last=0;function loop(t){requestAnimationFrame(loop);T=t/1000;const dt=Math.m
  if(P){render(dt);if(st==='play')hud()}}
 
 function renderDiff(){cfg.mode='chase';
- $('diff-bar').innerHTML=DIFF_MODES.map(m=>`<button type="button" class="d-btn${cfg.diff===m.id?' active':''}" data-d="${m.id}" title="${m.d}">${m.n}</button>`).join('');
- $('diff-bar').querySelectorAll('button').forEach(b=>b.onclick=()=>{cfg.diff=b.dataset.d;saveGame();renderDiff();toast('Difficulty: '+DIFF_MODES.find(m=>m.id===cfg.diff).n)});
+ $('diff-bar').innerHTML=DIFF_MODES.map(m=>`<button type="button" class="d-btn${cfg.diff===m.id&&!cfg.imp?' active':''}" data-d="${m.id}" title="${m.d}">${m.n}</button>`).join('')+`<button type="button" class="d-btn${cfg.imp?' active':''}" data-d="imp" title="Bulletproof armored car, 4 suspects with automatic rifles. Roadblocks need 3 rams.">Impossible</button>`;
+ $('diff-bar').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.d==='imp'){cfg.diff='hard';cfg.imp=1;toast('IMPOSSIBLE: armored car, 4 suspects with automatic rifles')}else{cfg.diff=b.dataset.d;cfg.imp=0;toast('Difficulty: '+DIFF_MODES.find(m=>m.id===cfg.diff).n)}saveGame();renderDiff()});
  $('go').textContent='Start pursuit'}
 function renderGarage(){
  renderDiff();
