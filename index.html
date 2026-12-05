@@ -136,18 +136,18 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
     <button type="button" class="top-btn" id="open-lb">🏆 Best Times</button>
   </div>
   <div id="pressto">PRESS A, D OR ←, → TO START</div>
-  <div id="diff-bar"><button type="button" class="d-btn" data-d="easy" title="Baseline suspect evasion &amp; reaction.">Easy</button><button type="button" class="d-btn" data-d="normal" title="2-step exit reads, trajectory jukes &amp; sharper donuts.">Normal</button><button type="button" class="d-btn active" data-d="hard" title="Relentless predictive evasion, feints &amp; tight escapes (same base speed).">Hard</button><button type="button" class="d-btn" data-d="imp" title="Bulletproof armored car, 4 suspects with automatic rifles. Roadblocks need 3 rams.">Impossible</button></div>
+  <div id="diff-bar"><button type="button" class="d-btn" data-d="easy" title="Baseline suspect evasion &amp; reaction.">Easy</button><button type="button" class="d-btn" data-d="normal" title="2-step exit reads, trajectory jukes &amp; sharper donuts.">Normal</button><button type="button" class="d-btn" data-d="hard" title="Relentless predictive evasion, feints &amp; tight escapes (same base speed).">Hard</button><button type="button" class="d-btn active" data-d="imp" title="Bulletproof armored car, 4 suspects with automatic rifles. Roadblocks need 3 rams.">Impossible</button></div>
   <button id="go">Start pursuit</button>
   <button id="gbtn" title="Garage &amp; Fleet">🚓</button>
-  <div id="gpanel" class="p" hidden="">
+  <div id="gpanel" class="p">
     <div class="garage">
-      <div class="g-sec"><label>Unlocked Fleet (<span id="fleet-cnt">1/30</span>)</label><div id="car-types" class="veh-grid"><button type="button" class="v-card active" data-t="0"><span class="v-name rar-common">Cruiser</span><span class="v-perk">Standard patrol unit</span></button><button type="button" class="v-card locked" data-t="1"><span class="v-name rar-common">Cadet Sedan</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="2"><span class="v-name rar-common">Beat Wagon</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="3"><span class="v-name rar-common">Traffic Buggy</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="4"><span class="v-name rar-common">Campus Patrol</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="5"><span class="v-name rar-common">Metro Hatch</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="6"><span class="v-name rar-common">Park Ranger</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="7"><span class="v-name rar-common">Harbor Unit</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="8"><span class="v-name rar-uncommon">Interceptor</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="9"><span class="v-name rar-uncommon">SWAT SUV</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="10"><span class="v-name rar-uncommon">Night Scout</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="11"><span class="v-name rar-uncommon">Highway GT</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="12"><span class="v-name rar-uncommon">Bounty Van</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="13"><span class="v-name rar-uncommon">Alley Drift</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="14"><span class="v-name rar-uncommon">Riot Cab</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="15"><span class="v-name rar-rare">Enforcer Muscle</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="16"><span class="v-name rar-rare">Volt Pursuit</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="17"><span class="v-name rar-rare">Iron Ram</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="18"><span class="v-name rar-rare">Syndicate X</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="19"><span class="v-name rar-rare">Shock Coupe</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="20"><span class="v-name rar-rare">Vanguard 4x4</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="21"><span class="v-name rar-epic">Apex Stinger</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="22"><span class="v-name rar-epic">Juggernaut X</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="23"><span class="v-name rar-epic">Phantom Ops</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="24"><span class="v-name rar-epic">Typhoon RS</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="25"><span class="v-name rar-epic">Aegis Takedown</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="26"><span class="v-name rar-legendary">Titan Grappler</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="27"><span class="v-name rar-legendary">Viper Snare</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="28"><span class="v-name rar-legendary">Omega Grappler</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="29"><span class="v-name rar-legendary">Sovereign X1</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button></div></div>
+      <div class="g-sec"><label>Unlocked Fleet (<span id="fleet-cnt">1/33</span>)</label><div id="car-types" class="veh-grid"><button type="button" class="v-card active" data-t="0"><span class="v-name rar-common">Cruiser</span><span class="v-perk">Standard patrol unit</span></button><button type="button" class="v-card locked" data-t="1"><span class="v-name rar-common">Cadet Sedan</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="2"><span class="v-name rar-common">Beat Wagon</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="3"><span class="v-name rar-common">Traffic Buggy</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="4"><span class="v-name rar-common">Campus Patrol</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="5"><span class="v-name rar-common">Metro Hatch</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="6"><span class="v-name rar-common">Park Ranger</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="7"><span class="v-name rar-common">Harbor Unit</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="8"><span class="v-name rar-uncommon">Interceptor</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="9"><span class="v-name rar-uncommon">SWAT SUV</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="10"><span class="v-name rar-uncommon">Night Scout</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="11"><span class="v-name rar-uncommon">Highway GT</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="12"><span class="v-name rar-uncommon">Bounty Van</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="13"><span class="v-name rar-uncommon">Alley Drift</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="14"><span class="v-name rar-uncommon">Riot Cab</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="15"><span class="v-name rar-rare">Enforcer Muscle</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="16"><span class="v-name rar-rare">Volt Pursuit</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="17"><span class="v-name rar-rare">Iron Ram</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="18"><span class="v-name rar-rare">Syndicate X</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="19"><span class="v-name rar-rare">Shock Coupe</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="20"><span class="v-name rar-rare">Vanguard 4x4</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="21"><span class="v-name rar-epic">Apex Stinger</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="22"><span class="v-name rar-epic">Juggernaut X</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="23"><span class="v-name rar-epic">Phantom Ops</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="24"><span class="v-name rar-epic">Typhoon RS</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="25"><span class="v-name rar-epic">Aegis Takedown</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="26"><span class="v-name rar-legendary">Titan Grappler</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="27"><span class="v-name rar-legendary">Viper Snare</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="28"><span class="v-name rar-legendary">Omega Grappler</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="29"><span class="v-name rar-legendary">Sovereign X1</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="30"><span class="v-name rar-rare">Riot Shield Van</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="31"><span class="v-name rar-epic">Bearcat Rescue</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button><button type="button" class="v-card locked" data-t="32"><span class="v-name rar-legendary">Vault Runner</span><span class="v-perk">🔒 Draw ($500) to unlock</span></button></div></div>
       <div class="g-sec"><label>Paint Finish</label><div id="car-colors" class="g-colors"><button type="button" class="g-col active" data-c="0" style="background:#e8ecf5"></button><button type="button" class="g-col" data-c="1" style="background:#1a2234"></button><button type="button" class="g-col" data-c="2" style="background:#181a1f"></button><button type="button" class="g-col" data-c="3" style="background:#b82828"></button><button type="button" class="g-col" data-c="4" style="background:#d4a017"></button><button type="button" class="g-col" data-c="5" style="background:#2d6a4f"></button><button type="button" class="g-col" data-c="6" style="background:#7c3aed"></button><button type="button" class="g-col" data-c="7" style="background:#0891b2"></button></div></div>
-      <div class="g-sec"><label>Lightbar</label><div id="car-lights" class="g-row"><button type="button" class="g-btn active" data-l="0">Red / Blue</button><button type="button" class="g-btn" data-l="1">All Blue</button><button type="button" class="g-btn" data-l="2">Amber</button><button type="button" class="g-btn" data-l="3">Undercover</button></div></div>
+      <div class="g-sec"><label>Lightbar</label><div id="car-lights" class="g-row"><button type="button" class="g-btn" data-l="0">Red / Blue</button><button type="button" class="g-btn" data-l="1">All Blue</button><button type="button" class="g-btn" data-l="2">Amber</button><button type="button" class="g-btn active" data-l="3">Undercover</button></div></div>
     </div>
     <div class="controls-box">
       <p><kbd>W</kbd><kbd>S</kbd> gas/brake, <kbd>A</kbd><kbd>D</kbd> steer, <kbd>Shift</kbd> boost, <kbd>Space</kbd> grapple (if equipped) or brake</p>
-      <p><kbd>E</kbd> enter/exit car, <kbd>F</kbd>/left click fire, right click aim, <kbd>,</kbd><kbd>.</kbd> swap taser(2)/pistol(3x15), <kbd>R</kbd> reload, <kbd>H</kbd> medbag (backup gives first aid when badly hurt), <kbd>B</kbd> call backup, <kbd>G</kbd> command backup, <kbd>C</kbd> crouch, <kbd>V</kbd> crawl, <kbd>Z</kbd><kbd>X</kbd> lean, <kbd>Q</kbd> tackle (on foot), <kbd>B</kbd> backup, <kbd>+</kbd><kbd>-</kbd> threat level</p>
+      <p><kbd>E</kbd> enter/exit car, <kbd>F</kbd>/left click fire, right click aim, <kbd>,</kbd><kbd>.</kbd> swap taser(2)/pistol(3x15)/handcuffs, <kbd>R</kbd> reload, <kbd>H</kbd> medbag (backup gives first aid when badly hurt), <kbd>B</kbd> call backup, <kbd>G</kbd> command backup, <kbd>C</kbd> crouch, <kbd>V</kbd> crawl, <kbd>Z</kbd><kbd>X</kbd> lean, <kbd>Q</kbd> tackle (on foot), <kbd>B</kbd> backup, <kbd>+</kbd><kbd>-</kbd> threat level</p>
       <p><kbd>P</kbd> pause, <kbd>M</kbd> mute sound</p>
     </div>
   </div>
@@ -275,8 +275,12 @@ const CAR_TYPES=[
  {id:'titan_grappler',r:'legendary',n:'Titan Grappler',L:39,W:21,h:11.5,sp:1.18,acc:1.25,turn:1.15,cashMul:1.75,taserCdMul:.7,ramMul:1.5,grappler:1,scoop:1,perk:'[SPACE] Grappler locks suspect car (1 car range)'},
  {id:'viper_snare',r:'legendary',n:'Viper Snare',L:37,W:19,h:8.5,sp:1.25,acc:1.3,turn:1.22,cashMul:1.7,taserCdMul:.65,ramMul:1.4,grappler:1,spoiler:1,perk:'[SPACE] Fast Grappler snare + high speed'},
  {id:'omega_grappler',r:'legendary',n:'Omega Grappler',L:40,W:21.5,h:12,sp:1.22,acc:1.28,turn:1.18,cashMul:2,taserCdMul:.6,ramMul:1.75,grappler:1,spoiler:1,scoop:1,perk:'[SPACE] Heavy Grappler + 2x cash'},
- {id:'sovereign_x1',r:'legendary',n:'Sovereign X1',L:38,W:19.5,h:8,sp:1.28,acc:1.32,turn:1.24,cashMul:2.1,taserCdMul:.55,ramMul:1.65,spoiler:1,scoop:1,perk:'2.1x cash · Max speed & fast taser'}
+ {id:'sovereign_x1',r:'legendary',n:'Sovereign X1',L:38,W:19.5,h:8,sp:1.28,acc:1.32,turn:1.24,cashMul:2.1,taserCdMul:.55,ramMul:1.65,spoiler:1,scoop:1,perk:'2.1x cash · Max speed & fast taser'},
+ {id:'riot_shield',r:'rare',n:'Riot Shield Van',L:40,W:22,h:13,sp:1.02,acc:1.05,turn:.95,cashMul:1.3,taserCdMul:1,ramMul:1.4,arm:.2,plates:1,perk:'Bulletproof plating · heavy ram'},
+ {id:'bearcat',r:'epic',n:'Bearcat Rescue',L:44,W:24,h:15,sp:1.1,acc:1.15,turn:1,cashMul:1.5,taserCdMul:.8,ramMul:1.8,arm:.08,plates:1,perk:'Armored rescue truck · +50% cash'},
+ {id:'vault_runner',r:'legendary',n:'Vault Runner',L:44,W:24,h:15,sp:1.2,acc:1.25,turn:1.1,cashMul:2,taserCdMul:.6,ramMul:2,arm:.05,plates:1,grappler:1,perk:'[SPACE] Grappler · near-bulletproof · 2x cash'}
 ];
+const ARM={suv:.3,bounty_van:.3,riot_cab:.25,iron_ram:.2,vanguard_4x4:.25,juggernaut_x:.12,aegis_takedown:.1,titan_grappler:.2,omega_grappler:.15,sovereign_x1:.2,muscle:.35,apex_stinger:.35};
 
 const CAR_COLORS=[0xe8ecf5,0x1a2234,0x181a1f,0xb82828,0xd4a017,0x2d6a4f,0x7c3aed,0x0891b2];
 const LIGHT_STYLES=[{id:'rb',n:'Red / Blue'},{id:'bb',n:'All Blue'},{id:'aw',n:'Amber'},{id:'none',n:'Undercover'}];
@@ -337,7 +341,7 @@ function recordWinTime(sec){
 
 let cfg={type:0,col:0,light:0,diff:'easy'};
 let st='title',menu=false,paused=false,K={},T=0,P,Sx,V,strips,cds,Z,ab,pc,boxT,bailAt,el,cash=0,star=1,C=[],fx=[],sh=0,tl=1,it=0,grappleLock=0,grappleCd=0;
-const INTRO=2.4,CAP0=$("cap").innerHTML;let AR=null,FT=null,SH=[],AL=[],WV={n:0,max:5},PH=0,gmenu=false,CMD=0,vsw=0,vsp=0,vk=0,lbNote="",camMode=0;
+const INTRO=2.4,CAP0=$("cap").innerHTML;let AR=null,FT=null,SH=[],AL=[],WV={n:0,max:5},PH=0,LC=0xf58a1f,LCe=null,gmenu=false,CMD=0,vsw=0,vsp=0,vk=0,lbNote="",camMode=0;
 
 /* ---------------- sound (WebAudio, no files) ---------------- */
 let AC=null,muted=false,so=null,sg=null;
@@ -390,7 +394,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();audio();K[k]=1;if([' 
  if(k==='b'&&!e.repeat){gmenu=false;menu=!menu}else if(k==='g'&&!e.repeat){gmenu=!(menu&&gmenu);menu=gmenu}else if(k==='escape'){if(menu){menu=false;gmenu=false}else setPause(true)}
  else if(k==='='||k==='+')setStar(1);else if(k==='-')setStar(-1);
  else if(menu&&gmenu&&k>='1'&&k<='6')setCmd(+k-1);else if(menu&&!gmenu&&k>='1'&&k<='9')call(+k-1);
- else if(!menu&&k==='f')fire();else if(!menu&&k==='r'&&!e.repeat)reload();else if(!menu&&k==='h'&&!e.repeat)medbag();else if(!menu&&(k===','||k==='<')&&!e.repeat)swapW();else if(!menu&&(k==='.'||k==='>')&&!e.repeat)swapW();else if(!menu&&k==='c'&&!e.repeat&&P.foot)P.st=P.st===1?0:1;else if(!menu&&k==='v'&&!e.repeat&&P.foot)P.st=P.st===2?0:2;else if(!menu&&k==='q'&&!e.repeat)tackle();
+ else if(!menu&&k==='f')fire();else if(!menu&&k==='r'&&!e.repeat)reload();else if(!menu&&k==='h'&&!e.repeat)medbag();else if(!menu&&(k===','||k==='<')&&!e.repeat)swapW(-1);else if(!menu&&(k==='.'||k==='>')&&!e.repeat)swapW(1);else if(!menu&&k==='c'&&!e.repeat&&P.foot)P.st=P.st===1?0:1;else if(!menu&&k==='v'&&!e.repeat&&P.foot)P.st=P.st===2?0:2;else if(!menu&&k==='q'&&!e.repeat)tackle();
  else if(!menu&&k==='e'&&!e.repeat)ride();
  else if(!menu&&k===' '&&!e.repeat&&curCar().grappler)tryGrapple()});
 
@@ -402,7 +406,7 @@ addEventListener('mousedown',e=>{if(st!=='play'||!P.foot||paused||anyModalOpen()
  if(e.button===0&&!menu){fire();if(!document.pointerLockElement&&$('c').requestPointerLock)$('c').requestPointerLock()}else if(e.button===2)P.ads=1});
 addEventListener('mouseup',e=>{if(e.button===2)P.ads=0});
 addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('wheel',e=>{if(st==='play'&&P.foot&&!paused&&!menu&&Math.abs(e.deltaY)>4)swapW()},{passive:true});
+addEventListener('wheel',e=>{if(st==='play'&&P.foot&&!paused&&!menu&&Math.abs(e.deltaY)>4)swapW(e.deltaY>0?1:-1)},{passive:true});
 addEventListener('blur',()=>{K={};if(P)P.ads=0;if(st==='play')setPause(true)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&st==='play')setPause(true)});
 function nb(cx,cy){return[[1,0],[-1,0],[0,1],[0,-1]].filter(d=>hasRoad(cx,cy,d[0],d[1])).map(d=>[cx+d[0],cy+d[1]])}
@@ -505,7 +509,7 @@ function susDrive(v,dt,sp,sc){
 
 function seedTraffic(){for(let i=0;i<10;i++)spawnCiv(300,1100)}
 function reset(keep){if(!keep){citySeed=(Math.random()*1e6|0)+1;C=[]}
- P={x:800,y:522,a:Math.PI/2,v:0,foot:0,cd:0,tz:2,hp:100,wp:0,mag:15,mags:2,gcd:0,rl:0,st:0,pitch:0,lw:0,eye:21,ads:0,adsT:0,rc:0,spT:0,med:3,aid:null};FT=null;SH=[];AL=[];WV={n:0,max:5};V=[];Sx=mk('sus',0,2,340,susSc);Sx.x=-420;Sx.y=2*S;Sx.a=0;Sx.v=340;Sx.locked=0;Sx.armed=Math.random()<(cfg.imp?1:({easy:.3,normal:.5,hard:1}[cfg.diff]||.3));Sx.exitT=0;PH=0;strips=[];Z=[];ab=null;pc=null;cds=Array(9).fill(0);star=1;fx=[];el=0;boxT=0;bailAt=0;menu=false;grappleLock=0;grappleCd=0;
+ P={x:800,y:522,a:Math.PI/2,v:0,foot:0,cd:0,tz:2,hp:100,wp:0,mag:15,mags:2,gcd:0,rl:0,st:0,pitch:0,lw:0,eye:21,ads:0,adsT:0,rc:0,spT:0,med:3,aid:null};FT=null;SH=[];AL=[];WV={n:0,max:5};LC=0xf58a1f;LCe=null;V=[];Sx=mk('sus',0,2,340,susSc);Sx.x=-420;Sx.y=2*S;Sx.a=0;Sx.v=340;Sx.locked=0;Sx.armed=Math.random()<(cfg.imp?1:({easy:.3,normal:.5,hard:1}[cfg.diff]||.3));Sx.exitT=0;PH=0;strips=[];Z=[];ab=null;pc=null;cds=Array(9).fill(0);star=1;fx=[];el=0;boxT=0;bailAt=0;menu=false;grappleLock=0;grappleCd=0;
  if(!keep)seedTraffic()}
 function startIntro(){if(st==='intro'||st==='play')return;audio();reset(st==='title');if(cfg.mode==='shootout'){startShoot();return}it=0;ui('intro')}
 function endIntro(){Sx.x=Math.max(Sx.x,-420+800*INTRO);const g=Math.ceil(Sx.x/S);Sx.y=2*S;Sx.cx=g-1;Sx.cy=2;Sx.px=g-2;Sx.py=2;Sx.tx=g;Sx.ty=2;Sx.a=0;Sx.v=340;ui('play');toast('Suspect is running ('+DIFF_MODES.find(m=>m.id===cfg.diff).n+'). Get after them!')}
@@ -561,7 +565,7 @@ function copUpdate(v,dt){v.stun=Math.max(0,(v.stun||0)-dt);const dx=Sx.x-v.x,dy=
  else{if(v.dir){v.dir=0;v.cx=v.tx=nd(v.x);v.cy=v.ty=nd(v.y);v.px=v.py=-1}drive(v,dt,v.sp*(v.stun>0?.35:1),v.fl&&d>260?copFl:copSc)}}
 
 function end(win,msg,how){
- if(win&&cfg.imp&&!Sx.allDown){Sx.dn=1;Sx.pose='cuffed';Sx.armed=0;if(SH.some(q=>!q.down)){toast('Suspect 1 is down! '+SH.filter(q=>!q.down).length+' still armed!');return}}
+ if(win&&cfg.imp&&!Sx.allDown){Sx.dn=1;if(!Sx.cuffed)Sx.pose='prone';Sx.armed=0;toast('Suspect 1 is down'+(SH.some(q=>!q.down)?'. '+SH.filter(q=>!q.down).length+' still armed':'')+'. Handcuff all four!');return}
  if(win){beginArrest(msg,how);return}
  ui('end');
  saveGame();
@@ -573,7 +577,8 @@ function bail(m){sfx.crash();addCash(150);ab={type:'ab',armor:cfg.imp?1:0,x:Sx.x
 function tase(){if(P.cd>0||P.stun>0||P.tk>0)return;if(P.tz<=0){toast('Taser empty! Use Q to tackle');return}P.tz--;toast('Taser: '+P.tz+(P.tz===1?' shot':' shots')+' left');vk=1;P.cd=2*(curCar().taserCdMul||1);sfx.zap();let a=P.a;const ta=Math.atan2(Sx.y-P.y,Sx.x-P.x);
  if(H(Sx.x-P.x,Sx.y-P.y)<300&&Math.abs(Math.atan2(Math.sin(ta-a),Math.cos(ta-a)))<.6)a=ta;
  Z.push({x:P.x,y:P.y,vx:Math.cos(a)*900,vy:Math.sin(a)*900,life:.35,p:1})}
-function ride(){if(!P.foot){fadeFlash();try{const r=$('c').requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}P.ads=0;P.foot=1;P.tk=0;P.stun=0;P.st=0;P.pitch=0;P.lw=0;P.eye=21;pc={type:'pcar',x:P.x,y:P.y,a:P.a,gy:gh(P.x,P.y),skin:P.skin};P.v=0;toast('FPS: mouse look · WASD · F fire · , . swap · C crouch · V crawl · Z/X lean · Q tackle')}
+function ride(){const dw=P.foot&&!P.aid?AL.find(o=>o.down&&!o.dead&&H(o.x-P.x,o.y-P.y)<45):null;if(dw){if(P.med<=0){toast('No medbags left to revive');return}P.med--;dw.reviver=P;P.aid={t:3.5,rev:dw};toast('Reviving officer...');return}
+ if(!P.foot){fadeFlash();try{const r=$('c').requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}P.ads=0;P.foot=1;P.tk=0;P.stun=0;P.st=0;P.pitch=0;P.lw=0;P.eye=21;pc={type:'pcar',x:P.x,y:P.y,a:P.a,gy:gh(P.x,P.y),skin:P.skin};P.v=0;toast('FPS: mouse look · WASD · F fire · , . swap · C crouch · V crawl · Z/X lean · Q tackle')}
  else if(pc&&H(P.x-pc.x,P.y-pc.y)<50){fadeFlash();P.ads=0;P.aid=null;if(document.pointerLockElement)document.exitPointerLock();P.skin=pc.skin||null;P.m=null;P.foot=0;P.x=pc.x;P.y=pc.y;P.a=pc.a;P.v=0;pc=null}else jack()}
 function dismount(v){const sk=v.type==='swat'?'swat':v.type==='apc'?'army':'',n=sk?6:1,hp=sk==='army'?110:sk==='swat'?90:60;
  for(let i=0;i<n;i++){const row=i>>1,sd=i%2?1:-1,bk=n>1?24+row*10:0,sw=n>1?sd*(12+row*4):16;
@@ -595,7 +600,7 @@ function jack(){let b=null,bd=55,src='';
  if(!b)return false;
  if(src==='C')C=C.filter(c=>c!==b);else if(src==='ab')ab=null;else V=V.filter(v=>v!==b);
  if(pc)V.push({type:'parked',own:1,x:pc.x,y:pc.y,a:pc.a,gy:pc.gy,life:1e4,skin:pc.skin});
- pc=null;P.skin=b.own?(b.skin||null):{type:b.type,col:b.col,big:b.big};P.m=null;
+ pc=null;P.skin=b.own?(b.skin||null):{type:b.type,col:b.col,big:b.big,kind:b.kind,armor:b.armor};P.m=null;
  P.foot=0;P.x=b.x;P.y=b.y;P.a=b.a||0;P.v=0;P.ads=0;if(document.pointerLockElement)document.exitPointerLock();fadeFlash();toast('Vehicle commandeered!');return true}
 
 function hitFlash(){const f=$('fade');f.style.background='#c0152a';f.style.transition='none';f.style.opacity=.55;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition='opacity .3s';f.style.opacity=0}));setTimeout(()=>f.style.background='#000',450)}
@@ -614,9 +619,10 @@ function fightUpdate(dt){
  return false}
 
 function hitMark(){const x=$('xh');x.classList.add('hit');setTimeout(()=>x.classList.remove('hit'),140)}
+function carArm(){const k=P.skin;if(k){const t=k.type;return t==='bus'?.25:t==='gas'?.3:t==='ab'?(k.armor?.1:.4):t==='parked'?(k.kind==='apc'?.1:k.big?.15:.35):t==='swat'?.15:t==='apc'?.1:t==='ice'?.5:.55}const c=curCar();return c.arm??ARM[c.id]??.4}
 function hurt(d){
- if(!P.foot){P.v*=.85;sh=5;d*=.4}
- const b=100-P.hp;if(P.aid&&P.aid.self){P.aid=null;toast('Medbag interrupted!')}
+ if(!P.foot){P.v*=.85;sh=5;d*=carArm();fx.push({x:P.x,y:P.y,t:.3,smoke:1});if(carArm()<.4)tone(1200,500,.05,'square',.05)}
+ const b=100-P.hp;if(P.aid&&!P.aid.ally){P.aid=null;toast('Interrupted!')}
  P.hp-=d;hitFlash();sh=Math.max(sh,8);sfx.crash();const n=100-P.hp;
  if(P.hp<=0){gameOver();return}
  if(b<20&&n>=20)toast('Wounded! Press H to use a medbag ('+P.med+' left)');
@@ -626,16 +632,17 @@ function medbag(){
  if(!P.foot){toast('Get out of the car to use a medbag');return}
  if(P.aid)return;if(P.med<=0){toast('No medbags left');return}
  if(100-P.hp<20){toast('Not hurt enough to need a medbag yet');return}
- if(P.hp<=50&&AL.length){toast('Too hurt to treat yourself. Wait for first aid from backup');return}
+ if(P.hp<=50&&AL.some(o=>!o.down)){toast('Too hurt to treat yourself. Wait for first aid from backup');return}
  P.med--;P.aid={t:2.4,self:1,amt:P.hp<=50?20:40};toast('Using medbag...')}
 function gameOver(msg){
  if(st==='end')return;FT=null;P.aid=null;saveGame();ui('end');
  $('t1').textContent='Officer down';
  $('t2').textContent=msg||'You took 100 damage and went down in the line of duty. Use cover, crouch and lean, and heal early.';
  $('end-stats').textContent='Time: '+el.toFixed(1)+'s  |  Cash: $'+cash;$('end-stats').hidden=false;SH=[];AL=[]}
-function swapW(){if(P.rl>0)return;P.wpOld=P.wp;P.wp=1-P.wp;P.swT=.3;toast(P.wp?'Pistol ('+P.mag+'/15, '+P.mags+' mags)':'Taser ('+P.tz+' left)')}
+function swapW(d=1){if(P.rl>0)return;P.wpOld=P.wp;P.wp=(P.wp+d+3)%3;P.swT=.3;toast(['Taser ('+P.tz+' left)','Pistol ('+P.mag+'/15, '+P.mags+' mags)','Handcuffs'][P.wp])}
 function reload(){if(P.wp!==1||P.rl>0||P.mag>=15||P.mags<=0)return;P.rl=1.3;tone(500,300,.06,'square',.08)}
 function fire(){
+ if(P.foot&&P.wp===2)return cuffStart();
  if(!P.foot||P.wp===0)return tase();
  if(P.rl>0||P.gcd>0||P.stun>0||P.tk>0||(P.swT||0)>0)return;
  if(P.mag<=0){if(P.mags>0)reload();else toast('Out of ammo! Swap to taser or tackle');return}
@@ -652,6 +659,21 @@ function spots(a,vis,minR,tx,ty){let best=null,bs=1e9;
 const AIP={easy:{hm:[1.6,3],bu:[2,3],cd:.5,sp:150,spr:.18,lead:0,str:0},normal:{hm:[1,2],bu:[2,4],cd:.38,sp:170,spr:.1,lead:.5,str:1},hard:{hm:[.5,1.2],bu:[3,5],cd:.28,sp:195,spr:.05,lead:1,str:1}};
 AIP.imp={hm:[.3,.8],bu:[8,14],cd:.14,sp:200,spr:.05,lead:1,str:1};
 const aip=()=>cfg.imp?AIP.imp:(AIP[cfg.diff]||AIP.easy),rr=r=>r[0]+Math.random()*(r[1]-r[0]);
+function vcover(v){const t=v.type;
+ if(t==='tank'||t==='swat'||t==='apc'||(t==='parked'&&v.big)||(t==='ab'&&v.armor))return{r:t==='tank'?26:22,p:1};
+ if(t==='bus')return{r:24,p:.9};if(t==='gas')return{r:22,p:1,boom:1};if(t==='ice')return{r:17,p:.5};
+ return{r:15,p:t==='car'?.45:.75}}
+function coverHit(z){
+ if(z.ox===undefined){z.ox=z.x;z.oy=z.y}
+ const chk=v=>{if(!v||z.cv===v)return null;const c=vcover(v);if(H(v.x-z.x,v.y-z.y)>c.r)return null;if(H(v.x-z.ox,v.y-z.oy)<c.r+8)return null;return c},
+  hit=(v,c)=>{z.cv=v;fx.push({x:z.x,y:z.y,t:.3,smoke:1});if(c.p===1)tone(1200,500,.05,'square',.04);if(c.boom){boom(v);return{stop:1}}if(Math.random()<c.p)return{stop:1};z.red=(z.red||1)*.5;return{stop:0}};
+ for(const v of V){if(!SOLID.includes(v.type))continue;const c=chk(v);if(c)return hit(v,c)}
+ for(const v of C){const c=chk(v);if(c)return hit(v,c)}
+ for(const v of[ab,pc]){const c=chk(v);if(c)return hit(v,c)}
+ return null}
+function nearOff(a){let t=P,d=H(P.x-a.x,P.y-a.y);for(const o of AL){if(o.down)continue;const e=H(o.x-a.x,o.y-a.y);if(e<d){d=e;t=o}}return d<37?{t,d}:null}
+function meleeAtk(a,t,dt){a.mcd=(a.mcd||0)-dt;a.pose=cfg.diff==='hard'?'knife':'fist';
+ if(a.mcd<=0){a.mcd=cfg.diff==='hard'?.65:.9;if(Math.random()<.75){const dm=cfg.diff==='hard'?14:9;if(t===P)hurt(dm);else{hurtAlly(t,dm);sfx.crash()}}}}
 function sShoot(a,tx,ty){const c=aip();let px=tx,py=ty;
  if(tx===P.x&&ty===P.y&&c.lead){const t=H(tx-a.x,ty-a.y)/850;px+=(P.vx||0)*t*c.lead;py+=(P.vy||0)*t*c.lead}
  const an=Math.atan2(py-a.y,px-a.x)+(Math.random()-.5)*c.spr*(P.st===2?1.4:1);
@@ -696,7 +718,7 @@ function shootEnd(win){
  $('t1').textContent=win?'Shootout won':'Officer down';
  $('t2').textContent=win?'All '+WV.max+' waves cleared in '+el.toFixed(1)+'s.':'You went down on wave '+WV.n+'. Use cover, crouch and lean, and let your backup flank.';
  $('end-stats').textContent='Time: '+el.toFixed(1)+'s  |  Cash: $'+cash;$('end-stats').hidden=false;SH=[];AL=[]}
-function dropSus(q){q.down=1;q.pose='cuffed';q.dt=0;addCash(100);toast('Suspect down! '+SH.filter(o=>!o.down).length+' left')}
+function dropSus(q){q.down=1;q.pose='prone';q.dt=0;addCash(100);toast('Suspect down! '+SH.filter(o=>!o.down).length+' left')}
 function spawnBackup(){const lanes=[];
  for(let k=0;k<4;k++){const an=k*Math.PI/2,dx=Math.cos(an),dy=Math.sin(an);let l=60;while(l<520&&road(P.x+dx*(l+40),P.y+dy*(l+40),-10))l+=40;lanes.push({dx,dy,l,n:0})}
  lanes.sort((p,q)=>q.l-p.l);const use=[lanes[0],lanes[1].l>150?lanes[1]:lanes[0]];
@@ -706,14 +728,28 @@ function bkUpdate(v,dt){v.t+=dt;const p=clamp(v.t/2.6,0,1),q=1-(1-p)*(1-p),d=v.d
  if(p>=1&&!v.o){v.o=1;sfx.screech();AL.push({type:'ally',x:v.x+Math.cos(v.a+1.571)*16,y:v.y+Math.sin(v.a+1.571)*16,a:v.a,hp:60,cd:0});v.type='parked';v.bk=0;v.life=1e4}}
 const CMDS=['Follow me','Hold position','Flank','Take cover','Open fire','Hold fire'],CMDD=['Stay close and engage targets in view','Stand your ground and shoot what you see','Move round the suspect’s side and engage','Find cover and fire from it','Advance and engage aggressively','Do not shoot (use for arrests)'];
 function setCmd(i){CMD=i;menu=false;gmenu=false;toast('Order: '+CMDS[i]);tone(700,900,.08,'square',.06)}
+function hurtAlly(a,d){if(a.down)return;a.hp-=d;if(a.hp<=0){a.hp=0;a.down=1;a.bleed=45;a.reviver=null;toast('Officer down! Revive them (E) before they bleed out')}}
+function susDown(){const a=[];if(Sx.dn&&Sx.foot&&!Sx.cuffed&&!Sx.allDown)a.push(Sx);for(const q of SH)if(q.down&&!q.cuffed)a.push(q);return a}
+function cuffDone(t,who){t.cuffed=1;t.pose='cuffk';t.cuffer=null;LC=t===Sx?(Sx.scol||0xf58a1f):(t.col||0xf58a1f);LCe=t;sfx.crash();tone(1900,1300,.06,'square',.06);
+ const n=(Sx.cuffed?1:0)+SH.filter(q=>q.cuffed).length;toast(who+' handcuffed a suspect'+(cfg.imp?' ('+n+'/4)':''));
+ if(!cfg.imp&&t===Sx&&!Sx.allDown){Sx.allDown=1;Sx.dnT=0;Sx.dn=0;end(true,'Suspect handcuffed.','tackle')}}
+function cuffStart(){if(P.aid||P.stun>0)return;const t=susDown().find(o=>H(o.x-P.x,o.y-P.y)<34);if(!t){toast('Nobody to handcuff in reach');return}t.cuffer=P;P.aid={t:1.8,cuff:t};toast('Handcuffing...')}
 function allyShot(a,tx,ty){a.rec=1;const an=Math.atan2(ty-a.y,tx-a.x)+(Math.random()-.5)*.14;Z.push({x:a.x,y:a.y,vx:Math.cos(an)*1200,vy:Math.sin(an)*1200,life:.5,p:1,g:1,al:1,dm:a.skin==='army'?30:a.skin==='swat'?26:20});tone(a.skin?200:260,80,.07,'square',.08)}
-function stepTo(a,tx,ty,sp,dt){const an=Math.atan2(ty-a.y,tx-a.x),s=sp*dt,nx=a.x+Math.cos(an)*s,ny=a.y+Math.sin(an)*s;a.a=turn(a.a,an,10*dt);if(road(nx,ny,12)){a.x=nx;a.y=ny}else if(road(nx,a.y,12))a.x=nx;else if(road(a.x,ny,12))a.y=ny}
+function stepTo(a,tx,ty,sp,dt){a.want=1;const an=Math.atan2(ty-a.y,tx-a.x),s=sp*dt,nx=a.x+Math.cos(an)*s,ny=a.y+Math.sin(an)*s;a.a=turn(a.a,an,10*dt);if(free(nx,ny,9)){a.x=nx;a.y=ny}else if(free(nx,a.y,9))a.x=nx;else if(free(a.x,ny,9))a.y=ny}
+function snapRoad(a){for(const r of[16,32,50,75,110,160])for(let k=0;k<16;k++){const an=k*Math.PI/8,x=a.x+Math.cos(an)*r,y=a.y+Math.sin(an)*r;if(road(x,y,-6)){a.x=x;a.y=y;return true}}return false}
 function allyAI(a,dt){
- a.cd=(a.cd||0)-dt;a.pose=undefined;a.stcT=(a.stcT||0)-dt;if(a.stcT<=0){a.stcT=2+Math.random()*3;a.stc=Math.random()<.5?0:Math.random()<.75?1:2}
+ a.want=0;a.cd=(a.cd||0)-dt;a.pose=undefined;a.stcT=(a.stcT||0)-dt;if(a.stcT<=0){a.stcT=2+Math.random()*3;a.stc=Math.random()<.5?0:Math.random()<.75?1:2}
+ if(a.down){a.pose='prone';return}
  if(a.medic){const dp=H(P.x-a.x,P.y-a.y);if(dp>22)stepTo(a,P.x,P.y,200,dt);else{a.a=turn(a.a,Math.atan2(P.y-a.y,P.x-a.x),9*dt);a.pose='kneel';if(!P.aid)P.aid={t:P.hp<=20?5.5:4.5,ally:a}}return}
  let q=null,qd=1e9;for(const o of SH)if(!o.down){const d=H(o.x-a.x,o.y-a.y);if(d<qd){qd=d;q=o}}
- if(Sx.foot&&cfg.mode!=='shootout'){const d=H(Sx.x-a.x,Sx.y-a.y);if(d<qd){qd=d;q=Sx}}
+ if(Sx.foot&&!Sx.dn&&cfg.mode!=='shootout'){const d=H(Sx.x-a.x,Sx.y-a.y);if(d<qd){qd=d;q=Sx}}
  const vis=q&&qd<420&&los(a.x,a.y,q.x,q.y);
+ if(!(q&&qd<260&&vis)){
+  const dw=AL.find(o=>o.down&&!o.dead&&o!==a&&(!o.reviver||o.reviver===a||o.reviver.down||o.reviver.dead));
+  if(dw){dw.reviver=a;if(H(dw.x-a.x,dw.y-a.y)>22)stepTo(a,dw.x,dw.y,200,dt);else{a.pose='kneel';a.rv=(a.rv||0)+dt;if(a.rv>4){a.rv=0;dw.down=0;dw.hp=45;dw.bleed=45;dw.reviver=null;toast('Backup revived an officer')}}return}
+  const ct=susDown().filter(o=>!o.cuffer||o.cuffer===a||o.cuffer.down||o.cuffer.dead).sort((u1,u2)=>H(u1.x-a.x,u1.y-a.y)-H(u2.x-a.x,u2.y-a.y))[0];
+  if(ct){ct.cuffer=a;if(H(ct.x-a.x,ct.y-a.y)>24)stepTo(a,ct.x,ct.y,190,dt);else{a.pose='kneel';a.cf=(a.cf||0)+dt;if(a.cf>2.4){a.cf=0;cuffDone(ct,'Backup')}}return}}
+ a.rv=0;a.cf=0;
  if(vis&&CMD!==3){const ang=Math.atan2(q.y-a.y,q.x-a.x);a.a=turn(a.a,ang,8*dt);a.gunT=.4;
   if(CMD!==5&&a.cd<=0&&Math.abs(angDiff(a.a,ang))<.4){a.cd=(a.skin?.32:.5)+Math.random()*.25;allyShot(a,q.x,q.y)}}
  if(CMD===1){a.crT=.4;return}
@@ -721,21 +757,25 @@ function allyAI(a,dt){
  if(CMD===2&&q){a.fs=a.fs||(AL.indexOf(a)%2?1:-1);const b=Math.atan2(q.y-P.y,q.x-P.x),fx=q.x+Math.cos(b+a.fs*1.571)*140-Math.cos(b)*(40+(AL.indexOf(a)>>1)*28),fy=q.y+Math.sin(b+a.fs*1.571)*140-Math.sin(b)*(40+(AL.indexOf(a)>>1)*28);if(H(fx-a.x,fy-a.y)>14)stepTo(a,fx,fy,200,dt);return}
  if(CMD===4&&q){if(!vis||qd>170)stepTo(a,q.x,q.y,200,dt);return}
  {const k=AL.indexOf(a),an=P.a+Math.PI+(k-(AL.length-1)/2)*.75,rd=60+(k%2)*20,tx=P.x+Math.cos(an)*rd,ty=P.y+Math.sin(an)*rd;if(H(tx-a.x,ty-a.y)>16)stepTo(a,tx,ty,190,dt)}}
-function nudge(a,dx,dy){if(road(a.x+dx,a.y+dy,10)){a.x+=dx;a.y+=dy}else if(road(a.x+dx,a.y,10))a.x+=dx;else if(road(a.x,a.y+dy,10))a.y+=dy}
+function nudge(a,dx,dy){if(free(a.x+dx,a.y+dy,9)){a.x+=dx;a.y+=dy}else if(free(a.x+dx,a.y,9))a.x+=dx;else if(free(a.x,a.y+dy,9))a.y+=dy}
 function sepAL(){const R2=26;for(let i=0;i<AL.length;i++){const a=AL[i];
  for(let j=i+1;j<AL.length;j++){const b=AL[j],dx=b.x-a.x,dy=b.y-a.y,d=H(dx,dy)||.01;if(d<R2){const o=(R2-d)*.5,ux=dx/d,uy=dy/d;nudge(a,-ux*o,-uy*o);nudge(b,ux*o,uy*o)}}
  const dx=a.x-P.x,dy=a.y-P.y,d=H(dx,dy)||.01;if(d<22&&P.foot)nudge(a,dx/d*(22-d)*.5,dy/d*(22-d)*.5)}}
 function shootUpdate(dt){
- for(const q of SH){if(q.down){q.dt+=dt;continue}
-  let t=P,td=H(P.x-q.x,P.y-q.y);for(const a of AL){const d=H(a.x-q.x,a.y-q.y);if(d<td){td=d;t=a}}
+ for(const q of SH){if(q.down){q.dt+=dt;if(q.pose!=='cuffk')q.pose='prone';continue}
+  {const mo=nearOff(q);if(mo){q.fa=turn(q.fa,Math.atan2(mo.t.y-q.y,mo.t.x-q.x),10*dt);q.a=q.fa;meleeAtk(q,mo.t,dt);continue}if(q.pose==='fist'||q.pose==='knife')q.pose=undefined}
+  let t=P,td=H(P.x-q.x,P.y-q.y);for(const a of AL){if(a.down)continue;const d=H(a.x-q.x,a.y-q.y);if(d<td){td=d;t=a}}
   const r=armedAI(q,dt,t.x,t.y);
   if(r){q.fa=turn(q.fa,r.a,10*dt);if(!r.hold){const s=aip().sp*dt,nx=q.x+Math.cos(q.fa)*s,ny=q.y+Math.sin(q.fa)*s;if(road(nx,ny,12)){q.x=nx;q.y=ny}}strafe(q,r,dt)}
   else if(td>200){const an=Math.atan2(t.y-q.y,t.x-q.x);q.fa=turn(q.fa,an,8*dt);const s=120*dt,nx=q.x+Math.cos(q.fa)*s,ny=q.y+Math.sin(q.fa)*s;if(road(nx,ny,12)){q.x=nx;q.y=ny}}
   q.a=q.fa}
- if(cfg.imp&&Sx.dn&&!Sx.allDown&&Sx.crew&&!SH.some(q=>!q.down)){Sx.allDown=1;end(true,'All four suspects are in custody.','')}
- SH=SH.filter(q=>!(q.down&&q.dt>3));
- let med=null;if(P.hp<=50&&P.foot){let bd=1e9;for(const a of AL){const d=H(P.x-a.x,P.y-a.y);if(d<bd){bd=d;med=a}}}
- for(const a of AL){a.medic=a===med;allyAI(a,dt)}AL=AL.filter(a=>a.hp>0);sepAL();
+ if(cfg.imp&&Sx.dn&&!Sx.allDown&&Sx.crew&&Sx.cuffed&&SH.every(q=>q.cuffed)){Sx.allDown=1;end(true,'All four suspects are in handcuffs.','')}
+ 
+ let med=null;if(P.hp<=50&&P.foot){let bd=1e9;for(const a of AL){if(a.down)continue;const d=H(P.x-a.x,P.y-a.y);if(d<bd){bd=d;med=a}}}
+ for(const a of AL){a.medic=a===med;allyAI(a,dt)}for(const a of AL)if(a.down){a.bleed-=(a.reviver&&!a.reviver.down&&!a.reviver.dead)?0:dt;if(a.bleed<=0&&!a.dead){a.dead=1;toast('An officer bled out')}}AL=AL.filter(a=>!a.dead);sepAL();
+ for(const a of AL){const mvd=H(a.x-(a.lx??a.x),a.y-(a.ly??a.y));a.lx=a.x;a.ly=a.y;
+  a.stk=a.want&&mvd<20*dt?(a.stk||0)+dt:0;a.off=!free(a.x,a.y,6)?(a.off||0)+dt:0;
+  if(a.stk>1.5||a.off>1){if(snapRoad(a))fx.push({x:a.x,y:a.y,t:.3,smoke:1});a.stk=0;a.off=0}}
  if(cfg.mode==='shootout'){
   if(WV.n>0&&WV.n<=WV.max&&!SH.some(q=>!q.down)&&!(WV.cd>0))WV.cd=2.5;
   if(WV.cd>0&&(WV.cd-=dt)<=0){WV.cd=0;nextWave()}}}
@@ -748,6 +788,7 @@ function tackle(){
  const ta=Math.atan2(Sx.y-P.y,Sx.x-P.x);if(H(Sx.x-P.x,Sx.y-P.y)<240&&Math.abs(angDiff(P.a,ta))<.8)P.a=ta;
  P.tk=.4;P.tkcd=.6;noise(.3,.12,1400)}
 function beginArrest(msg,how){
+ Sx.scol=LC;Sx.mp=null;if(LCe&&LCe!==Sx){Sx.x=LCe.x;Sx.y=LCe.y;Sx.fa=Sx.a=LCe.fa||LCe.a||0}
  if(!Sx.foot){ab={type:'ab',x:Sx.x,y:Sx.y,a:Sx.a};Sx.foot=1;Sx.x+=Math.cos(Sx.a+1.571)*24;Sx.y+=Math.sin(Sx.a+1.571)*24}
  const sa=P.foot?P.a:Math.atan2(Sx.y-P.y,Sx.x-P.x);
  if(!P.foot){pc={type:'pcar',x:P.x,y:P.y,a:P.a,gy:gh(P.x,P.y),skin:P.skin};P.foot=1}
@@ -796,12 +837,12 @@ function anim(m,e,dt){
  if(md==='cuffed'){al=ar=-.5;hd=-.4}
  else if(md==='prone'||md==='zap'){bz=-Math.PI/2;by=3.4;al=ar=-.2;hl=hr=kl=kr=0;if(md==='zap'){bx=(Math.random()-.5)*1.8}}
  else if(md==='kneel'){by=-3.3;kl=kr=-1.571;hl=hr=0;if(e===Sx){al=ar=-.6;hd=-.4}else{al=ar=1.2;hd=-.3}}
- else if(md==='fist'){ar=1.2+Math.sin(T*16)*.7;al=1.2+Math.sin(T*16+2)*.7}else if(md==='gun'||md==='crouchgun'){ar=1.55+(e.rec||0)*.25;al=u.rifle?1.25:1.2;bz=(e.rec||0)*.05;hd=-(e.rec||0)*.1;ary=.5;aly=-.5;if(md==='crouchgun'){by=-2.6;hl=hr=1;kl=kr=-1.1}}
+ else if(md==='cuffk'){by=-3.3;kl=kr=-1.571;hl=hr=0;al=ar=-.55;hd=-.4}else if(md==='knife'){ar=1.2+Math.sin(T*15)*.8;al=-.4;hd=.1}else if(md==='fist'){ar=1.2+Math.sin(T*16)*.7;al=1.2+Math.sin(T*16+2)*.7}else if(md==='gun'||md==='crouchgun'){ar=1.55+(e.rec||0)*.25;al=u.rifle?1.25:1.2;bz=(e.rec||0)*.05;hd=-(e.rec||0)*.1;ary=.5;aly=-.5;if(md==='crouchgun'){by=-2.6;hl=hr=1;kl=kr=-1.1}}
  else if(md==='pronegun'){bz=-Math.PI/2+(e.rec||0)*.04;by=3.4;al=ar=3;hd=1.2;ary=.4;aly=-.4;hl=hr=kl=kr=0}
  else if(md==='crouch'){by=-2.6;hl=hr=1;kl=kr=-1.1;if(u.aim){ar=1.5;al=u.rifle?1.15:1.2;ary=.45;aly=-.45}}
  else if(u.aim){ar=1.5;al=u.rifle?1.15:1.2;ary=.45;aly=-.45}
  const k2=Math.min(1,dt*18),L2=(o,v)=>o.rotation.z+=(v-o.rotation.z)*k2;L2(u.b,bz);u.b.position.x=bx;u.b.position.y+=(by-u.b.position.y)*k2;u.b.position.z=0;L2(u.hl,hl);L2(u.hr,hr);L2(u.kl,kl);L2(u.kr,kr);L2(u.al,al);L2(u.ar,ar);L2(u.hd,hd);u.ar.rotation.y+=(ary-u.ar.rotation.y)*k2;u.al.rotation.y+=(aly-u.al.rotation.y)*k2;
- u.cuff.visible=!!(AR&&e===Sx&&AR.t>2.8);u.z.visible=md==='zap';if(u.gun)u.gun.visible=/gun$/.test(md);
+ u.cuff.visible=!!(AR&&e===Sx&&AR.t>2.8)||md==='cuffk';u.z.visible=md==='zap';if(u.gun)u.gun.visible=/gun$/.test(md);if(u.knife)u.knife.visible=md==='knife';if(u.rg)u.rg.visible=md!=='knife'&&md!=='fist';
  if(md==='zap')for(const c of u.z.children)c.position.set(Math.random()*18-4,Math.random()*5,Math.random()*12-6)}
 
 const SOLID=['patrol','swat','apc','tank','parked'],MASS={patrol:1,swat:2,apc:3,tank:5,parked:3};
@@ -909,9 +950,10 @@ function update(dt){
  el+=dt;P.vx=(P.x-(P.lpx??P.x))/Math.max(dt,.001);P.vy=(P.y-(P.lpy??P.y))/Math.max(dt,.001);P.lpx=P.x;P.lpy=P.y;shootUpdate(dt);if(P.foot&&P.hp<=50){P.hb=(P.hb||0)-dt;if(P.hb<=0){P.hb=P.hp<=20?.55:.9;tone(70,40,.12,'sine',.18);setTimeout(()=>tone(60,35,.12,'sine',.12),160)}}
  if((P.foot||Sx.foot)&&!PH){PH=1;toast('Shootout! B: call backup · G: command your team')}
  if(P.aid){P.stun=Math.max(P.stun||0,.15);P.aid.t-=dt;
-  if(P.aid.ally&&!AL.includes(P.aid.ally)){P.aid=null;toast('Your medic went down!')}
-  else if(P.aid.t<=0){P.hp=P.aid.self?Math.min(100,P.hp+P.aid.amt):Math.max(P.hp,70);toast((P.aid.self?'Medbag used':'First aid complete')+'. HP '+Math.round(P.hp));P.aid=null}}
- if(P.foot&&P.hp<=20&&!P.aid){P.stun=Math.max(P.stun||0,.2);if(!AL.length){P.hp-=3*dt;if(P.hp<=0){gameOver('You bled out with no backup left to help.');return}}}P.cd=Math.max(0,P.cd-dt);P.gcd=Math.max(0,(P.gcd||0)-dt);P.swT=Math.max(0,(P.swT||0)-dt);if(P.rl>0&&(P.rl-=dt)<=0){P.rl=0;if(P.mags>0){P.mags--;P.mag=15}}grappleCd=Math.max(0,grappleCd-dt);grappleLock=Math.max(0,grappleLock-dt);
+  if(P.aid.ally&&(!AL.includes(P.aid.ally)||P.aid.ally.down)){P.aid=null;toast('Your medic went down!')}
+  else if(P.aid.rev&&(P.aid.rev.dead||!AL.includes(P.aid.rev))){P.aid=null;toast('Too late to revive')}
+  else if(P.aid.t<=0){const A=P.aid;P.aid=null;if(A.rev){A.rev.down=0;A.rev.hp=50;A.rev.bleed=45;A.rev.reviver=null;toast('Officer revived!')}else if(A.cuff)cuffDone(A.cuff,'You');else{P.hp=A.self?Math.min(100,P.hp+A.amt):Math.max(P.hp,70);toast((A.self?'Medbag used':'First aid complete')+'. HP '+Math.round(P.hp))}}}
+ if(P.foot&&P.hp<=20&&!P.aid){P.stun=Math.max(P.stun||0,.2);if(!AL.some(o=>!o.down)){P.hp-=3*dt;if(P.hp<=0){gameOver('You bled out with no backup left to help.');return}}}P.cd=Math.max(0,P.cd-dt);P.gcd=Math.max(0,(P.gcd||0)-dt);P.swT=Math.max(0,(P.swT||0)-dt);if(P.rl>0&&(P.rl-=dt)<=0){P.rl=0;if(P.mags>0){P.mags--;P.mag=15}}grappleCd=Math.max(0,grappleCd-dt);grappleLock=Math.max(0,grappleLock-dt);
  const up=K.w||K.arrowup,dn=K.s||K.arrowdown,lf=K.a||K.arrowleft,rt=K.d||K.arrowright;
  if(FT){if(fightUpdate(dt))return}
  else if(P.foot&&(P.tk>0||P.stun>0)){P.stun=Math.max(0,(P.stun||0)-dt);
@@ -938,6 +980,7 @@ function update(dt){
   if(free(nx,ny,12)){P.x=nx;P.y=ny}
   else{if(free(nx,P.y,12))P.x=nx;else if(free(P.x,ny,12))P.y=ny;P.v*=.9}}
 
+ if(Sx.dnT>0&&(Sx.dnT-=dt)<=0){Sx.dnT=0;Sx.dn=0;return end(true,'Suspect was shot down and arrested.','tackle')}
  Sx.stun=Math.max(0,Sx.stun-dt);Sx.ramCd=Math.max(0,(Sx.ramCd||0)-dt);Sx.spike=Math.max(0,Sx.spike-dt);Sx.locked=Math.max(0,Sx.locked-dt);
  if(!Sx.foot){
   if(P.foot&&Sx.armed&&Sx.locked<=0){Sx.exitT=(Sx.exitT||0)+dt;if(Sx.exitT>1.5){Sx.exitT=0;bail('Suspect stops and gets out to fight!')}}else Sx.exitT=0;
@@ -964,7 +1007,13 @@ function update(dt){
   const na=qx||qy?Math.atan2(qy,qx):Sx.fa;let best=Sx.fa;
   for(const o of [0,.5,-.5,1,-1,1.6,-1.6,2.4,Math.PI]){const a=na+o;if(road(Sx.x+Math.cos(a)*14,Sx.y+Math.sin(a)*14,12)&&road(Sx.x+Math.cos(a)*45,Sx.y+Math.sin(a)*45,12)){best=a;break}}
   if(Sx.steal&&Sx.tc){const ta=Math.atan2(Sx.tc.y-Sx.y,Sx.tc.x-Sx.x);if(road(Sx.x+Math.cos(ta)*14,Sx.y+Math.sin(ta)*14,12))best=ta}
-  let hold=0,rstr=null;if(Sx.armed){const r=armedAI(Sx,dt,P.x,P.y);if(r){best=r.a;hold=r.hold;rstr=r}}
+  let hold=0,rstr=null;
+  if(Sx.armed){const mo=!FT?nearOff(Sx):null;
+   if(mo){hold=1;best=Math.atan2(mo.t.y-Sx.y,mo.t.x-Sx.x);meleeAtk(Sx,mo.t,dt)}
+   else{if(!FT&&(Sx.pose==='fist'||Sx.pose==='knife'))Sx.pose=undefined;
+    const r=armedAI(Sx,dt,P.x,P.y);
+    if(r){best=r.a;hold=r.hold;rstr=r}
+    else{best=Math.atan2(P.y-Sx.y,P.x-Sx.x);if(H(P.x-Sx.x,P.y-Sx.y)<300&&los(Sx.x,Sx.y,P.x,P.y)){hold=1;Sx.gunT=.4;if(Sx.fcd<=0&&Math.abs(angDiff(Sx.fa,best))<.4){sShoot(Sx,P.x,P.y);Sx.fcd=aip().cd}}}}}
   Sx.fa=turn(Sx.fa,best,dc.footTurn*dt);const s=(150+Math.min(el,150)*.1)*(1+.05*(star-1))*dc.footSpMul*(Sx.stun>0?.2:1)*(hold?0:1)*(Sx.armed?aip().sp/150:1)*dt,nx=Sx.x+Math.cos(Sx.fa)*s,ny=Sx.y+Math.sin(Sx.fa)*s;if(road(nx,ny,12)){Sx.x=nx;Sx.y=ny}strafe(Sx,rstr,dt);Sx.a=Sx.fa}
 
  for(let i=V.length-1;i>=0;i--){const v=V[i];if((v.life-=dt)<0){V.splice(i,1);continue}const d=H(v.x-Sx.x,v.y-Sx.y);
@@ -977,10 +1026,10 @@ function update(dt){
    v.cd-=dt;if(v.cd<=0&&d<230){v.cd=1.8;const e=a+(Math.random()-.5)*.3;Z.push({x:v.x,y:v.y,vx:Math.cos(e)*900,vy:Math.sin(e)*900,life:.35})}}
   else if(v.type!=='parked'){if((Sx.foot&&d<300||(P.foot&&H(v.x-P.x,v.y-P.y)<160))&&v.type!=='tank'){dismount(v);continue}copUpdate(v,dt);if(v.type==='tank'){v.cd=(v.cd||2)-dt;if(v.cd<=0&&d<300){v.cd=4;const e=Math.atan2(Sx.y-v.y,Sx.x-v.x);Z.push({x:v.x,y:v.y,vx:Math.cos(e)*700,vy:Math.sin(e)*700,life:.5,s:1})}}if(!Sx.foot&&d<36)Sx.stun=Math.max(Sx.stun,v.type==='swat'||v.type==='apc'?1.8:.6)}}
  for(let i=Z.length-1;i>=0;i--){const z=Z[i];if((z.life-=dt)<0){Z.splice(i,1);continue}
-  for(let k=0;k<3;k++){z.x+=z.vx*dt/3;z.y+=z.vy*dt/3;if(z.e){if(!z.w&&H(z.x-P.x,z.y-P.y)<48){z.w=1;tone(1500,500,.14,'sine',.07);sh=Math.max(sh,3)}const al=AL.find(o=>H(z.x-o.x,z.y-o.y)<11);if(al){al.hp-=14;Z.splice(i,1);break}if(H(z.x-P.x,z.y-P.y)<(P.foot?[12,8,5][P.st||0]:20)){hurt(cfg.imp?9:({easy:12,normal:16,hard:22}[cfg.diff]||14));Z.splice(i,1);break}if(!free(z.x,z.y,0)){fx.push({x:z.x,y:z.y,t:.3,smoke:1});Z.splice(i,1);break}continue}
+  for(let k=0;k<3;k++){z.x+=z.vx*dt/3;z.y+=z.vy*dt/3;if(!z.s){const cv=coverHit(z);if(cv&&cv.stop){Z.splice(i,1);break}}if(z.e){if(!z.w&&H(z.x-P.x,z.y-P.y)<48){z.w=1;tone(1500,500,.14,'sine',.07);sh=Math.max(sh,3)}const al=AL.find(o=>!o.down&&H(z.x-o.x,z.y-o.y)<11);if(al){hurtAlly(al,14*(z.red||1));Z.splice(i,1);break}if(H(z.x-P.x,z.y-P.y)<(P.foot?[12,8,5][P.st||0]:20)){hurt((cfg.imp?9:({easy:12,normal:16,hard:22}[cfg.diff]||14))*(z.red||1));Z.splice(i,1);break}if(!free(z.x,z.y,0)){fx.push({x:z.x,y:z.y,t:.3,smoke:1});Z.splice(i,1);break}continue}
    if(!z.s&&!free(z.x,z.y,0)){fx.push({x:z.x,y:z.y,t:.3,smoke:1});Z.splice(i,1);break}
-   if(SH.length){let hit=0;for(const q of SH)if(!q.down&&H(z.x-q.x,z.y-q.y)<13){q.hp-=z.p&&!z.g?999:(z.dm||34);hit=1;if(!z.al)hitMark();sfx.crash();if(q.hp<=0)dropSus(q);break}if(hit){Z.splice(i,1);break}}
-   if(!Sx.dn&&H(z.x-Sx.x,z.y-Sx.y)<(Sx.foot?16:22)){if(z.g){Z.splice(i,1);if(Sx.foot){Sx.hp=(Sx.hp||100)-(z.dm||34);Sx.stun=.5;sfx.crash();hitMark();if(Sx.hp<=0)return end(true,'Suspect was hit and surrendered.','tackle')}break}if(isArm()){Z.splice(i,1);toast('Armored car: the shot bounces off');break}if(z.s&&!Sx.foot){bail('Tank shell wrecks the suspect’s car!');Z.splice(i,1);break}return end(true,z.p?'You tased the suspect.':'Backup stopped the suspect.',z.p?'zap':'')}}}
+   if(SH.length){let hit=0;for(const q of SH)if(!q.down&&H(z.x-q.x,z.y-q.y)<13){q.hp-=z.p&&!z.g?999:(z.dm||34)*(z.red||1);hit=1;if(!z.al)hitMark();sfx.crash();if(q.hp<=0)dropSus(q);break}if(hit){Z.splice(i,1);break}}
+   if(!Sx.dn&&H(z.x-Sx.x,z.y-Sx.y)<(Sx.foot?16:22)){if(z.g){Z.splice(i,1);if(Sx.foot){Sx.hp=(Sx.hp||100)-(z.dm||34)*(z.red||1);Sx.stun=.5;sfx.crash();hitMark();if(Sx.hp<=0&&!Sx.dn){Sx.dn=1;Sx.pose='prone';Sx.dnT=1.6}}break}if(isArm()){Z.splice(i,1);toast('Armored car: the shot bounces off');break}if(z.s&&!Sx.foot){bail('Tank shell wrecks the suspect’s car!');Z.splice(i,1);break}return end(true,z.p?'You tased the suspect.':'Backup stopped the suspect.',z.p?'zap':'')}}}
  for(let i=strips.length-1;i>=0;i--){const s=strips[i];if((s.life-=dt)<0){strips.splice(i,1);continue}
   if(!Sx.foot&&H(s.x-Sx.x,s.y-Sx.y)<44){if(isArm()){strips.splice(i,1);toast('The armored car shrugs off the spike strip')}else{Sx.spike=5;strips.splice(i,1);toast('Suspect’s tires are shot')}}}
  collide();traffic(dt);if(isArm())Sx.stun=0;cds=cds.map(c=>Math.max(0,c-dt));if(el>300&&cfg.mode!=='shootout')end(false);sh*=.9}
@@ -1075,14 +1124,15 @@ function human(o){
  if(o.cap){box(hd,cm(o.cap),5.6,2,5.6,0,5.6,0);box(hd,cm(o.cap),3,.6,5.2,3.4,4.8,0);box(hd,cm(0xffc43d),.3,1,1.6,2.9,5.6,0)}
  if(o.helm){box(hd,cm(o.helm),6,4.4,6,0,4.6,0);box(hd,cm(o.helm),2.8,.8,5.6,3.2,5.6,0);box(hd,cm(0x08090c),.5,1.8,4.6,2.8,3.2,0);box(hd,cm(o.shirt),5.2,2.6,5.2,0,.9,0)}
  if(o.hood){box(hd,cm(o.hood),5.8,6,5.8,-.5,3.2,0);box(hd,cm(0x111318),.5,1.5,4.4,2.6,3.6,0)}
+ if(o.knife){const kg=new THREE.Group();u.ar.add(kg);box(kg,cm(0xd7dbe2),.6,4.6,1.3,0,-11,0);box(kg,cm(0x15171c),1,2.2,1.4,0,-8.4,0);kg.visible=false;u.knife=kg}
  if(o.gun){const gg=new THREE.Group();u.ar.add(gg);pistolParts(gg);gg.visible=false;u.gun=gg}
- if(o.aim){if(o.rifle){u.rifle=1;rifleParts(u.ar)}else pistolParts(u.ar)}
+ if(o.aim){if(o.rifle){u.rifle=1;u.rg=new THREE.Group();u.ar.add(u.rg);rifleParts(u.rg)}else pistolParts(u.ar)}
  u.cuff=box(b,cm(0xc9ced8),1.4,1,3.2,-2.8,10.8,0);u.cuff.visible=false;
  u.z=new THREE.Group();b.add(u.z);for(let i=0;i<4;i++){const c=new THREE.Mesh(BX,ZAP);c.scale.set(5,.5,.5);u.z.add(c)}u.z.visible=false;
  return g}
 const OFFICER=e=>human({shirt:0x2a4a8a,pants:0x1b2540,vest:0x0f1424,cap:0x0f1424,aim:!(e&&e.cs)}),
  PLAYERH=()=>human({shirt:0x3b66c4,pants:0x1b2540,vest:0x14192b,cap:0x14192b,aim:1}),
- SUSPECT=()=>human({...(cfg.imp?{aim:1,rifle:1}:{gun:1}),shirt:0xf58a1f,hood:0xf58a1f,pants:0x2c3548,bag:0x5a3b1e,shoe:0xeeeeee}),
+ SUSPECT=e=>human({...(cfg.imp?{aim:1,rifle:1}:{gun:1}),knife:1,shirt:(e&&e.scol)||0xf58a1f,hood:(e&&e.scol)||0xf58a1f,pants:0x2c3548,bag:0x5a3b1e,shoe:0xeeeeee}),
  POLM=(()=>{const c=document.createElement('canvas');c.width=128;c.height=32;const x=c.getContext('2d');x.fillStyle='#fff';x.font='bold 24px "Trebuchet MS",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('POLICE',64,17);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true})})();
 
 function tanker(col){const g=new THREE.Group(),m=new THREE.MeshPhongMaterial({color:col,shininess:60,specular:0x333333}),wh=cm(0xf2f2f2),sil=new THREE.MeshPhongMaterial({color:0xc9ced8,shininess:90});
@@ -1154,7 +1204,7 @@ function vb(c,sx,sy,sz,x,y,z,basic){const m=basic?new THREE.MeshBasicMaterial({c
 vb(0x1d2c55,3.8,3.8,15,6,-7,-8);vb(0x2a4a8a,4.1,2,5,6,-5,-4);vb(0xf1c9a5,2.8,2.8,3.2,5.4,-5.4,-16);
 vb(0xffc43d,2.2,3.2,8.5,5.2,-4.2,-19.5);vb(0x14161b,1.9,4,2.4,5.2,-6.2,-17);vb(0x14161b,.6,.6,3.5,4.4,-3.2,-25);vb(0x14161b,.6,.6,3.5,6,-3.2,-25);vb(0xff4057,.9,.9,.9,5.2,-2.4,-16);
 const flash=vb(0x9fe8ff,3.4,3.4,3.4,5.2,-3.2,-27,1);flash.visible=false;vm.visible=false;
-const TASP=vm.children.slice(3,8),GUNP=[vb(0x2b2f38,2,2.4,8,5.2,-4.4,-19),vb(0x1a1c22,1.8,4.2,2.4,5.2,-6.6,-16.4),vb(0x888e99,1.6,.6,5,5.2,-3.4,-19.5),vb(0x1d2c55,3.4,3.4,12,2.6,-7.4,-9),vb(0xf1c9a5,2.6,2.6,3,3.8,-6.2,-15.2)],gflash=vb(0xfff0a0,3,3,3,5.2,-4.4,-24.5,1);gflash.visible=false;GUNP.forEach(o=>o.visible=false);
+const TASP=vm.children.slice(3,8),GUNP=[vb(0x2b2f38,2,2.4,8,5.2,-4.4,-19),vb(0x1a1c22,1.8,4.2,2.4,5.2,-6.6,-16.4),vb(0x888e99,1.6,.6,5,5.2,-3.4,-19.5),vb(0x1d2c55,3.4,3.4,12,2.6,-7.4,-9),vb(0xf1c9a5,2.6,2.6,3,3.8,-6.2,-15.2)],gflash=vb(0xfff0a0,3,3,3,5.2,-4.4,-24.5,1);gflash.visible=false;GUNP.forEach(o=>o.visible=false);const CUFP=[vb(0xc9ced8,3.2,.8,3.2,5,-4.6,-16.5),vb(0x8d97ab,.5,.5,3.4,5,-4.6,-18.7),vb(0xc9ced8,3.2,.8,3.2,5,-4.6,-21)];CUFP.forEach(o=>o.visible=false);
 
 function buildPlayerCar(){const ct=curCar(),col=CAR_COLORS[cfg.col],ls=LIGHT_STYLES[cfg.light].id;
  return vehicle(col,ct.L,ct.W,ct.h,0,g=>{
@@ -1166,13 +1216,14 @@ function buildPlayerCar(){const ct=curCar(),col=CAR_COLORS[cfg.col],ls=LIGHT_STY
   if(ct.spoiler){box(g,DK,3,1.5,ct.W*.9,-ct.L*.45,4.5+ct.h*.85,0);box(g,DK,2,3,2,-ct.L*.45,4.5+ct.h*.65,-ct.W*.3);box(g,DK,2,3,2,-ct.L*.45,4.5+ct.h*.65,ct.W*.3)}
   if(ct.scoop){box(g,DK,8,2.5,6,ct.L*.2,4.5+ct.h*.58,0)}
   if(ct.grappler){box(g,GM,9,4,ct.W*.75,ct.L*.52,6.5,0)}
+  if(ct.plates){for(const sd of[-1,1]){box(g,DK,ct.L*.8,ct.h*.5,.8,0,4.5+ct.h*.3,sd*(ct.W/2+.4));box(g,cm(0x6b7280),ct.L*.7,1,.9,0,4.5+ct.h*.58,sd*(ct.W/2+.5))}box(g,DK,3,ct.h*.6,ct.W*.98,ct.L*.5+1.5,4.5+ct.h*.3,0);box(g,DK,6,1.2,6,-ct.L*.1,4.5+ct.h*1.0,0)}
  })}
 
 function build(e){const t=e.type,g=new THREE.Group();
  if(e.vx!==undefined){box(g,GM,16,2,2,0,10,0);return g}
  if(t===undefined){if(e.t!==undefined){g.add(new THREE.Mesh(SP,new THREE.MeshBasicMaterial({color:e.smoke?0x555b66:0xff8c28,transparent:true})));return g}
   box(g,bm(0xd8dde8),44,1.5,8,0,1.5,0);for(let q=-18;q<=18;q+=9)box(g,LR,2,2.5,10,q,2,0);return g}
- if(t==='off')return OFFICER(e);if(t==='ally')return e.skin==='swat'?SWATH():e.skin==='army'?ARMYH():OFFICER({});if(t==='shm')return human({...(cfg.imp?{aim:1,rifle:1}:{gun:1}),shirt:e.col,hood:e.col,pants:0x2c3548,shoe:0xeeeeee});if(t==='heli')return heli(e.army);
+ if(t==='off')return OFFICER(e);if(t==='ally')return e.skin==='swat'?SWATH():e.skin==='army'?ARMYH():OFFICER({});if(t==='shm')return human({...(cfg.imp?{aim:1,rifle:1}:{gun:1}),knife:1,shirt:e.col,hood:e.col,pants:0x2c3548,shoe:0xeeeeee});if(t==='heli')return heli(e.army);
  if(t==='tank')return vehicle(0x3b4a2c,56,28,10,0,g=>{box(g,bm(0x2f3b24),26,7,18,0,18,0);const b=new THREE.Mesh(CY,DK);b.scale.set(2,34,2);b.rotation.z=Math.PI/2;b.position.set(26,19,0);g.add(b)});
  if(t==='apc')return apcTruck();if(t==='swat')return swatTruck();
  if(t==='parked'&&e.own)return e.skin?build(e.skin):buildPlayerCar();if(t==='parked')return e.kind==='apc'?apcTruck():e.big?swatTruck():vehicle(0x222a3c,34,18,10,1);
@@ -1206,20 +1257,20 @@ function render(dt){fr++;RDT=dt||.016;const f=Math.floor(T*8)%2;LR.color.setHex(
  const tg=gh(P.x,P.y);P.gy=P.gy===undefined?tg:P.gy+(tg-P.gy)*Math.min(1,14*dt);
  const lean=((K.d||K.arrowright?1:0)-(K.a||K.arrowleft?1:0))*P.v*.0003,pc2=ens(P,'m',()=>P.skin?build(P.skin):buildPlayerCar()),pp=ens(P,'mp',PLAYERH);
  pc2.visible=!P.foot;pp.visible=!!P.foot&&!fpv;place(pc2,P);place(pp,P);pc2.rotation.x=lean;
- const pil=()=>{const c=new THREE.Mesh(CY,new THREE.MeshBasicMaterial({color:0xffc43d,transparent:true,opacity:.35,fog:false}));c.scale.set(3,400,3);c.position.y=200;return c},sc=ens(Sx,'m',()=>{const g=Sx.skin?build(Sx.skin):cfg.imp?armorCar():vehicle(0xf5b021,34,18,10);g.add(pil());return g}),sp=ens(Sx,'mp',()=>{const g=SUSPECT();g.add(pil());return g});sc.visible=!Sx.foot;sp.visible=!!Sx.foot;place(sc,Sx);place(sp,Sx);anim(pp,P,dt);anim(sp,Sx,dt);
+ const pil=()=>{const c=new THREE.Mesh(CY,new THREE.MeshBasicMaterial({color:0xffc43d,transparent:true,opacity:.35,fog:false}));c.scale.set(3,400,3);c.position.y=200;return c},sc=ens(Sx,'m',()=>{const g=Sx.skin?build(Sx.skin):cfg.imp?armorCar():vehicle(0xf5b021,34,18,10);g.add(pil());return g}),sp=ens(Sx,'mp',()=>{const g=SUSPECT(Sx);g.add(pil());return g});sc.visible=!Sx.foot;sp.visible=!!Sx.foot;place(sc,Sx);place(sp,Sx);anim(pp,P,dt);anim(sp,Sx,dt);
  if(!Sx.foot){sc.rotation.x=clamp(-(Sx.steerVel||0)*(Sx.v||0)*.00028,-.22,.22)}
  sync([...V,...C,...Z,...fx,...strips,...SH,...AL,ab,pc]);city();ground.position.set(Math.round(P.x/S)*S,0,Math.round(P.y/S)*S);sun.position.set(P.x+350,700,P.y+250);sun.target.position.set(P.x,0,P.y);
  const w=st==='intro'?Math.sin(clamp(it/INTRO,0,1)*Math.PI)*.55:0,D=(vw>700?vw*.19:0)*720/vh*tl;
  const txc=P.x+Math.cos(P.a)*P.v*.2+(Sx.x-P.x)*w-D*.7071,tyc=P.y+Math.sin(P.a)*P.v*.2+(Sx.y-P.y)*w+D*.7071;
  const k2=Math.min(1,dt*(st==='intro'?2.5:5));cfx+=(txc-cfx)*k2;cfy+=(tyc-cfy)*k2;camr.position.set(cfx+400+(Math.random()-.5)*sh,700,cfy+400+(Math.random()-.5)*sh);camr.lookAt(cfx,0,cfy);let cam=camr;
-scene.background=camMode?SKY:GRS;scene.fog.near=camMode?320:1e5;scene.fog.far=camMode?1100:2e5;vm.visible=fpv;document.body.classList.toggle('fpv',fpv);document.body.classList.toggle('hurt',fpv&&P.hp<=50);{let pr='';if(fpv){let b=null,bd=55;for(const c of C)if(!c.dead){const d=H(c.x-P.x,c.y-P.y);if(d<bd){bd=d;b=c}}if(ab&&H(ab.x-P.x,ab.y-P.y)<bd)b=ab;if(pc&&H(P.x-pc.x,P.y-pc.y)<50)pr='[E] Get in your patrol car';else if(b)pr='[E] Commandeer vehicle';else if(P.hp<=80&&P.hp>50&&!P.aid&&P.med>0)pr='[H] Use medbag'}const pe=$('prompt');pe.textContent=pr;pe.style.display=pr?'block':'none'}document.body.classList.toggle('ads',fpv&&(P.adsT||0)>.5);if(fpv)$('xh').style.transform='translate(-50%,-50%) scale('+(1+Math.min(1,(P.spd||0)/300)*.6+vk*.5-(P.adsT||0)*.5)+')';{const am=$('ammo');am.style.display=fpv?'block':'none';if(fpv)am.innerHTML=(P.wp?'PISTOL '+P.mag+'/15 · '+P.mags+' mags'+(P.rl>0?' · RELOADING':''):'TASER '+P.tz+'/2')+'<br>'+['STAND','CROUCH','CRAWL'][P.st||0]+' · HP '+Math.max(0,Math.round(P.hp))+' · MED '+P.med+(AL.length?'<br>ORDER: '+CMDS[CMD]+' ('+AL.length+')':'')+(P.aid?'<br>'+(P.aid.self?'USING MEDBAG':'RECEIVING FIRST AID'):P.hp<=20?'<br>DOWN: need first aid':P.hp<=50?'<br>BADLY HURT: need first aid':P.hp<=80?'<br>WOUNDED: press H':'')}
+scene.background=camMode?SKY:GRS;scene.fog.near=camMode?320:1e5;scene.fog.far=camMode?1100:2e5;vm.visible=fpv;document.body.classList.toggle('fpv',fpv);document.body.classList.toggle('hurt',fpv&&P.hp<=50);{let pr='';if(fpv){let b=null,bd=55;for(const c of C)if(!c.dead){const d=H(c.x-P.x,c.y-P.y);if(d<bd){bd=d;b=c}}if(ab&&H(ab.x-P.x,ab.y-P.y)<bd)b=ab;if(AL.some(o=>o.down&&!o.dead&&H(o.x-P.x,o.y-P.y)<45))pr='[E] Revive officer (uses a medbag)';else if(susDown().some(o=>H(o.x-P.x,o.y-P.y)<34))pr=P.wp===2?'[F] Handcuff suspect':'[.] Equip handcuffs, then F';else if(pc&&H(P.x-pc.x,P.y-pc.y)<50)pr='[E] Get in your patrol car';else if(b)pr='[E] Commandeer vehicle';else if(P.hp<=80&&P.hp>50&&!P.aid&&P.med>0)pr='[H] Use medbag'}const pe=$('prompt');pe.textContent=pr;pe.style.display=pr?'block':'none'}document.body.classList.toggle('ads',fpv&&(P.adsT||0)>.5);if(fpv)$('xh').style.transform='translate(-50%,-50%) scale('+(1+Math.min(1,(P.spd||0)/300)*.6+vk*.5-(P.adsT||0)*.5)+')';{const am=$('ammo');am.style.display=fpv?'block':'none';if(fpv)am.innerHTML=(P.wp===2?'HANDCUFFS':P.wp?'PISTOL '+P.mag+'/15 · '+P.mags+' mags'+(P.rl>0?' · RELOADING':''):'TASER '+P.tz+'/2')+'<br>'+['STAND','CROUCH','CRAWL'][P.st||0]+' · HP '+Math.max(0,Math.round(P.hp))+' · MED '+P.med+(cfg.imp&&Sx.crew?'<br>CUFFED '+((Sx.cuffed?1:0)+SH.filter(q=>q.cuffed).length)+'/4':'')+(AL.length?'<br>ORDER: '+CMDS[CMD]+' ('+AL.length+')':'')+(P.aid?'<br>'+(P.aid.self?'USING MEDBAG':'RECEIVING FIRST AID'):P.hp<=20?'<br>DOWN: need first aid':P.hp<=50?'<br>BADLY HURT: need first aid':P.hp<=80?'<br>WOUNDED: press H':'')}
 if(camMode){camp.aspect=vw/vh;cam=camp;
  if(fpv){const tk=P.tk>0?P.tk/.4:1,eh=(P.stun>0?10:(P.eye||21))+Math.sin(P.ph||0)*.5*Math.min(1,(P.spd||0)/150)*(P.st?.5:1)*(1-.7*(P.adsT||0)),lx=-Math.sin(P.a)*(P.lw||0)*9,lz=Math.cos(P.a)*(P.lw||0)*9;
   P.adsT+=((P.ads&&!FT?1:0)-P.adsT)*Math.min(1,dt*12);camp.fov=78-P.adsT*26+(P.tk>0?(1-tk)*14:0)+(K.shift&&!P.st&&!P.ads&&(P.spd||0)>150?5:0);camp.position.set(P.x+lx+(Math.random()-.5)*sh*.15,eh+(Math.random()-.5)*sh*.15,P.y+lz+(Math.random()-.5)*sh*.15);camp.lookAt(P.x+lx+Math.cos(P.a)*60,eh+Math.tan((P.pitch||0)+(P.rc||0))*60-(P.tk>0?(1-tk)*32:P.stun>0?4:0),P.y+lz+Math.sin(P.a)*60);camp.rotateZ(-(P.lw||0)*.22);ca=P.a;
   vk*=Math.exp(-dt*12);const ad=P.adsT||0,spr=K.shift&&!P.st&&!P.ads&&(P.spd||0)>150?1:0;P.spT+=(spr-P.spT)*Math.min(1,dt*8);
   vsw-=vsw*Math.min(1,dt*8);vsp-=vsp*Math.min(1,dt*8);P.rc=(P.rc||0)*Math.exp(-dt*9);
   vm.position.set(Math.sin((P.ph||0)*.5)*.4*(1-ad)-5.3*ad+P.spT*1.5,-Math.abs(Math.sin(P.ph||0))*.5*(1-ad)+(P.tk>0?-3:0)+vk*.8+1.9*ad-P.spT*2.2,vk*3.5);
-  vm.rotation.set(vk*.12+vsp+P.spT*.5,-vsw-P.spT*.45,P.spT*.2);const sw=(P.swT||0)/.3,wv=sw>.5?(P.wpOld??P.wp):P.wp;P.rlA=(P.rlA||0)+((P.rl>0?1:0)-(P.rlA||0))*Math.min(1,dt*10);flash.visible=vk>.45&&wv===0;gflash.visible=vk>.45&&wv===1;gflash.scale.setScalar(2.4+vk*2);mlight.intensity=vk>.3?vk*3:0;for(const o of TASP)o.visible=wv===0;for(const o of GUNP)o.visible=wv===1;GUNP[0].position.z=-19+vk*2.2;vm.position.y-=Math.sin(sw*Math.PI)*3.5+P.rlA*3;vm.rotation.x+=P.rlA*.5;vm.position.y+=Math.sin(T*1.6)*.12*(1-ad);vm.position.x+=Math.sin(T*.9)*.08*(1-ad);vm.rotation.z+=P.rlA*.3}
+  vm.rotation.set(vk*.12+vsp+P.spT*.5,-vsw-P.spT*.45,P.spT*.2);const sw=(P.swT||0)/.3,wv=sw>.5?(P.wpOld??P.wp):P.wp;P.rlA=(P.rlA||0)+((P.rl>0?1:0)-(P.rlA||0))*Math.min(1,dt*10);flash.visible=vk>.45&&wv===0;gflash.visible=vk>.45&&wv===1;gflash.scale.setScalar(2.4+vk*2);mlight.intensity=vk>.3?vk*3:0;for(const o of TASP)o.visible=wv===0;for(const o of GUNP)o.visible=wv===1;for(const o of CUFP)o.visible=wv===2;GUNP[0].position.z=-19+vk*2.2;vm.position.y-=Math.sin(sw*Math.PI)*3.5+P.rlA*3;vm.rotation.x+=P.rlA*.5;vm.position.y+=Math.sin(T*1.6)*.12*(1-ad);vm.position.x+=Math.sin(T*.9)*.08*(1-ad);vm.rotation.z+=P.rlA*.3}
  else cinCam(dt);
  camp.updateProjectionMatrix()}
 R3.render(scene,cam);
@@ -1294,7 +1345,7 @@ function renderGarage(){
  $('fleet-cnt').textContent=unlocked.size+'/'+CAR_TYPES.length;
  $('car-types').innerHTML=CAR_TYPES.map((c,i)=>{
   const okU=unlocked.has(i),act=cfg.type===i;
-  return `<button type="button" class="v-card${act?' active':''}${okU?'':' locked'}" data-t="${i}"><span class="v-name rar-${c.r}">${c.n}</span><span class="v-perk">${okU?c.perk:'🔒 Draw ($500) to unlock'}</span></button>`;
+  return `<button type="button" class="v-card${act?' active':''}${okU?'':' locked'}" data-t="${i}"><span class="v-name rar-${c.r}">${c.n}</span><span class="v-perk">${okU?c.perk+((c.arm??ARM[c.id]??1)<.4?' · armored: -'+Math.round((1-(c.arm??ARM[c.id]))*100)+'% bullet dmg':''):'🔒 Draw ($500) to unlock'}</span></button>`;
  }).join('');
  $('car-colors').innerHTML=CAR_COLORS.map((c,i)=>`<button type="button" class="g-col${cfg.col===i?' active':''}" data-c="${i}" style="background:#${c.toString(16).padStart(6,'0')}"></button>`).join('');
  $('car-lights').innerHTML=LIGHT_STYLES.map((l,i)=>`<button type="button" class="g-btn${cfg.light===i?' active':''}" data-l="${i}">${l.n}</button>`).join('');
