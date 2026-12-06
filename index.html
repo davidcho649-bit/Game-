@@ -119,14 +119,14 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
 #ammo{position:fixed;right:14px;bottom:170px;padding:6px 12px;font:700 14px 'Courier New',monospace;color:#fff;display:none;z-index:4;text-align:right}body.nohud #ammo{display:none!important}
 </style></head><body class="nohud">
 <canvas id="c" width="1225" height="868"></canvas>
-<div id="hud" class="p"><div><span>Suspect escapes in</span><span id="tm">4:34</span></div><div><span id="st">★★★★★</span><span>+ or - changes threat</span></div><div id="bar"><div id="fill" style="width: 8.55948%;"></div></div><div id="hint">Suspect on foot! F taser (2 left) · Q tackle</div></div>
-<div id="toast" class="p" style="opacity: 0;">Officer deployed</div><div id="vig"></div><div id="xh" class="" style="transform: translate(-50%, -50%) scale(0.996758);"></div><div id="fade" style="transition: none; opacity: 0;"></div>
+<div id="hud" class="p"><div><span>Suspect escapes in</span><span id="tm">5:00</span></div><div><span id="st"></span><span>+ or - changes threat</span></div><div id="bar"><div id="fill"></div></div><div id="hint"></div></div>
+<div id="toast" class="p"></div><div id="vig"></div><div id="xh"></div><div id="fade"></div>
 <div id="tip" class="p"><b>B</b> backup, <b>F</b>/<b>click</b> fire, <b>RMB</b> aim, <b>,/.</b> weapon, <b>R</b> reload, <b>H</b> medbag, <b>G</b> orders, <b>C</b> crouch, <b>V</b> crawl, <b>Z/X</b> lean, <b>Q</b> tackle, <b>E</b> car/commandeer, <b>Space</b> grapple/brake, <b>+ -</b> threat, <b>P</b> pause, <b>M</b> mute</div>
-<div id="ammo" class="p" style="display: none;">RIFLE 0/30 · 4 mags · RELOADING<br>STAND · HP 100 · MED 3<br>CUFFED 4/4<br>ORDER: Follow me (10)</div><div id="prompt" style="display: none;"></div><div id="gm" class="p" hidden=""></div>
-<div id="menu" class="p" hidden=""><h2>Request backup</h2><div id="opts"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span>Threat level ★★★★★</span><span><button onclick="setStar(-1)">−</button> <button onclick="setStar(1)">+</button></span></div><button class="o" onclick="call(0)"><kbd>1</kbd><span>Patrol car<small>Fast. Chases and boxes the suspect in.</small></span><em>Ready</em></button><button class="o" onclick="call(1)"><kbd>2</kbd><span>Spike strip<small>Drops on the suspect’s route ahead.</small></span><em>Ready</em></button><button class="o" onclick="call(2)"><kbd>3</kbd><span>SWAT truck<small>Heavy. Rams hard, drops two officers.</small></span><em>Ready</em></button><button class="o" onclick="call(3)"><kbd>4</kbd><span>Air unit<small>Helicopter. Tracks from above.</small></span><em>Ready</em></button><button class="o" onclick="call(4)"><kbd>5</kbd><span>Roadblock<small>Two cruisers across the road ahead.</small></span><em>Ready</em></button><button class="o" disabled="" onclick="call(5)"><kbd>6</kbd><span>Armored APC<small>Tough ram. Drops three officers.</small></span><em>45s</em></button><button class="o" disabled="" onclick="call(6)"><kbd>7</kbd><span>Army tank<small>Slow. Cannon shells wreck the car.</small></span><em>70s</em></button><button class="o" disabled="" onclick="call(7)"><kbd>8</kbd><span>Army helicopter<small>Gunship. Fast-ropes 4 soldiers in once the suspect is on foot.</small></span><em>89s</em></button><button class="o" onclick="call(8)"><kbd>9</kbd><span>Patrol convoy<small>Three cruisers in a row.</small></span><em>Ready</em></button><button class="o" disabled="" onclick="call(9)"><kbd>0</kbd><span>Attack helicopter<small>Fires homing rockets. 3 hits disable even the armored car.</small></span><em>58s</em></button></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 9 or 0 to dispatch, B to close. Time slows while this is open.</p></div>
+<div id="ammo" class="p" style="display: none;"></div><div id="prompt" style="display: none;"></div><div id="gm" class="p" hidden=""></div>
+<div id="menu" class="p" hidden=""><h2>Request backup</h2><div id="opts"></div><p style="color:var(--dim);margin:6px 0 0;font-size:13px">Press 1 to 9 or 0 to dispatch, B to close. Time slows while this is open.</p></div>
 <div id="pause" class="p" hidden="">Paused<small>Press P to resume</small></div>
 <canvas id="mm" width="140" height="140"></canvas><div id="arr" style="left: -237.06px; top: -284.873px; display: none;">▼</div><div id="ring" style="left: 329.059px; top: 214.947px; opacity: 1;"><b id="ra" style="transform: rotate(-0.88182rad);">▲</b><i id="rd">123 m</i></div>
-<div id="stars">★★★★★</div><div id="cash" class="p">$ <span id="cv">20250</span></div><div id="sc" class="p">♛ <span id="sv">914</span></div>
+<div id="stars"></div><div id="cash" class="p">$ <span id="cv">0</span></div><div id="sc" class="p">♛ <span id="sv">1000</span></div>
 <div id="cin" hidden=""><div class="bar top"></div><div class="bar bot"></div><div id="cap">All units: suspect vehicle fleeing the scene<small>Press Enter to skip</small></div></div>
 
 <div id="title">
@@ -173,16 +173,16 @@ body.nohud #hud,body.nohud #tip,body.nohud #stars,body.nohud #cash,body.nohud #s
   </div>
 </div>
 
-<div id="lb-modal" class="modal-bg">
+<div id="lb-modal" class="modal-bg" hidden="">
   <div class="p modal-box">
     <div class="modal-top">
       <h2>🏆 Best Arrest Times</h2>
       <button type="button" class="x-btn" id="close-lb">✕</button>
     </div>
-    <p style="margin:0 0 8px;font-size:12.5px;color:var(--dim)">Suspect in custody. All four suspects are in handcuffs. Arrest made in 25.7s. Cash: $20250</p>
+    <p style="margin:0 0 8px;font-size:12.5px;color:var(--dim)">Fastest takedowns win. Saved locally (ready for database sync later).</p>
     <table class="lb-table">
       <thead><tr><th>#</th><th>Driver</th><th>Time</th><th>Mode</th><th>Vehicle</th></tr></thead>
-      <tbody id="lb-body"><tr class="lb-you"><td>1</td><td>YOU</td><td>8.5s</td><td style="text-transform:capitalize">hard</td><td>Cruiser</td></tr><tr class="lb-you"><td>2</td><td>YOU</td><td>13.0s</td><td style="text-transform:capitalize">easy</td><td>Cruiser</td></tr><tr class="lb-you"><td>3</td><td>YOU</td><td>13.5s</td><td style="text-transform:capitalize">impossible</td><td>Cruiser</td></tr><tr class="lb-you"><td>4</td><td>YOU</td><td>25.7s</td><td style="text-transform:capitalize">impossible</td><td>Cruiser</td></tr><tr class="lb-you"><td>5</td><td>YOU</td><td>27.5s</td><td style="text-transform:capitalize">hard</td><td>Cruiser</td></tr><tr class="lb-you"><td>6</td><td>YOU</td><td>32.1s</td><td style="text-transform:capitalize">impossible</td><td>Cruiser</td></tr><tr class="lb-you"><td>7</td><td>YOU</td><td>35.4s</td><td style="text-transform:capitalize">impossible</td><td>Cruiser</td></tr><tr class=""><td>8</td><td>Viper_BC</td><td>42.0s</td><td style="text-transform:capitalize">hard</td><td>Titan Grappler</td></tr><tr class="lb-you"><td>9</td><td>YOU</td><td>48.1s</td><td style="text-transform:capitalize">impossible</td><td>Cruiser</td></tr><tr class="lb-you"><td>10</td><td>YOU</td><td>55.1s</td><td style="text-transform:capitalize">impossible</td><td>Cruiser</td></tr><tr class="lb-you"><td>11</td><td>YOU</td><td>55.5s</td><td style="text-transform:capitalize">impossible</td><td>Cruiser</td></tr><tr class="lb-you"><td>12</td><td>YOU</td><td>59.2s</td><td style="text-transform:capitalize">impossible</td><td>Cruiser</td></tr></tbody>
+      <tbody id="lb-body"></tbody>
     </table>
   </div>
 </div>
@@ -644,7 +644,7 @@ function gameOver(msg){
  $('t2').textContent=msg||'You took 100 damage and went down in the line of duty. Use cover, crouch and lean, and heal early.';
  $('end-stats').textContent='Time: '+el.toFixed(1)+'s  |  Cash: $'+cash;$('end-stats').hidden=false;SH=[];AL=[]}
 function swapW(d=1){if(P.rl>0)return;P.wpOld=P.wp;P.wp=(P.wp+d+3)%3;P.swT=.3;toast([(cfg.chr>0?'Rifle ('+P.rmag+'/30, '+P.rmags+' mags)':'Taser ('+P.tz+' left)'),'Pistol ('+P.mag+'/15, '+P.mags+' mags)','Handcuffs'][P.wp])}
-function reload(){const rf=P.wp===0&&cfg.chr>0;if(!(rf||P.wp===1)||P.rl>0)return;if(rf?(P.rmag>=30||P.rmags<=0):(P.mag>=15||P.mags<=0))return;P.rlK=rf?1:0;P.rl=rf?1.7:1.3;tone(500,300,.06,'square',.08)}
+function reload(){const rf=P.wp===0&&cfg.chr>0;if(!(rf||P.wp===1)||P.rl>0)return;if(rf?(P.rmag>=30||P.rmags<=0):(P.mag>=15||P.mags<=0))return;P.rlK=rf?1:0;P.rl=P.rlD=rf?1.7:1.3;tone(500,300,.06,'square',.08)}
 function fireRifle(){
  if(P.rl>0||P.gcd>0||P.stun>0||P.tk>0||(P.swT||0)>0)return;
  if(P.rmag<=0){if(P.rmags>0)reload();else toast('Out of rifle ammo! Swap to your pistol');return}
@@ -706,13 +706,13 @@ function carDmg(d){if(P.chp===undefined)P.chp=carMax();P.chp=Math.max(0,P.chp-d*
 function nearOff(a){let t=P,d=H(P.x-a.x,P.y-a.y);for(const o of AL){if(o.down)continue;const e=H(o.x-a.x,o.y-a.y);if(e<d){d=e;t=o}}return d<37?{t,d}:null}
 function meleeAtk(a,t,dt){a.mcd=(a.mcd||0)-dt;a.pose=cfg.diff==='hard'?'knife':'fist';
  if(a.mcd<=0){a.mcd=cfg.diff==='hard'?.65:.9;if(Math.random()<.75){const dm=cfg.diff==='hard'?14:9;if(t===P)hurt(dm);else{hurtAlly(t,dm);sfx.crash()}}}}
-function sShoot(a,tx,ty){const c=aip();let px=tx,py=ty;
+function sShoot(a,tx,ty){shotUsed(a);const c=aip();let px=tx,py=ty;
  if(tx===P.x&&ty===P.y&&c.lead){const t=H(tx-a.x,ty-a.y)/850;px+=(P.vx||0)*t*c.lead;py+=(P.vy||0)*t*c.lead}
  const an=Math.atan2(py-a.y,px-a.x)+(Math.random()-.5)*c.spr*(P.st===2?1.4:1);
  a.rec=1;Z.push({x:a.x,y:a.y,vx:Math.cos(an)*850,vy:Math.sin(an)*850,life:.7,e:1});if(!cfg.imp||Math.random()<.35){tone(220,70,.1,'square',.12);noise(.08,.2,2500)}}
 function strafe(a,r,dt){if(r&&r.str){const an=r.a+r.str*Math.PI/2,s=85*dt,nx=a.x+Math.cos(an)*s,ny=a.y+Math.sin(an)*s;if(road(nx,ny,12)){a.x=nx;a.y=ny}}}
 function armedAI(a,dt,tx,ty){
- const c=aip();a.recalc=(a.recalc||0)-dt;a.fcd=(a.fcd||0)-dt;a.sT=(a.sT||0)-dt;if(a.sT<=0){a.sT=.4+Math.random()*.6;a.sd=Math.random()<.5?-1:1}
+ const c=aip();if(a.rld>0&&a.type!=='ally')a.rld-=dt;a.recalc=(a.recalc||0)-dt;a.fcd=(a.fcd||0)-dt;a.sT=(a.sT||0)-dt;if(a.sT<=0){a.sT=.4+Math.random()*.6;a.sd=Math.random()<.5?-1:1}
  
  const d=H(tx-a.x,ty-a.y),vis=d<440&&los(a.x,a.y,tx,ty),to=q=>Math.atan2(q.y-a.y,q.x-a.x);
  if(a.lhp!==undefined&&a.hp<a.lhp){a.mode='hide';a.hideT=0;a.hm=.4;a.tgt=null;a.recalc=0}a.lhp=a.hp;
@@ -724,7 +724,7 @@ function armedAI(a,dt,tx,ty){
   return{a:to(a.tgt),hold:0}}
  a.hideT+=dt;
  if(vis){const an=Math.atan2(ty-a.y,tx-a.x);a.gunT=.4;
-  if(a.fcd<=0&&Math.abs(angDiff(a.fa,an))<.4){{const vh=a.type!=='ally'&&Math.random()<.3?nearVeh(a):null;(a.type==='ally'?allyShot:sShoot)(a,vh?vh.x:tx,vh?vh.y:ty)}a.fcd=c.cd;if(--a.burst<=0){a.mode='hide';a.hideT=0;a.hm=rr(c.hm);a.tgt=null;a.recalc=0}}
+  if(a.fcd<=0&&!(a.rld>0)&&Math.abs(angDiff(a.fa,an))<.4){{const vh=a.type!=='ally'&&Math.random()<.3?nearVeh(a):null;(a.type==='ally'?allyShot:sShoot)(a,vh?vh.x:tx,vh?vh.y:ty)}a.fcd=c.cd;if(--a.burst<=0){a.mode='hide';a.hideT=0;a.hm=rr(c.hm);a.tgt=null;a.recalc=0}}
   return{a:an,hold:1,str:c.str&&!a.stc?a.sd:0}}
  if(a.recalc<=0){a.tgt=spots(a,true,70,tx,ty);a.recalc=.4}
  if(a.hideT>3||!a.tgt){a.mode='hide';a.hideT=0;a.hm=.3;a.tgt=null;a.recalc=0;return null}
@@ -766,7 +766,8 @@ function cuffDone(t,who){t.cuffed=1;t.pose='cuffk';t.cuffer=null;LC=t===Sx?(Sx.s
  const n=(Sx.cuffed?1:0)+SH.filter(q=>q.cuffed).length;toast(who+' handcuffed a suspect'+(cfg.imp?' ('+n+'/4)':''));
  if(!cfg.imp&&t===Sx&&!Sx.allDown){Sx.allDown=1;Sx.dnT=0;Sx.dn=0;end(true,'Suspect handcuffed.','tackle')}}
 function cuffStart(){if(P.aid||P.stun>0)return;const t=susDown().find(o=>H(o.x-P.x,o.y-P.y)<34);if(!t){toast('Nobody to handcuff in reach');return}t.cuffer=P;P.aid={t:1.8,cuff:t};toast('Handcuffing...')}
-function allyShot(a,tx,ty){a.rec=1;const an=Math.atan2(ty-a.y,tx-a.x)+(Math.random()-.5)*.14;Z.push({x:a.x,y:a.y,vx:Math.cos(an)*1200,vy:Math.sin(an)*1200,life:.5,p:1,g:1,al:1,dm:a.skin==='army'?30:a.skin==='swat'?26:20});tone(a.skin?200:260,80,.07,'square',.08)}
+function shotUsed(a){const mx=(a.type==='ally'?a.skin:cfg.imp)?30:15;a.am=(a.am===undefined?mx:a.am)-1;if(a.am<=0){a.rld=1.7;a.am=mx}}
+function allyShot(a,tx,ty){shotUsed(a);a.rec=1;const an=Math.atan2(ty-a.y,tx-a.x)+(Math.random()-.5)*.14;Z.push({x:a.x,y:a.y,vx:Math.cos(an)*1200,vy:Math.sin(an)*1200,life:.5,p:1,g:1,al:1,dm:a.skin==='army'?30:a.skin==='swat'?26:20});tone(a.skin?200:260,80,.07,'square',.08)}
 function stepTo(a,tx,ty,sp,dt){a.want=1;const an=Math.atan2(ty-a.y,tx-a.x),s=sp*dt,nx=a.x+Math.cos(an)*s,ny=a.y+Math.sin(an)*s;a.a=turn(a.a,an,10*dt);if(free(nx,ny,9)){a.x=nx;a.y=ny}else if(free(nx,a.y,9))a.x=nx;else if(free(a.x,ny,9))a.y=ny}
 function snapRoad(a){for(const r of[16,32,50,75,110,160,240,320])for(let k=0;k<16;k++){const an=k*Math.PI/8,x=a.x+Math.cos(an)*r,y=a.y+Math.sin(an)*r;if(road(x,y,-6)){a.x=x;a.y=y;return true}}return false}
 function fslot(a,k,n){
@@ -779,7 +780,7 @@ function fslot(a,k,n){
  for(let t=0;t<4&&!free(x,y,10);t++){x=P.x+(x-P.x)*.6;y=P.y+(y-P.y)*.6}
  return{x,y}}
 function allyAI(a,dt){
- a.want=0;a.cd=(a.cd||0)-dt;a.pose=undefined;a.stcT=(a.stcT||0)-dt;if(a.stcT<=0){a.stcT=2+Math.random()*3;a.stc=Math.random()<.5?0:Math.random()<.75?1:2}
+ a.want=0;if(a.rld>0)a.rld-=dt;a.cd=(a.cd||0)-dt;a.pose=undefined;a.stcT=(a.stcT||0)-dt;if(a.stcT<=0){a.stcT=2+Math.random()*3;a.stc=Math.random()<.5?0:Math.random()<.75?1:2}
  if(a.zr>0){a.zr=Math.max(0,a.zr-65*dt);a.gy=a.zr;a.pose='rope';return}
  if(a.down){a.pose='prone';return}
  if(a.medic){const dp=H(P.x-a.x,P.y-a.y);if(dp>22)stepTo(a,P.x,P.y,200,dt);else{a.a=turn(a.a,Math.atan2(P.y-a.y,P.x-a.x),9*dt);a.pose='kneel';if(!P.aid)P.aid={t:P.hp<=20?5.5:4.5,ally:a}}return}
@@ -793,7 +794,7 @@ function allyAI(a,dt){
   if(ct){ct.cuffer=a;if(H(ct.x-a.x,ct.y-a.y)>24)stepTo(a,ct.x,ct.y,190,dt);else{a.pose='kneel';a.cf=(a.cf||0)+dt;if(a.cf>2.4){a.cf=0;cuffDone(ct,'Backup')}}return}}
  a.rv=0;a.cf=0;
  if(vis&&CMD!==3){const ang=Math.atan2(q.y-a.y,q.x-a.x);a.a=turn(a.a,ang,8*dt);a.gunT=.4;
-  if(CMD!==5&&a.cd<=0&&Math.abs(angDiff(a.a,ang))<.4){a.cd=(a.skin?.32:.5)+Math.random()*.25;allyShot(a,q.x,q.y)}}
+  if(CMD!==5&&a.cd<=0&&!(a.rld>0)&&Math.abs(angDiff(a.a,ang))<.4){a.cd=(a.skin?.32:.5)+Math.random()*.25;allyShot(a,q.x,q.y)}}
  if(CMD===1){a.crT=.4;return}
  if(CMD===3&&q){a.fa=a.a;const r=armedAI(a,dt,q.x,q.y);if(r){a.fa=turn(a.fa,r.a,10*dt);if(!r.hold)stepTo(a,a.x+Math.cos(a.fa)*40,a.y+Math.sin(a.fa)*40,170,dt);strafe(a,r,dt);a.a=a.fa}return}
  if(CMD===2&&q){a.fs=a.fs||(AL.indexOf(a)%2?1:-1);const b=Math.atan2(q.y-P.y,q.x-P.x),fx=q.x+Math.cos(b+a.fs*1.571)*140-Math.cos(b)*(40+(AL.indexOf(a)>>1)*28),fy=q.y+Math.sin(b+a.fs*1.571)*140-Math.sin(b)*(40+(AL.indexOf(a)>>1)*28);if(H(fx-a.x,fy-a.y)>14)stepTo(a,fx,fy,200,dt);return}
@@ -875,19 +876,20 @@ function finishArrest(){
 function anim(m,e,dt){
  const u=m.userData.h;if(!u)return;
  if(e.lx!==undefined&&dt>0)e.spd=Math.min(400,(e.spd||0)*.6+H(e.x-e.lx,e.y-e.ly)/dt*.4);e.lx=e.x;e.ly=e.y;
- e.gunT=Math.max(0,(e.gunT||0)-dt);e.crT=Math.max(0,(e.crT||0)-dt);const sp=e.spd||0,md=e.pose||(e.gunT>0?(sp<25?(e.stc===2?'pronegun':e.stc===1?'crouchgun':'gun'):'gun'):e.crT>0&&sp<25?'crouch':sp>12?'run':'idle');e.ph=(e.ph||0)+(sp>8?sp*dt*.085:0);e.rec=(e.rec||0)*Math.exp(-dt*14);
+ e.gunT=Math.max(0,(e.gunT||0)-dt);e.crT=Math.max(0,(e.crT||0)-dt);const sp=e.spd||0,md=e.pose||(e.rld>0?'reload':e.gunT>0?(sp<25?(e.stc===2?'pronegun':e.stc===1?'crouchgun':'gun'):'gun'):e.crT>0&&sp<25?'crouch':sp>12?'run':'idle');e.ph=(e.ph||0)+(sp>8?sp*dt*.085:0);e.rec=(e.rec||0)*Math.exp(-dt*14);
  const s=Math.sin(e.ph),mv=sp>8&&(md==='run'||md==='cuffed'||md==='idle'||md==='gun'),a=md==='cuffed'?.45:clamp(sp/150,.35,1)*.95;
  let hl=0,hr=0,kl=0,kr=0,al=0,ar=0,hd=0,by=0,bz=0,bx=0,ary=0,aly=0;
  if(mv){hl=s*a;hr=-s*a;kl=-Math.max(0,Math.sin(e.ph+1.6))*a*1.7;kr=-Math.max(0,Math.sin(e.ph+4.74))*a*1.7;al=-s*a;ar=s*a;bz=-.12*Math.min(1,sp/150);by=Math.abs(s)*.9*Math.min(1,sp/150);hd=.06}
  if(md==='cuffed'){al=ar=-.5;hd=-.4}
  else if(md==='prone'||md==='zap'){bz=-Math.PI/2;by=3.4;al=ar=-.2;hl=hr=kl=kr=0;if(md==='zap'){bx=(Math.random()-.5)*1.8}}
  else if(md==='kneel'){by=-3.3;kl=kr=-1.571;hl=hr=0;if(e===Sx){al=ar=-.6;hd=-.4}else{al=ar=1.2;hd=-.3}}
- else if(md==='rope'){al=ar=3;hl=.35;hr=-.2;kl=-.5;kr=-.3;ary=.25;aly=-.25}else if(md==='cuffk'){by=-3.3;kl=kr=-1.571;hl=hr=0;al=ar=-.55;hd=-.4}else if(md==='knife'){ar=1.2+Math.sin(T*15)*.8;al=-.4;hd=.1}else if(md==='fist'){ar=1.2+Math.sin(T*16)*.7;al=1.2+Math.sin(T*16+2)*.7}else if(md==='gun'||md==='crouchgun'){ar=1.55+(e.rec||0)*.25;al=u.rifle?1.25:1.2;bz=(e.rec||0)*.05;hd=-(e.rec||0)*.1;ary=.5;aly=-.5;if(md==='crouchgun'){by=-2.6;hl=hr=1;kl=kr=-1.1}}
+ else if(md==='rope'){al=ar=3;hl=.35;hr=-.2;kl=-.5;kr=-.3;ary=.25;aly=-.25}else if(md==='cuffk'){by=-3.3;kl=kr=-1.571;hl=hr=0;al=ar=-.55;hd=-.4}else if(md==='knife'){ar=1.2+Math.sin(T*15)*.8;al=-.4;hd=.1}else if(md==='fist'){ar=1.2+Math.sin(T*16)*.7;al=1.2+Math.sin(T*16+2)*.7}else if(md==='reload'){const rp=1-e.rld/1.7,dip=ss(clamp(rp/.2,0,1))-ss(clamp((rp-.8)/.2,0,1)),hh=ss(clamp((rp-.15)/.2,0,1))-ss(clamp((rp-.65)/.2,0,1));ar=1.55-dip*.65;al=(u.rifle?1.25:1.2)-hh*.9;hd=dip*.25;ary=.5;aly=-.5+hh*.2;bz=dip*.05}
+ else if(md==='gun'||md==='crouchgun'){ar=1.55+(e.rec||0)*.25;al=u.rifle?1.25:1.2;bz=(e.rec||0)*.05;hd=-(e.rec||0)*.1;ary=.5;aly=-.5;if(md==='crouchgun'){by=-2.6;hl=hr=1;kl=kr=-1.1}}
  else if(md==='pronegun'){bz=-Math.PI/2+(e.rec||0)*.04;by=3.4;al=ar=3;hd=1.2;ary=.4;aly=-.4;hl=hr=kl=kr=0}
  else if(md==='crouch'){by=-2.6;hl=hr=1;kl=kr=-1.1;if(u.aim){ar=1.5;al=u.rifle?1.15:1.2;ary=.45;aly=-.45}}
  else if(u.aim){ar=1.5;al=u.rifle?1.15:1.2;ary=.45;aly=-.45}
  const k2=Math.min(1,dt*18),L2=(o,v)=>o.rotation.z+=(v-o.rotation.z)*k2;L2(u.b,bz);u.b.position.x=bx;u.b.position.y+=(by-u.b.position.y)*k2;u.b.position.z=0;L2(u.hl,hl);L2(u.hr,hr);L2(u.kl,kl);L2(u.kr,kr);L2(u.al,al);L2(u.ar,ar);L2(u.hd,hd);u.ar.rotation.y+=(ary-u.ar.rotation.y)*k2;u.al.rotation.y+=(aly-u.al.rotation.y)*k2;
- u.cuff.visible=!!(AR&&e===Sx&&AR.t>2.8)||md==='cuffk';u.z.visible=md==='zap';if(u.gun)u.gun.visible=/gun$/.test(md);if(u.knife)u.knife.visible=md==='knife';if(u.rg)u.rg.visible=md!=='knife'&&md!=='fist';
+ u.cuff.visible=!!(AR&&e===Sx&&AR.t>2.8)||md==='cuffk';u.z.visible=md==='zap';if(u.gun)u.gun.visible=/gun$/.test(md)||md==='reload';if(u.knife)u.knife.visible=md==='knife';if(u.rg)u.rg.visible=md!=='knife'&&md!=='fist';
  if(md==='zap')for(const c of u.z.children)c.position.set(Math.random()*18-4,Math.random()*5,Math.random()*12-6)}
 
 const SOLID=['patrol','swat','apc','tank','parked'],MASS={patrol:1,swat:2,apc:3,tank:5,parked:3};
@@ -1058,7 +1060,7 @@ function update(dt){
    else{if(!FT&&(Sx.pose==='fist'||Sx.pose==='knife'))Sx.pose=undefined;
     const r=armedAI(Sx,dt,P.x,P.y);
     if(r){best=r.a;hold=r.hold;rstr=r}
-    else{best=Math.atan2(P.y-Sx.y,P.x-Sx.x);if(H(P.x-Sx.x,P.y-Sx.y)<300&&los(Sx.x,Sx.y,P.x,P.y)){hold=1;Sx.gunT=.4;if(Sx.fcd<=0&&Math.abs(angDiff(Sx.fa,best))<.4){sShoot(Sx,P.x,P.y);Sx.fcd=aip().cd}}}}}
+    else{best=Math.atan2(P.y-Sx.y,P.x-Sx.x);if(H(P.x-Sx.x,P.y-Sx.y)<300&&los(Sx.x,Sx.y,P.x,P.y)){hold=1;Sx.gunT=.4;if(Sx.fcd<=0&&!(Sx.rld>0)&&Math.abs(angDiff(Sx.fa,best))<.4){sShoot(Sx,P.x,P.y);Sx.fcd=aip().cd}}}}}
   Sx.fa=turn(Sx.fa,best,dc.footTurn*dt);const s=(150+Math.min(el,150)*.1)*(1+.05*(star-1))*dc.footSpMul*(Sx.stun>0?.2:1)*(hold?0:1)*(Sx.armed?aip().sp/150:1)*dt,nx=Sx.x+Math.cos(Sx.fa)*s,ny=Sx.y+Math.sin(Sx.fa)*s;if(road(nx,ny,12)){Sx.x=nx;Sx.y=ny}strafe(Sx,rstr,dt);Sx.a=Sx.fa}
 
  for(let i=V.length-1;i>=0;i--){const v=V[i];if((v.life-=dt)<0){V.splice(i,1);continue}const d=H(v.x-Sx.x,v.y-Sx.y);
@@ -1295,6 +1297,10 @@ vb(0x1d2c55,3.8,3.8,15,6,-7,-8);vb(0x2a4a8a,4.1,2,5,6,-5,-4);vb(0xf1c9a5,2.8,2.8
 vb(0xffc43d,2.2,3.2,8.5,5.2,-4.2,-19.5);vb(0x14161b,1.9,4,2.4,5.2,-6.2,-17);vb(0x14161b,.6,.6,3.5,4.4,-3.2,-25);vb(0x14161b,.6,.6,3.5,6,-3.2,-25);vb(0xff4057,.9,.9,.9,5.2,-2.4,-16);
 const flash=vb(0x9fe8ff,3.4,3.4,3.4,5.2,-3.2,-27,1);flash.visible=false;vm.visible=false;
 const TASP=vm.children.slice(3,8),GUNP=[vb(0x2b2f38,2,2.4,8,5.2,-4.4,-19),vb(0x1a1c22,1.8,4.2,2.4,5.2,-6.6,-16.4),vb(0x888e99,1.6,.6,5,5.2,-3.4,-19.5),vb(0x1d2c55,3.4,3.4,12,2.6,-7.4,-9),vb(0xf1c9a5,2.6,2.6,3,3.8,-6.2,-15.2)],gflash=vb(0xfff0a0,3,3,3,5.2,-4.4,-24.5,1);gflash.visible=false;GUNP.forEach(o=>o.visible=false);const CUFP=[vb(0xc9ced8,3.2,.8,3.2,5,-4.6,-16.5),vb(0x8d97ab,.5,.5,3.4,5,-4.6,-18.7),vb(0xc9ced8,3.2,.8,3.2,5,-4.6,-21)];CUFP.forEach(o=>o.visible=false);const RIFP=[vb(0x1a1c20,2.2,2.4,13,5.2,-4.6,-17),vb(0x2b2f38,2,2.6,8,5.2,-4.4,-26),vb(0x0d0f13,.8,.8,5,5.2,-4.4,-32),vb(0x1a1c20,2.2,3.6,6,5.2,-5.2,-9),vb(0x111318,1.6,4.2,2.2,5.2,-7,-15),vb(0x0d0f13,1.4,3.6,1.8,5.2,-7.4,-19.5),vb(0x0d0f13,1.4,1.4,5,5.2,-2.6,-17),vb(0x1d2c55,3.4,3.4,12,2.6,-7.4,-9),vb(0xf1c9a5,2.6,2.6,3,3.8,-6.2,-21)];RIFP.forEach(o=>o.visible=false);
+function ss(x){return x*x*(3-2*x)}
+let vmC=-1;function skinVM(){const C=[[0x1d2c55,0x2a4a8a,0xf1c9a5],[0x1b1f27,0x2a2f39,0x0a0a0a],[0x55633a,0x434f2e,0x1a1a1a]][cfg.chr||0];
+ for(const o of[vm.children[0],GUNP[3],RIFP[7]])o.material.color.setHex(C[0]);vm.children[1].material.color.setHex(C[1]);
+ for(const o of[vm.children[2],GUNP[4],RIFP[8]])o.material.color.setHex(C[2]);vmC=cfg.chr||0}
 
 function buildPlayerCar(){const ct=curCar(),col=CAR_COLORS[cfg.col],ls=LIGHT_STYLES[cfg.light].id;
  if(ct.model==='swat')return swatTruck();if(ct.model==='apc')return apcTruck();
@@ -1360,10 +1366,10 @@ scene.background=camMode?SKY:GRS;scene.fog.near=camMode?320:1e5;scene.fog.far=ca
 if(camMode){camp.aspect=vw/vh;cam=camp;
  if(fpv){const tk=P.tk>0?P.tk/.4:1,eh=(P.stun>0?10:(P.eye||21))+Math.sin(P.ph||0)*.5*Math.min(1,(P.spd||0)/150)*(P.st?.5:1)*(1-.7*(P.adsT||0)),lx=-Math.sin(P.a)*(P.lw||0)*9,lz=Math.cos(P.a)*(P.lw||0)*9;
   P.adsT+=((P.ads&&!FT?1:0)-P.adsT)*Math.min(1,dt*12);camp.fov=78-P.adsT*26+(P.tk>0?(1-tk)*14:0)+(K.shift&&!P.st&&!P.ads&&(P.spd||0)>150?5:0);camp.position.set(P.x+lx+(Math.random()-.5)*sh*.15,eh+(Math.random()-.5)*sh*.15,P.y+lz+(Math.random()-.5)*sh*.15);camp.lookAt(P.x+lx+Math.cos(P.a)*60,eh+Math.tan((P.pitch||0)+(P.rc||0))*60-(P.tk>0?(1-tk)*32:P.stun>0?4:0),P.y+lz+Math.sin(P.a)*60);camp.rotateZ(-(P.lw||0)*.22);ca=P.a;
-  vk*=Math.exp(-dt*12);const ad=P.adsT||0,spr=K.shift&&!P.st&&!P.ads&&(P.spd||0)>150?1:0;P.spT+=(spr-P.spT)*Math.min(1,dt*8);
+  if(vmC!==(cfg.chr||0))skinVM();vk*=Math.exp(-dt*12);const ad=P.adsT||0,spr=K.shift&&!P.st&&!P.ads&&(P.spd||0)>150?1:0;P.spT+=(spr-P.spT)*Math.min(1,dt*8);
   vsw-=vsw*Math.min(1,dt*8);vsp-=vsp*Math.min(1,dt*8);P.rc=(P.rc||0)*Math.exp(-dt*9);
   vm.position.set(Math.sin((P.ph||0)*.5)*.4*(1-ad)-5.3*ad+P.spT*1.5,-Math.abs(Math.sin(P.ph||0))*.5*(1-ad)+(P.tk>0?-3:0)+vk*.8+1.9*ad-P.spT*2.2,vk*3.5);
-  vm.rotation.set(vk*.12+vsp+P.spT*.5,-vsw-P.spT*.45,P.spT*.2);const sw=(P.swT||0)/.3,wv=sw>.5?(P.wpOld??P.wp):P.wp;P.rlA=(P.rlA||0)+((P.rl>0?1:0)-(P.rlA||0))*Math.min(1,dt*10);flash.visible=vk>.45&&wv===0&&!cfg.chr;gflash.visible=vk>.45&&(wv===1||(wv===0&&cfg.chr>0));gflash.position.z=wv===0&&cfg.chr>0?-34:-24.5;gflash.scale.setScalar(2.4+vk*2);mlight.intensity=vk>.3?vk*3:0;for(const o of TASP)o.visible=wv===0&&!cfg.chr;for(const o of RIFP)o.visible=wv===0&&cfg.chr>0;for(const o of GUNP)o.visible=wv===1;for(const o of CUFP)o.visible=wv===2;GUNP[0].position.z=-19+vk*2.2;vm.position.y-=Math.sin(sw*Math.PI)*3.5+P.rlA*3;vm.rotation.x+=P.rlA*.5;vm.position.y+=Math.sin(T*1.6)*.12*(1-ad);vm.position.x+=Math.sin(T*.9)*.08*(1-ad);vm.rotation.z+=P.rlA*.3}
+  vm.rotation.set(vk*.12+vsp+P.spT*.5,-vsw-P.spT*.45,P.spT*.2);const sw=(P.swT||0)/.3,wv=sw>.5?(P.wpOld??P.wp):P.wp;const rp=P.rl>0?1-P.rl/(P.rlD||1.3):0,dip=P.rl>0?ss(clamp(rp/.2,0,1))-ss(clamp((rp-.82)/.18,0,1)):0,mg=P.rl>0?ss(clamp((rp-.2)/.2,0,1))-ss(clamp((rp-.5)/.2,0,1)):0,hn=P.rl>0?ss(clamp((rp-.12)/.18,0,1))-ss(clamp((rp-.72)/.2,0,1)):0,rk=P.rl>0?Math.sin(clamp((rp-.75)/.15,0,1)*Math.PI):0;if(P.rl>0&&rp>.45&&!P.rlS){P.rlS=1;tone(700,500,.04,'square',.05)}if(!(P.rl>0))P.rlS=0;flash.visible=vk>.45&&wv===0&&!cfg.chr;gflash.visible=vk>.45&&(wv===1||(wv===0&&cfg.chr>0));gflash.position.z=wv===0&&cfg.chr>0?-34:-24.5;gflash.scale.setScalar(2.4+vk*2);mlight.intensity=vk>.3?vk*3:0;for(const o of TASP)o.visible=wv===0&&!cfg.chr;for(const o of RIFP)o.visible=wv===0&&cfg.chr>0;for(const o of GUNP)o.visible=wv===1;for(const o of CUFP)o.visible=wv===2;GUNP[0].position.z=-19+vk*2.2+rk*3;GUNP[1].position.y=-6.6-mg*5;RIFP[5].position.y=-7.4-mg*5;GUNP[4].position.set(3.8+hn*1.2,-6.2-hn*3.2,-15.2+hn);GUNP[3].position.set(2.6+hn*1.2,-7.4-hn*2.4,-9);RIFP[8].position.set(3.8+hn*1.2,-6.2-hn*4,-21+hn*3.5);RIFP[7].position.set(2.6+hn*1.2,-7.4-hn*2.4,-9);vm.position.y-=Math.sin(sw*Math.PI)*3.5+dip*3;vm.rotation.x+=dip*.5;vm.position.y+=Math.sin(T*1.6)*.12*(1-ad);vm.position.x+=Math.sin(T*.9)*.08*(1-ad);vm.rotation.z+=dip*.35}
  else cinCam(dt);
  camp.updateProjectionMatrix()}
 R3.render(scene,cam);
